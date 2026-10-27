@@ -21,7 +21,7 @@ Le projet avance par étapes. Chaque étape fait avancer le mod vers une version
 
 ## Publication sur CurseForge et Modrinth
 
-Le mod est maintenant **jouable en survie** (étapes 1 à 3 terminées). La publication attend la validation de la v0.4.0 par les testeurs : elle se fait donc à la v1.0.0. D'ici là, les versions restent des pré-releases sur GitHub. Suivi : ticket #70, jalon de l'étape 3.
+Le mod est maintenant **jouable en survie** (étapes 1 à 3 terminées). La page CurseForge est publiée et approuvée ; la page Modrinth est encore en cours d'analyse par la plateforme (textes, images et réglages dans `docs/publication/`). La v1.0.0 y sera publiée comme nouvelle version, après la validation de la v0.4.0 par les testeurs. D'ici là, les versions restent des pré-releases sur GitHub. Suivi : ticket #70 (parent), #205 (CurseForge) et #206 (Modrinth), jalon de l'étape 3.
 
 ## Reporté
 

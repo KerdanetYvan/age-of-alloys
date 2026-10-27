@@ -30,6 +30,7 @@ Pixel art, forge sombre : une enclume, un lingot incandescent marqué de coups d
 |---|---|---|
 | `src/main/resources/logo.png` | 128×128 | Logo du mod : liste des mods en jeu (`logoFile` dans `mods.toml`) et page officielle |
 | `docs/assets/logo-32.png` | 32×32 | Version de référence du logo, à partir de laquelle le 128×128 est obtenu |
+| `docs/assets/platform/logo-512.png` | 512×512 | Icône des pages CurseForge et Modrinth : le logo 128×128 agrandi ×4 sans lissage (voir `docs/publication/`) |
 | `docs/assets/banner.png` | 1280×320 | Bannière des README |
 | `docs/assets/banner-notext.png` | 1280×320 | Bannière sans texte, pour tester d'autres typographies et générer celles des versions |
 | `docs/assets/releases/banner-vX.Y.Z.png` | 1280×320 | Bannière d'une version : « AoA vX.Y.Z » sur la bannière sans texte, en tête des notes de la release. Générée par le skill `release`, jamais dessinée à la main |

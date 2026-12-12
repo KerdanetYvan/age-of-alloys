@@ -4,6 +4,7 @@ import fr.kerdanetyvan.ageofalloys.AgeOfAlloys;
 import fr.kerdanetyvan.ageofalloys.content.Metal;
 import fr.kerdanetyvan.ageofalloys.content.ToolType;
 import fr.kerdanetyvan.ageofalloys.registry.ModAdvancements;
+import fr.kerdanetyvan.ageofalloys.registry.ModBlocks;
 import fr.kerdanetyvan.ageofalloys.registry.ModItems;
 import java.util.ArrayList;
 import java.util.List;
@@ -66,7 +67,15 @@ public class ModAdvancementProvider implements ForgeAdvancementProvider.Advancem
                 smelter.addCriterion("has_" + metal.ingotName(), has(ModItems.ingotOf(metal).get()));
             }
         }
-        save(smelter, "smelter", saver, helper);
+        Advancement smelterDone = save(smelter, "smelter", saver, helper);
+
+        // One block of every metal, alloys and ores: nine ingots each, so a long one.
+        Advancement.Builder blockParty = builder("block_party", smelterDone, ModBlocks.STEEL_BLOCK.get(),
+                FrameType.CHALLENGE);
+        for (Metal metal : Metal.values()) {
+            blockParty.addCriterion("has_" + metal.blockName(), has(ModBlocks.metalBlockOf(metal).get()));
+        }
+        save(blockParty, "block_party", saver, helper);
 
         Advancement crucible = save(
                 builder("crucible", root, ModItems.ALLOY_FOUNDRY.get(), FrameType.TASK)

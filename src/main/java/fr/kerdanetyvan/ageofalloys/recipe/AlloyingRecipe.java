@@ -174,14 +174,19 @@ public class AlloyingRecipe implements Recipe<Container> {
     }
 
     /**
-     * The ingredients as the recipe book sees them: one vanilla ingredient per tag, without the quantity
-     * (the book only needs to know what the recipe is made of). A recipe without any is hidden by the book.
+     * The ingredients as the recipe book sees them. A vanilla ingredient stands for one item, so a tag
+     * with a quantity is repeated that many times: this is how the book knows that the player has enough
+     * (a recipe is grey only with the full quantity of each ingredient). A recipe without any is hidden
+     * by the book.
      */
     @Override
     public NonNullList<Ingredient> getIngredients() {
         NonNullList<Ingredient> list = NonNullList.create();
         for (AlloyIngredient ingredient : ingredients) {
-            list.add(Ingredient.of(ingredient.tag()));
+            Ingredient vanilla = Ingredient.of(ingredient.tag());
+            for (int i = 0; i < ingredient.count(); i++) {
+                list.add(vanilla);
+            }
         }
         return list;
     }

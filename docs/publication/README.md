@@ -1,6 +1,6 @@
 # Publier le mod sur CurseForge et Modrinth
 
-Ticket #70. Ce dossier contient ce qu'il faut pour créer les deux pages du mod **sans publier de fichier tout de suite**. Rien ici n'est publié automatiquement : ce sont des textes et des réglages à saisir dans les formulaires des plateformes.
+Tickets #70 (parent), #205 (CurseForge) et #206 (Modrinth). **État :** la page CurseForge est [publiée](https://www.curseforge.com/minecraft/mc-mods/age-of-alloys), avec le fichier de la v0.4.0 en bêta ; la page Modrinth attend la fin de sa review. Ce dossier contient ce qu'il faut pour créer les deux pages du mod **sans publier de fichier tout de suite**. Rien ici n'est publié automatiquement : ce sont des textes et des réglages à saisir dans les formulaires des plateformes.
 
 ## Le plan
 
@@ -9,7 +9,7 @@ Ticket #70. Ce dossier contient ce qu'il faut pour créer les deux pages du mod 
 3. **Vérifier si le projet peut être soumis à la modération sans fichier.**
    - Si oui : on soumet les pages, et on publiera le fichier de la **v1.0.0** quand les testeurs auront validé.
    - Si une plateforme exige un fichier : on y envoie le jar de la **v0.3.0, marqué bêta** (release GitHub existante), et la v1.0.0 arrivera comme nouvelle version.
-4. Me donner les deux liens : j'ajoute les badges et les liens aux README (critère du ticket #70).
+4. Me donner le lien de chaque page : j'ajoute son badge et son lien aux README. CurseForge est fait (#205) ; Modrinth suivra quand sa page sera approuvée (#206).
 
 > Je n'ai pas vérifié ce que chaque plateforme exige pour soumettre un projet (fichier, taille d'image, longueur du résumé, catégories exactes). Les points marqués « à vérifier » sont à confirmer dans le formulaire.
 

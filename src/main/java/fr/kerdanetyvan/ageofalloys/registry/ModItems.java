@@ -3,6 +3,7 @@ package fr.kerdanetyvan.ageofalloys.registry;
 import fr.kerdanetyvan.ageofalloys.AgeOfAlloys;
 import fr.kerdanetyvan.ageofalloys.content.AlloyArmorItem;
 import fr.kerdanetyvan.ageofalloys.content.AlloyArmorMaterial;
+import fr.kerdanetyvan.ageofalloys.content.Heat;
 import fr.kerdanetyvan.ageofalloys.content.Metal;
 import fr.kerdanetyvan.ageofalloys.content.ToolType;
 import java.util.EnumMap;
@@ -13,14 +14,17 @@ import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+import org.jetbrains.annotations.Nullable;
 
 /** Registration of the mod's items. Forge-specific, so it lives in the registry package. */
 public final class ModItems {
@@ -44,9 +48,17 @@ public final class ModItems {
     public static final RegistryObject<Item> MAGNESIUM_INGOT = ingot(Metal.MAGNESIUM);
     public static final RegistryObject<Item> MANGANESE_INGOT = ingot(Metal.MANGANESE);
 
-    /** Coal cooked in a furnace: the carbon of steel. It is not a fuel. */
-    public static final RegistryObject<Item> PURIFIED_COAL =
-            ITEMS.register("purified_coal", () -> new Item(new Item.Properties()));
+    /**
+     * Coal cooked in a furnace: the carbon of steel. It burns, but for a moment only (a heat 3 fuel in the
+     * foundry, see {@link ModTags#HEAT_3_FUELS}): burning it is a waste.
+     */
+    public static final RegistryObject<Item> PURIFIED_COAL = ITEMS.register("purified_coal",
+            () -> new Item(new Item.Properties()) {
+                @Override
+                public int getBurnTime(ItemStack stack, @Nullable RecipeType<?> recipeType) {
+                    return Heat.PURIFIED_COAL_BURN_TICKS;
+                }
+            });
 
     // Attack damage and attack speed are set per tool, not per material: the values below are the
     // vanilla iron ones (read from net.minecraft.world.item.Items in 1.20.1).

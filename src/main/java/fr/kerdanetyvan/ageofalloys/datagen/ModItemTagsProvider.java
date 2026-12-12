@@ -33,6 +33,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.ingot(Metal.MANGANESE)).add(ModItems.MANGANESE_INGOT.get());
 
         tag(ModTags.PURIFIED_COAL).add(ModItems.PURIFIED_COAL.get());
+        tag(ModTags.HEAT_3_FUELS).add(ModItems.PURIFIED_COAL.get());
 
         // Forge's own forge:ingots tag holds one sub-tag per metal; ours join them.
         for (Metal metal : Metal.values()) {

@@ -75,8 +75,8 @@ public final class AlloyArmorMaterial implements ArmorMaterial {
         return name.substring(name.indexOf(':') + 1);
     }
 
-    /** The change of speed that each piece gives to its wearer, as a share of the base speed. */
-    public double movementSpeedBonus() {
-        return stats.movementSpeedBonus();
+    /** The change of speed that a piece gives to its wearer, as a share of the base speed. */
+    public double movementSpeedBonus(ArmorItem.Type type) {
+        return stats.movementSpeedBonus(type);
     }
 }

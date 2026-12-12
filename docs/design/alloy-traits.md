@@ -26,7 +26,7 @@
 
 | Alliage | Rôle | Attribut par pièce | Bonus de set (4 pièces) |
 |---|---|---|---|
-| **Duralumin** | léger, rapide | +3 % de vitesse de déplacement (+12 % le jeu complet) | dégâts de chute −30 % |
+| **Duralumin** | léger, rapide | +10 % (bottes), +6 % (jambières), +2 % (plastron et casque) de vitesse de déplacement (+20 % le jeu complet) | dégâts de chute −30 % |
 | **Bronze** | durable, polyvalent | aucun | chaque pièce regagne 1 de durabilité toutes les 3 minutes |
 | **Acier** | puissant, lourd | +0,05 de résistance au recul, −1 % de vitesse (soit 0,2 de recul et −4 % le jeu complet) | dégâts de feu −50 % |
 
@@ -35,7 +35,7 @@
 - Le **bronze** est l'alliage qui dure. Il n'a pas d'attribut : son trait est qu'il s'entretient seul, un peu, comme un Réparation d'enchantement mais sans enchantement. La durabilité totale du jeu complet est de 1 100 : réparer 1 point par pièce toutes les 3 minutes (3 600 ticks) fait environ 7 points par pièce pendant un jour de Minecraft (20 minutes), soit 20 par heure de jeu. C'est volontairement lent : l'armure s'entretient, elle ne se répare pas toute seule en une journée, et une armure mal traitée doit toujours finir par casser.
 - L'**acier** est lourd et puissant : un peu de résistance au recul (0,05 par pièce, 0,2 au total ; la netherite vanilla donne 0,1 par pièce, soit 0,4), compensée par une légère lenteur. Le bonus de set (le feu fait deux fois moins mal) vient de sa fabrication : l'acier est forgé par le feu le plus féroce (voir le succès « Presque du diamant »).
 
-**Ce que les valeurs veulent dire** : 0,03 de vitesse est un pourcentage de la vitesse de base du joueur (0,1), qui s'additionne d'une pièce à l'autre : 4 pièces donnent +12 %. Les dégâts de chute et de feu sont multipliés (×0,7 et ×0,5) avant l'armure et les enchantements, qui s'y ajoutent ensuite (section 7).
+**Ce que les valeurs veulent dire** : 0,03 de vitesse est un pourcentage de la vitesse de base du joueur (0,1), qui s'additionne d'une pièce à l'autre. Le duralumin répartit son bonus selon la pièce : les bottes comptent le plus (0,10), puis les jambières (0,06), puis le plastron et le casque (0,02 chacun), soit +20 % le jeu complet. L'acier donne −1 % à chaque pièce. Les dégâts de chute et de feu sont multipliés (×0,7 et ×0,5) avant l'armure et les enchantements, qui s'y ajoutent ensuite (section 7).
 
 ## 4. Les traits des outils et des armes
 
@@ -103,7 +103,7 @@ La hache est à la fois un outil et une arme : elle reçoit les deux traits de s
 ## 7. Interactions
 
 - **Protection et enchantements** : les traits d'armure s'ajoutent, ils ne remplacent rien. Le feu −50 % de l'acier se multiplie avec Protection contre le feu (on réduit le montant avant l'armure et les enchantements). Les dégâts de chute −30 % se multiplient avec Chute amortie.
-- **Vitesse** : la vitesse de base du joueur est de 0,1. Le jeu complet en duralumin (+12 %) reste modeste devant une potion de Rapidité (+20 % par niveau) et l'acier (−4 %) reste à peine perceptible : l'effet doit être senti sans être pénalisant.
+- **Vitesse** : la vitesse de base du joueur est de 0,1. Le jeu complet en duralumin (+20 %) égale une potion de Rapidité I (+20 % par niveau), sans s'y ajouter, et les bottes seules (+10 %) se sentent déjà (le bonus était de +3 % par pièce, +12 % au total, et les testeurs ne le sentaient pas) et l'acier (−4 %) reste à peine perceptible : l'effet doit être senti sans être pénalisant.
 - **Résistance au recul** : l'acier à 0,2 reste loin de la netherite (0,4). Le diamant n'en a pas.
 - **Vitesse de minage** : le bonus (×2 pour le duralumin, ×1,25 pour l'acier) multiplie la vitesse déjà calculée, donc il s'ajoute à Efficacité et à Rapidité (qui augmentent la vitesse de base) sans les remplacer. Il ne change pas ce qu'un outil peut casser : le niveau de minage reste celui du fer.
 - **Portée d'attaque** : +0,5 sur 3 blocs reste modeste, et ne remplace pas la portée en création (5 blocs).

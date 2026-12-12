@@ -40,9 +40,9 @@ public class AlloyArmorItem extends ArmorItem {
         ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
         // What the armor already gives: protection, toughness and knockback resistance.
         builder.putAll(super.getDefaultAttributeModifiers(type.getSlot()));
-        double speedBonus = material.movementSpeedBonus();
+        double speedBonus = material.movementSpeedBonus(type);
         if (speedBonus != 0) {
-            // MULTIPLY_BASE: a percentage of the base speed, added from one piece to the next (4 x 0.03 = +12 %).
+            // MULTIPLY_BASE: a percentage of the base speed, added from one piece to the next (the four pieces of duralumin: 0.10 + 0.06 + 0.02 + 0.02 = +20 %).
             builder.put(Attributes.MOVEMENT_SPEED, new AttributeModifier(SPEED_MODIFIER_IDS.get(type),
                     "Armor movement speed", speedBonus, AttributeModifier.Operation.MULTIPLY_BASE));
         }

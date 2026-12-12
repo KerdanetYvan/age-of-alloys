@@ -4,13 +4,19 @@
 
 > **Le meilleur de chaque métal.** Un mod Minecraft qui ajoute des **alliages**, et avec eux de nouveaux outils et armes.
 
-[![Build](https://github.com/KerdanetYvan/age-of-alloys/actions/workflows/build.yml/badge.svg)](https://github.com/KerdanetYvan/age-of-alloys/actions/workflows/build.yml)
-[![Version](https://img.shields.io/github/v/release/KerdanetYvan/age-of-alloys?include_prereleases&label=version)](https://github.com/KerdanetYvan/age-of-alloys/releases)
-![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-62b47a)
-![Forge](https://img.shields.io/badge/Forge-47.x-d9672b)
-![Statut](https://img.shields.io/badge/statut-b%C3%AAta-yellow)
-![Licence](https://img.shields.io/badge/licence-All%20Rights%20Reserved-lightgrey)
-[![CurseForge](https://img.shields.io/badge/CurseForge-Age%20of%20Alloys-f16436)](https://www.curseforge.com/minecraft/mc-mods/age-of-alloys)
+<p align="center">
+  <a href="https://github.com/KerdanetYvan/age-of-alloys/actions/workflows/build.yml"><img src="https://github.com/KerdanetYvan/age-of-alloys/actions/workflows/build.yml/badge.svg" alt="Build"></a>
+  <img src="https://img.shields.io/badge/statut-b%C3%AAta-yellow" alt="Statut">
+  <img src="https://img.shields.io/badge/licence-All%20Rights%20Reserved-lightgrey" alt="Licence">
+  <br>
+  <a href="https://github.com/KerdanetYvan/age-of-alloys/releases"><img src="https://img.shields.io/github/v/release/KerdanetYvan/age-of-alloys?include_prereleases&label=version" alt="Version"></a>
+  <img src="https://img.shields.io/badge/Forge-47.x-d9672b" alt="Forge">
+  <img src="https://img.shields.io/badge/Minecraft-1.20.1-62b47a" alt="Minecraft">
+</p>
+
+<p align="center">
+  <a href="https://www.curseforge.com/minecraft/mc-mods/age-of-alloys"><img src="https://img.shields.io/badge/CurseForge-T%C3%A9l%C3%A9charger-f16436?style=for-the-badge&logo=curseforge&logoColor=white" alt="Télécharger sur CurseForge"></a>
+</p>
 
 ## Concept
 

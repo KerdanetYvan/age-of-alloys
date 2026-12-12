@@ -26,7 +26,7 @@ Un bouton à gauche de l'interface, sous les entrées, ouvre le **livre de recet
 
 - Il montre les recettes **débloquées**. Une recette se débloque dès qu'on possède l'un de ses ingrédients : un lingot de cuivre ou d'étain pour le bronze, par exemple.
 - En survolant une recette, on voit ses ingrédients avec leurs quantités, la **chaleur** requise et la **durée de fonte**.
-- Il sert à **consulter** : cliquer sur une recette ne place rien dans les emplacements, c'est à vous de remplir la fonderie.
+- Il sert aussi à **préparer la fonte** : cliquer sur une recette que vous pouvez faire place ses ingrédients dans les entrées (Maj + clic : autant de fois que possible). Si vous ne l'avez pas encore, le clic en montre un aperçu en transparence dans les emplacements, avec les quantités.
 
 ## La chaleur {#la-chaleur}
 

@@ -26,7 +26,7 @@ A button on the left of the screen, under the inputs, opens the **recipe book** 
 
 - It shows the **unlocked** recipes. A recipe unlocks as soon as you hold one of its ingredients: a copper or tin ingot for bronze, for example.
 - Hovering a recipe shows its ingredients with their quantities, the **heat** it needs and the **melting time**.
-- It is for **looking things up**: clicking a recipe does not put anything in the slots, it is up to you to fill the foundry.
+- It also **sets up the melting**: clicking a recipe you can make puts its ingredients in the inputs (shift + click: as many times as possible). If you cannot make it yet, the click shows a see-through preview of it in the slots, with the quantities.
 
 ## Heat {#heat}
 

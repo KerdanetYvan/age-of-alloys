@@ -7,6 +7,9 @@ et le projet suit le [Versionnement Sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté
+- Un clic sur une recette du livre de la fonderie que l'on peut faire place ses ingrédients dans les entrées (Maj + clic : autant de fois que possible, jusqu'à une pile). Ce qui était dans les entrées retourne dans le sac. Pour une recette qu'on ne peut pas encore faire, le clic en montre un aperçu : les ingrédients apparaissent en transparence dans les entrées, avec leur quantité, et le résultat dans la sortie. L'aperçu disparaît quand on clique un emplacement de la fonderie.
+
 ### Corrigé
 - Le livre de recettes de la fonderie tient compte des quantités : une recette n'est grise (faisable) que si on a la quantité de chaque ingrédient, et plus dès qu'on en a un seul. Avec 3 lingots de fer et 1 charbon purifié, la recette de l'acier est rouge jusqu'au 4e lingot.
 

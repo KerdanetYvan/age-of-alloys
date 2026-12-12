@@ -1,0 +1,83 @@
+{
+  "parent": "ageofalloys:metal_tour",
+  "criteria": {
+    "has_aluminum_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ageofalloys:aluminum_ingot"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_magnesium_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ageofalloys:magnesium_ingot"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_manganese_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ageofalloys:manganese_ingot"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_tin_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ageofalloys:tin_ingot"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.ageofalloys.smelter.description"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "item": "ageofalloys:tin_ingot"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.ageofalloys.smelter.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_tin_ingot"
+    ],
+    [
+      "has_aluminum_ingot"
+    ],
+    [
+      "has_magnesium_ingot"
+    ],
+    [
+      "has_manganese_ingot"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

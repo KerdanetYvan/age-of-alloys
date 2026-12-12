@@ -57,7 +57,16 @@ public class ModAdvancementProvider implements ForgeAdvancementProvider.Advancem
         for (Item raw : rawMetals) {
             metalTour.addCriterion(nameOf(raw), has(raw));
         }
-        save(metalTour, "metal_tour", saver, helper);
+        Advancement metalTourDone = save(metalTour, "metal_tour", saver, helper);
+
+        // Every ingot of the ore metals: one criterion per ingot, all required.
+        Advancement.Builder smelter = builder("smelter", metalTourDone, ModItems.TIN_INGOT.get(), FrameType.GOAL);
+        for (Metal metal : Metal.values()) {
+            if (metal.kind() == Metal.Kind.RAW) {
+                smelter.addCriterion("has_" + metal.ingotName(), has(ModItems.ingotOf(metal).get()));
+            }
+        }
+        save(smelter, "smelter", saver, helper);
 
         Advancement crucible = save(
                 builder("crucible", root, ModItems.ALLOY_FOUNDRY.get(), FrameType.TASK)
@@ -112,7 +121,7 @@ public class ModAdvancementProvider implements ForgeAdvancementProvider.Advancem
         // Hidden: it only shows in the tab once obtained. The challenge frame gives it the spiky border. Nothing
         // can fill its criterion: the foundry gives it itself, when it burns purified coal (see
         // AlloyFoundryBlockEntity).
-        save(builder("resource_waster", crucible,ModItems.PURIFIED_COAL.get(), FrameType.CHALLENGE, true)
+        save(builder("resource_waster", crucible, ModItems.PURIFIED_COAL.get(), FrameType.CHALLENGE, true)
                         .addCriterion(ModAdvancements.BURNED_PURIFIED_COAL, new ImpossibleTrigger.TriggerInstance()),
                 "resource_waster", saver, helper);
     }

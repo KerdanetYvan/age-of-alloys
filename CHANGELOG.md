@@ -15,6 +15,9 @@ et le projet suit le [Versionnement Sémantique](https://semver.org/lang/fr/).
 - Le charbon purifié brûle, mais à peine un instant : c'est un combustible de chaleur 3 (le plus chaud) qui ne dure que 2 secondes dans un four, et une fraction de seconde dans la fonderie. Un clin d'œil pour ceux qui essaient : c'est un gâchis, il vaut mieux le garder pour l'acier. Maj + clic sur du charbon purifié continue de l'envoyer dans les entrées de la fonderie, pas dans la case combustible.
 - Un clic sur une recette du livre de la fonderie que l'on peut faire place ses ingrédients dans les entrées (Maj + clic : autant de fois que possible, jusqu'à une pile). Ce qui était dans les entrées retourne dans le sac. Pour une recette qu'on ne peut pas encore faire, le clic en montre un aperçu : les ingrédients apparaissent en transparence dans les entrées, avec leur quantité, et le résultat dans la sortie. L'aperçu disparaît quand on clique un emplacement de la fonderie.
 
+### Modifié
+- Le bonus de vitesse de l'armure en duralumin dépend de la pièce : +10 % aux bottes, +6 % aux jambières, +2 % au plastron et au casque, soit +20 % le jeu complet (au lieu de +3 % par pièce, +12 % au total). L'info-bulle de chaque pièce affiche sa propre valeur.
+
 ### Corrigé
 - Le livre de recettes de la fonderie tient compte des quantités : une recette n'est grise (faisable) que si on a la quantité de chaque ingrédient, et plus dès qu'on en a un seul. Avec 3 lingots de fer et 1 charbon purifié, la recette de l'acier est rouge jusqu'au 4e lingot.
 

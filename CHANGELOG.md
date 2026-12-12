@@ -8,6 +8,7 @@ et le projet suit le [Versionnement Sémantique](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
+- Quatre nouveaux succès récompensent l'équipement complet : l'armure et les cinq outils de bronze, de duralumin ou d'acier (un succès par alliage), puis un défi pour avoir les trois équipements en même temps.
 - Un nouveau défi demande un bloc de chaque métal (les sept : étain, aluminium, magnésium, manganèse, bronze, duralumin et acier), après « Fondeur en chef ».
 - Un nouveau succès récompense celui qui a fait fondre chaque minerai : les quatre lingots d'étain, d'aluminium, de magnésium et de manganèse, après « Le tour des métaux ».
 - Un succès caché récompense celui qui gaspille la ressource la plus précieuse de l'acier. Il n'apparaît dans l'onglet qu'une fois obtenu : à vous de trouver comment.

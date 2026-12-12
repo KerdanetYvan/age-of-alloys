@@ -5,6 +5,7 @@ import fr.kerdanetyvan.ageofalloys.recipe.AlloyingRecipe;
 import fr.kerdanetyvan.ageofalloys.registry.ModBlocks;
 import fr.kerdanetyvan.ageofalloys.registry.ModMenuTypes;
 import fr.kerdanetyvan.ageofalloys.registry.ModRecipeBookTypes;
+import fr.kerdanetyvan.ageofalloys.registry.ModTags;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.protocol.game.ClientboundPlaceGhostRecipePacket;
 import net.minecraft.server.level.ServerPlayer;
@@ -38,7 +39,8 @@ public class AlloyFoundryMenu extends RecipeBookMenu<Container> {
     public static final int DATA_BURN_DURATION = 1;
     public static final int DATA_PROGRESS = 2;
     public static final int DATA_PROGRESS_MAX = 3;
-    public static final int DATA_COUNT = 4;
+    public static final int DATA_BURN_HEAT = 4;
+    public static final int DATA_COUNT = 5;
 
     private static final int FOUNDRY_SLOTS = AlloyFoundryBlockEntity.SLOT_COUNT;
     private static final int PLAYER_SLOTS_END = FOUNDRY_SLOTS + 36;
@@ -102,6 +104,11 @@ public class AlloyFoundryMenu extends RecipeBookMenu<Container> {
         return data.get(DATA_BURN_DURATION);
     }
 
+    /** The heat level (1 to 3) of the fire in progress, for the color of the flame. */
+    public int getBurnHeat() {
+        return data.get(DATA_BURN_HEAT);
+    }
+
     public int getProgress() {
         return data.get(DATA_PROGRESS);
     }
@@ -110,7 +117,10 @@ public class AlloyFoundryMenu extends RecipeBookMenu<Container> {
         return data.get(DATA_PROGRESS_MAX);
     }
 
-    /** Shift + click: foundry to bag; bag to the fuel slot if it burns, else to the inputs; never to the output. */
+    /**
+     * Shift + click: foundry to bag; bag to the fuel slot if it burns, else to the inputs; never to the
+     * output. Purified coal burns, but it is the carbon of steel first: it goes to the inputs.
+     */
     @Override
     public @NotNull ItemStack quickMoveStack(@NotNull Player player, int index) {
         Slot slot = slots.get(index);
@@ -124,7 +134,7 @@ public class AlloyFoundryMenu extends RecipeBookMenu<Container> {
             if (!moveItemStackTo(stack, FOUNDRY_SLOTS, PLAYER_SLOTS_END, true)) {
                 return ItemStack.EMPTY;
             }
-        } else if (AlloyFoundryBlockEntity.isFuel(stack)) {
+        } else if (AlloyFoundryBlockEntity.isFuel(stack) && !stack.is(ModTags.PURIFIED_COAL)) {
             if (!moveItemStackTo(stack, AlloyFoundryBlockEntity.FUEL_SLOT, AlloyFoundryBlockEntity.FUEL_SLOT + 1,
                     false)) {
                 return ItemStack.EMPTY;

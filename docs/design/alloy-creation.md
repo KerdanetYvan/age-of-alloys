@@ -71,14 +71,17 @@
 | Charbon, charbon de bois | 2 | 1 600 | 800 | 4 |
 | Bloc de charbon | 3 | 16 000 | 5 333 | 26 |
 | Seau de lave | 3 | 20 000 | 6 667 | 33 |
+| Charbon purifié | 3 (par étiquette) | 40 | 13 | une fraction de lot (voir ci-dessous) |
+
+**Le charbon purifié, un combustible de gâchis (#195).** Un testeur le prenait pour un combustible : il en est un, mais exprès ridicule. Il brûle au niveau 3 pendant 40 ticks dans le jeu (2 secondes dans un four), soit environ 13 ticks dans la fonderie, pour une fonte de 200 ticks : le brûler fait perdre le carbone de l'acier pour presque rien. Son niveau ne se déduit pas de sa durée (le niveau 1 serait le résultat de la règle) : il est dans l'étiquette d'objets `ageofalloys:heat_3_fuels`, qui prime sur la durée. La durée est la constante `Heat.PURIFIED_COAL_BURN_TICKS`, à régler en jouant. Maj + clic sur du charbon purifié l'envoie dans les entrées, pas dans la case combustible.
 
 **Risque.** Le niveau de chaleur est la partie la plus incertaine de ce document : il ajoute une règle à implémenter et à expliquer au joueur. Il est isolé dans le ticket des recettes avancées (section 7, ticket 5) : s'il complique trop, on le retire sans toucher à la fonderie ni au bronze. Deux points à régler à l'équilibrage : le seau de lave laisse un seau vide à rendre, et la valeur exacte des seuils.
 
 **Décisions prises à l'implémentation (#89).**
-- Le niveau du feu en cours se lit dans la durée du combustible qui brûle (`burnDuration`, déjà sauvegardée) : aucun champ de plus.
+- Le niveau du feu en cours est gardé dans le champ `burnHeat` (sauvegardé et envoyé au client pour la couleur de la flamme), fixé à l'allumage : il se déduit de la durée du combustible (`Heat.levelOf`), sauf pour les combustibles de l'étiquette `heat_3_fuels` (#195). Un monde sauvegardé avant #195 le déduit de `burnDuration` au chargement.
 - La règle s'applique à deux endroits : au **rallumage**, un combustible trop froid pour la recette n'est **pas consommé** ; pendant la **fonte**, la progression n'avance que si le feu en cours est assez chaud (sinon elle redescend, comme sans recette).
 - Le seau de lave laisse un **seau vide** dans l'emplacement du combustible, comme un four ; un entonnoir sur un côté peut le retirer.
-- Pour la durée de combustion (#163), `burnDuration` et `burnTime` gardent la durée du jeu : seule la baisse de `burnTime` change (`Heat.burnSpeed`). Le niveau, lu dans `burnDuration`, la flamme de l'écran et la sauvegarde restent donc inchangés.
+- Pour la durée de combustion (#163), `burnDuration` et `burnTime` gardent la durée du jeu : seule la baisse de `burnTime` change (`Heat.burnSpeed`, qui prend le niveau du feu). La flamme de l'écran et la sauvegarde de la durée restent donc inchangées.
 - Aucun retour n'est donné au joueur quand un combustible est trop froid : à surveiller en jouant (info-bulle ou succès, hors de ce ticket).
 
 ## 5. Format de la recette

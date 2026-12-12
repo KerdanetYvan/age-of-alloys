@@ -40,6 +40,8 @@ Each recipe asks for a **heat level**. A hotter fuel also suits the cooler recip
 
 A fuel that is too cool for the recipe **is not consumed**. A lava bucket leaves an empty bucket.
 
+One exception: {% include icon.html id="purified_coal" s=2 %} **purified coal** burns at level 3, but for **barely a second** (2 seconds in a furnace): using it as a fuel is a waste, better keep it for steel.
+
 ### A hot fire burns fast
 
 In the foundry, the reserve of a fuel goes down **faster when it is hot**: level 1 burns normally, level 2 **twice as fast**, level 3 **three times as fast**. The furnace does not change. A melting takes 10 seconds (200 ticks):

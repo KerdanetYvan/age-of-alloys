@@ -17,6 +17,13 @@ public final class ModTags {
     public static final TagKey<Item> PURIFIED_COAL = TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(AgeOfAlloys.MOD_ID, "purified_coal"));
 
+    /**
+     * The fuels that burn at heat level 3 in the foundry whatever their burn time (purified coal burns for
+     * a moment only). The other fuels get their level from their burn time (see {@code Heat}).
+     */
+    public static final TagKey<Item> HEAT_3_FUELS = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(AgeOfAlloys.MOD_ID, "heat_3_fuels"));
+
     /** The tag of the ingots of a metal, for example {@code forge:ingots/bronze}. */
     public static TagKey<Item> ingot(Metal metal) {
         return TagKey.create(Registries.ITEM,

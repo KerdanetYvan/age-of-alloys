@@ -1,7 +1,6 @@
 package fr.kerdanetyvan.ageofalloys.client;
 
 import fr.kerdanetyvan.ageofalloys.AgeOfAlloys;
-import fr.kerdanetyvan.ageofalloys.content.Heat;
 import fr.kerdanetyvan.ageofalloys.menu.AlloyFoundryMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.ImageButton;
@@ -67,7 +66,7 @@ public class AlloyFoundryScreen extends AbstractContainerScreen<AlloyFoundryMenu
         // Rounded up, so that one line remains while the fire burns: it must not vanish before the fuel is gone.
         int flameHeight = burnDuration > 0 ? (menu.getBurnTime() * 14 + burnDuration - 1) / burnDuration : 0;
         // One flame per heat level, 14 pixels apart in the texture: orange, orange-red, blue.
-        int flameU = 176 + (Heat.levelOf(burnDuration) - 1) * 14;
+        int flameU = 176 + (Math.max(menu.getBurnHeat(), 1) - 1) * 14;
         graphics.blit(TEXTURE, leftPos + 75, topPos + 36 + 14 - flameHeight, flameU, 14 - flameHeight, 14, flameHeight);
 
         // The arrow grows from left to right with the progress of the melting.

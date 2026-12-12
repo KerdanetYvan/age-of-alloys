@@ -6,6 +6,7 @@ import fr.kerdanetyvan.ageofalloys.recipe.AlloyIngredient;
 import fr.kerdanetyvan.ageofalloys.recipe.AlloyingRecipe;
 import fr.kerdanetyvan.ageofalloys.registry.ModBlockEntities;
 import fr.kerdanetyvan.ageofalloys.registry.ModRecipeTypes;
+import fr.kerdanetyvan.ageofalloys.registry.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -82,6 +83,8 @@ public class AlloyFoundryBlockEntity extends BlockEntity implements MenuProvider
     private int burnTime;
     /** Total duration of the fuel being burnt, for the flame of the interface. */
     private int burnDuration;
+    /** Heat level (1 to 3) of the fire in progress: the level of the fuel being burnt (see heatOf). */
+    private int burnHeat;
     /** Ticks of melting done on the current batch. */
     private int progress;
     /** Ticks the current recipe takes (0 when there is nothing to melt). */
@@ -96,6 +99,8 @@ public class AlloyFoundryBlockEntity extends BlockEntity implements MenuProvider
                     return burnTime;
                 case AlloyFoundryMenu.DATA_BURN_DURATION:
                     return burnDuration;
+                case AlloyFoundryMenu.DATA_BURN_HEAT:
+                    return burnHeat;
                 case AlloyFoundryMenu.DATA_PROGRESS:
                     return progress;
                 case AlloyFoundryMenu.DATA_PROGRESS_MAX:
@@ -125,6 +130,14 @@ public class AlloyFoundryBlockEntity extends BlockEntity implements MenuProvider
         return ForgeHooks.getBurnTime(stack, RecipeType.SMELTING) > 0;
     }
 
+    /**
+     * The heat level of a fuel: 3 for the fuels of the {@code heat_3_fuels} tag whatever their burn time
+     * (purified coal), else the level its burn time gives (see {@link Heat#levelOf}).
+     */
+    public static int heatOf(ItemStack fuel, int burnTicks) {
+        return fuel.is(ModTags.HEAT_3_FUELS) ? 3 : Heat.levelOf(burnTicks);
+    }
+
     public ItemStackHandler getInventory() {
         return inventory;
     }
@@ -141,7 +154,7 @@ public class AlloyFoundryBlockEntity extends BlockEntity implements MenuProvider
     public static void serverTick(Level level, BlockPos pos, BlockState state, AlloyFoundryBlockEntity foundry) {
         if (foundry.burnTime > 0) {
             // A hotter fire burns its fuel faster: level 1 as is, level 2 twice as fast, level 3 three times.
-            foundry.burnTime = Math.max(foundry.burnTime - Heat.burnSpeed(foundry.burnDuration), 0);
+            foundry.burnTime = Math.max(foundry.burnTime - Heat.burnSpeed(foundry.burnHeat), 0);
         }
 
         AlloyingRecipe recipe = foundry.recipeCheck.getRecipeFor(foundry.recipeInputs, level).orElse(null);
@@ -151,9 +164,11 @@ public class AlloyFoundryBlockEntity extends BlockEntity implements MenuProvider
             ItemStack fuel = foundry.inventory.getStackInSlot(FUEL_SLOT);
             int duration = fuel.isEmpty() ? 0 : ForgeHooks.getBurnTime(fuel, RecipeType.SMELTING);
             // The fuel must burn, and be hot enough for the recipe: a cold fuel is not wasted.
-            if (duration > 0 && Heat.levelOf(duration) >= recipe.heat()) {
+            int heat = heatOf(fuel, duration);
+            if (duration > 0 && heat >= recipe.heat()) {
                 foundry.burnDuration = duration;
                 foundry.burnTime = duration;
+                foundry.burnHeat = heat;
                 // What the fuel leaves behind (an empty bucket for a lava bucket) takes its place, like a furnace.
                 ItemStack remaining = fuel.getCraftingRemainingItem();
                 fuel.shrink(1);
@@ -164,7 +179,7 @@ public class AlloyFoundryBlockEntity extends BlockEntity implements MenuProvider
         }
 
         // The progress only moves if the fire in progress is hot enough for the recipe.
-        if (foundry.burnTime > 0 && canWork && Heat.levelOf(foundry.burnDuration) >= recipe.heat()) {
+        if (foundry.burnTime > 0 && canWork && foundry.burnHeat >= recipe.heat()) {
             foundry.progressMax = recipe.time();
             foundry.progress++;
             if (foundry.progress >= foundry.progressMax) {
@@ -254,6 +269,7 @@ public class AlloyFoundryBlockEntity extends BlockEntity implements MenuProvider
         tag.put("Inventory", inventory.serializeNBT());
         tag.putInt("BurnTime", burnTime);
         tag.putInt("BurnDuration", burnDuration);
+        tag.putInt("BurnHeat", burnHeat);
         tag.putInt("Progress", progress);
         tag.putInt("ProgressMax", progressMax);
     }
@@ -264,6 +280,8 @@ public class AlloyFoundryBlockEntity extends BlockEntity implements MenuProvider
         inventory.deserializeNBT(tag.getCompound("Inventory"));
         burnTime = tag.getInt("BurnTime");
         burnDuration = tag.getInt("BurnDuration");
+        // A world saved before the heat of a fire was kept: it comes from the burn time, as it did.
+        burnHeat = tag.contains("BurnHeat") ? tag.getInt("BurnHeat") : Heat.levelOf(burnDuration);
         progress = tag.getInt("Progress");
         progressMax = tag.getInt("ProgressMax");
     }

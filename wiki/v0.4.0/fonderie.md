@@ -40,6 +40,8 @@ Chaque recette demande un **niveau de chaleur**. Un combustible plus chaud convi
 
 Un combustible trop froid pour la recette **n'est pas consommé**. Un seau de lave laisse un seau vide.
 
+Une exception : le {% include icon.html id="purified_coal" s=2 %} **charbon purifié** brûle au niveau 3, mais **à peine une seconde** (2 secondes dans un four) : l'utiliser comme combustible est un gâchis, il vaut mieux le garder pour l'acier.
+
 ### Un feu chaud brûle vite
 
 Dans la fonderie, la réserve d'un combustible baisse **plus vite quand il est chaud** : le niveau 1 brûle normalement, le niveau 2 **deux fois plus vite**, le niveau 3 **trois fois plus vite**. Le four ne change pas. Une fonte dure 10 secondes (200 ticks) :

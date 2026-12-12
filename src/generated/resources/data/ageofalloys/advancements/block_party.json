@@ -1,0 +1,128 @@
+{
+  "parent": "ageofalloys:smelter",
+  "criteria": {
+    "has_aluminum_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ageofalloys:aluminum_block"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_bronze_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ageofalloys:bronze_block"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_duralumin_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ageofalloys:duralumin_block"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_magnesium_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ageofalloys:magnesium_block"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_manganese_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ageofalloys:manganese_block"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_steel_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ageofalloys:steel_block"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_tin_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ageofalloys:tin_block"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.ageofalloys.block_party.description"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+      "item": "ageofalloys:steel_block"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.ageofalloys.block_party.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_bronze_block"
+    ],
+    [
+      "has_duralumin_block"
+    ],
+    [
+      "has_steel_block"
+    ],
+    [
+      "has_tin_block"
+    ],
+    [
+      "has_aluminum_block"
+    ],
+    [
+      "has_magnesium_block"
+    ],
+    [
+      "has_manganese_block"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

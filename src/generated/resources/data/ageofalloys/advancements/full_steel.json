@@ -1,0 +1,79 @@
+{
+  "parent": "ageofalloys:under_armor",
+  "criteria": {
+    "has_steel_gear": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ageofalloys:steel_helmet"
+            ]
+          },
+          {
+            "items": [
+              "ageofalloys:steel_chestplate"
+            ]
+          },
+          {
+            "items": [
+              "ageofalloys:steel_leggings"
+            ]
+          },
+          {
+            "items": [
+              "ageofalloys:steel_boots"
+            ]
+          },
+          {
+            "items": [
+              "ageofalloys:steel_pickaxe"
+            ]
+          },
+          {
+            "items": [
+              "ageofalloys:steel_axe"
+            ]
+          },
+          {
+            "items": [
+              "ageofalloys:steel_shovel"
+            ]
+          },
+          {
+            "items": [
+              "ageofalloys:steel_hoe"
+            ]
+          },
+          {
+            "items": [
+              "ageofalloys:steel_sword"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.ageofalloys.full_steel.description"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "item": "ageofalloys:steel_chestplate",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.ageofalloys.full_steel.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_steel_gear"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

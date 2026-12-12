@@ -7,7 +7,9 @@ import fr.kerdanetyvan.ageofalloys.registry.ModAdvancements;
 import fr.kerdanetyvan.ageofalloys.registry.ModBlocks;
 import fr.kerdanetyvan.ageofalloys.registry.ModItems;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.FrameType;
@@ -118,7 +120,26 @@ public class ModAdvancementProvider implements ForgeAdvancementProvider.Advancem
             }
             armor.addCriterion("has_" + metal.id() + "_armor", InventoryChangeTrigger.TriggerInstance.hasItems(pieces));
         }
-        save(armor, "under_armor", saver, helper);
+        Advancement underArmor = save(armor, "under_armor", saver, helper);
+
+        // The full gear of an alloy (four armor pieces and five tools) at once: one goal per alloy, then a
+        // challenge for the three. Both use the same inventory criteria, nothing special to trigger. An
+        // advancement has a single parent, so the challenge hangs from the last goal (steel).
+        Advancement lastSet = underArmor;
+        Map<String, InventoryChangeTrigger.TriggerInstance> sets = new LinkedHashMap<>();
+        for (Metal metal : alloys()) {
+            Item[] gear = gearOf(metal);
+            String criterion = "has_" + metal.id() + "_gear";
+            lastSet = save(builder("full_" + metal.id(), underArmor,
+                            itemNamed(metal.armorName(ArmorItem.Type.CHESTPLATE)), FrameType.GOAL)
+                            .addCriterion(criterion, InventoryChangeTrigger.TriggerInstance.hasItems(gear)),
+                    "full_" + metal.id(), saver, helper);
+            sets.put(criterion, InventoryChangeTrigger.TriggerInstance.hasItems(gear));
+        }
+        Advancement.Builder fullSet = builder("full_set", lastSet, ModItems.STEEL_CHESTPLATE.get(),
+                FrameType.CHALLENGE);
+        sets.forEach(fullSet::addCriterion);
+        save(fullSet, "full_set", saver, helper);
 
         Advancement.Builder best = builder("best_of_every_metal", almostDiamond, ModItems.BRONZE_INGOT.get(),
                 FrameType.CHALLENGE);
@@ -181,6 +202,18 @@ public class ModAdvancementProvider implements ForgeAdvancementProvider.Advancem
     }
 
     /** Finds an item of the mod by its registered name, and fails loudly if it does not exist. */
+    /** The four armor pieces and the five tools of an alloy. */
+    private static Item[] gearOf(Metal metal) {
+        List<Item> gear = new ArrayList<>();
+        for (ArmorItem.Type type : ArmorItem.Type.values()) {
+            gear.add(itemNamed(metal.armorName(type)));
+        }
+        for (ToolType type : ToolType.values()) {
+            gear.add(itemNamed(metal.toolName(type)));
+        }
+        return gear.toArray(new Item[0]);
+    }
+
     private static Item itemNamed(String name) {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(AgeOfAlloys.MOD_ID, name);
         Item item = ForgeRegistries.ITEMS.getValue(id);

@@ -1,10 +1,12 @@
 package fr.kerdanetyvan.ageofalloys.menu;
 
 import fr.kerdanetyvan.ageofalloys.block.AlloyFoundryBlockEntity;
+import fr.kerdanetyvan.ageofalloys.recipe.AlloyingRecipe;
 import fr.kerdanetyvan.ageofalloys.registry.ModBlocks;
 import fr.kerdanetyvan.ageofalloys.registry.ModMenuTypes;
 import fr.kerdanetyvan.ageofalloys.registry.ModRecipeBookTypes;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.protocol.game.ClientboundPlaceGhostRecipePacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
@@ -148,8 +150,8 @@ public class AlloyFoundryMenu extends RecipeBookMenu<Container> {
         return stillValid(access, player, ModBlocks.ALLOY_FOUNDRY.get());
     }
 
-    // The recipe book part. The book is for looking recipes up: our ingredients are tags with quantities,
-    // so a click on a recipe places nothing (see handlePlacement) and most of these methods stay simple.
+    // The recipe book part. Our ingredients are tags with quantities, so the placement of a recipe is our
+    // own (see handlePlacement and AlloyFoundryPlacement) and most of these methods stay simple.
 
     /** Tells the book what the player could use: the bag (added by the book) and the four inputs. */
     @Override
@@ -159,7 +161,7 @@ public class AlloyFoundryMenu extends RecipeBookMenu<Container> {
         }
     }
 
-    /** Only used to empty the grid before placing a recipe, which this menu never does. */
+    /** Only used by the game's own placement, which this menu does not use (AlloyFoundryPlacement does). */
     @Override
     public void clearCraftingContent() {
     }
@@ -200,8 +202,17 @@ public class AlloyFoundryMenu extends RecipeBookMenu<Container> {
         return slot != AlloyFoundryBlockEntity.FUEL_SLOT;
     }
 
-    /** No placement aid: the server ignores the click of the book on a recipe. */
+    /**
+     * A click of the book on a recipe. When the player has the ingredients, they are put in the inputs
+     * (shift + click: as many batches as possible). Otherwise the player gets a preview of the recipe: the
+     * server sends the game's own "ghost recipe" packet, and the client draws the ghost in the slots.
+     */
     @Override
     public void handlePlacement(boolean placeAll, @NotNull Recipe<?> recipe, @NotNull ServerPlayer player) {
+        if (recipe instanceof AlloyingRecipe alloying
+                && AlloyFoundryPlacement.place(alloying, placeAll, player.getInventory(), inputs)) {
+            return;
+        }
+        player.connection.send(new ClientboundPlaceGhostRecipePacket(containerId, recipe));
     }
 }

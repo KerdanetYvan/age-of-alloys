@@ -86,6 +86,8 @@ public class AlloyFoundryScreen extends AbstractContainerScreen<AlloyFoundryMenu
         } else {
             recipeBook.render(graphics, mouseX, mouseY, partialTick);
             super.render(graphics, mouseX, mouseY, partialTick);
+            // The ghost of the recipe clicked in the book, over the slots (the furnace screen does the same).
+            recipeBook.renderGhostRecipe(graphics, leftPos, topPos, true, partialTick);
         }
         renderTooltip(graphics, mouseX, mouseY);
         recipeBook.renderTooltip(graphics, leftPos, topPos, mouseX, mouseY);

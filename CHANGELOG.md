@@ -8,6 +8,7 @@ et le projet suit le [Versionnement Sémantique](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
+- Un succès caché récompense celui qui gaspille la ressource la plus précieuse de l'acier. Il n'apparaît dans l'onglet qu'une fois obtenu : à vous de trouver comment.
 - Le charbon purifié brûle, mais à peine un instant : c'est un combustible de chaleur 3 (le plus chaud) qui ne dure que 2 secondes dans un four, et une fraction de seconde dans la fonderie. Un clin d'œil pour ceux qui essaient : c'est un gâchis, il vaut mieux le garder pour l'acier. Maj + clic sur du charbon purifié continue de l'envoyer dans les entrées de la fonderie, pas dans la case combustible.
 - Un clic sur une recette du livre de la fonderie que l'on peut faire place ses ingrédients dans les entrées (Maj + clic : autant de fois que possible, jusqu'à une pile). Ce qui était dans les entrées retourne dans le sac. Pour une recette qu'on ne peut pas encore faire, le clic en montre un aperçu : les ingrédients apparaissent en transparence dans les entrées, avec leur quantité, et le résultat dans la sortie. L'aperçu disparaît quand on clique un emplacement de la fonderie.
 

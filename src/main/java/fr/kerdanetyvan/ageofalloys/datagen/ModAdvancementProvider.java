@@ -3,6 +3,7 @@ package fr.kerdanetyvan.ageofalloys.datagen;
 import fr.kerdanetyvan.ageofalloys.AgeOfAlloys;
 import fr.kerdanetyvan.ageofalloys.content.Metal;
 import fr.kerdanetyvan.ageofalloys.content.ToolType;
+import fr.kerdanetyvan.ageofalloys.registry.ModAdvancements;
 import fr.kerdanetyvan.ageofalloys.registry.ModItems;
 import java.util.ArrayList;
 import java.util.List;
@@ -10,6 +11,7 @@ import java.util.function.Consumer;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.FrameType;
 import net.minecraft.advancements.RequirementsStrategy;
+import net.minecraft.advancements.critereon.ImpossibleTrigger;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
@@ -106,17 +108,30 @@ public class ModAdvancementProvider implements ForgeAdvancementProvider.Advancem
             best.addCriterion("has_" + metal.ingotName(), has(ModItems.ingotOf(metal).get()));
         }
         save(best, "best_of_every_metal", saver, helper);
+
+        // Hidden: it only shows in the tab once obtained. The challenge frame gives it the spiky border. Nothing
+        // can fill its criterion: the foundry gives it itself, when it burns purified coal (see
+        // AlloyFoundryBlockEntity).
+        save(builder("resource_waster", crucible,ModItems.PURIFIED_COAL.get(), FrameType.CHALLENGE, true)
+                        .addCriterion(ModAdvancements.BURNED_PURIFIED_COAL, new ImpossibleTrigger.TriggerInstance()),
+                "resource_waster", saver, helper);
+    }
+
+    private static Advancement.Builder builder(String id, @Nullable Advancement parent, ItemLike icon, FrameType frame) {
+        return builder(id, parent, icon, frame, false);
     }
 
     /**
      * Starts an advancement: its icon, its frame and its texts (by language key). Only the root has the
      * background (it names the tab). The tasks stay quiet, the goals and the challenge are announced in the chat.
+     * A hidden advancement does not show in the tab until it is obtained.
      */
-    private static Advancement.Builder builder(String id, @Nullable Advancement parent, ItemLike icon, FrameType frame) {
+    private static Advancement.Builder builder(String id, @Nullable Advancement parent, ItemLike icon, FrameType frame,
+            boolean hidden) {
         Advancement.Builder builder = Advancement.Builder.advancement().display(icon,
                 Component.translatable("advancements." + AgeOfAlloys.MOD_ID + "." + id + ".title"),
                 Component.translatable("advancements." + AgeOfAlloys.MOD_ID + "." + id + ".description"),
-                parent == null ? BACKGROUND : null, frame, true, frame != FrameType.TASK, false);
+                parent == null ? BACKGROUND : null, frame, true, frame != FrameType.TASK, hidden);
         if (parent != null) {
             builder.parent(parent);
         }

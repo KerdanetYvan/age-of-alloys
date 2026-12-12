@@ -4,13 +4,17 @@ import fr.kerdanetyvan.ageofalloys.content.Heat;
 import fr.kerdanetyvan.ageofalloys.menu.AlloyFoundryMenu;
 import fr.kerdanetyvan.ageofalloys.recipe.AlloyIngredient;
 import fr.kerdanetyvan.ageofalloys.recipe.AlloyingRecipe;
+import fr.kerdanetyvan.ageofalloys.registry.ModAdvancements;
 import fr.kerdanetyvan.ageofalloys.registry.ModBlockEntities;
 import fr.kerdanetyvan.ageofalloys.registry.ModRecipeTypes;
 import fr.kerdanetyvan.ageofalloys.registry.ModTags;
+import java.util.UUID;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
@@ -89,6 +93,8 @@ public class AlloyFoundryBlockEntity extends BlockEntity implements MenuProvider
     private int progress;
     /** Ticks the current recipe takes (0 when there is nothing to melt). */
     private int progressMax;
+    /** The last player who opened the foundry: who gets the advancements it earns on its own. */
+    private @Nullable UUID lastUser;
 
     /** The numbers the server keeps in sync with the client while the menu is open (flame, progress bar). */
     private final ContainerData data = new ContainerData() {
@@ -169,6 +175,9 @@ public class AlloyFoundryBlockEntity extends BlockEntity implements MenuProvider
                 foundry.burnDuration = duration;
                 foundry.burnTime = duration;
                 foundry.burnHeat = heat;
+                if (fuel.is(ModTags.PURIFIED_COAL)) {
+                    foundry.awardResourceWaster(level);
+                }
                 // What the fuel leaves behind (an empty bucket for a lava bucket) takes its place, like a furnace.
                 ItemStack remaining = fuel.getCraftingRemainingItem();
                 fuel.shrink(1);
@@ -234,8 +243,26 @@ public class AlloyFoundryBlockEntity extends BlockEntity implements MenuProvider
         return Component.translatable("block.ageofalloys.alloy_foundry");
     }
 
+    /**
+     * Gives the hidden "resource waster" advancement to the last player who opened the foundry, when it
+     * burns purified coal: the foundry works alone, so this is the closest it has to a player. Nothing
+     * happens if that player is offline.
+     */
+    private void awardResourceWaster(Level level) {
+        if (lastUser == null || level.getServer() == null) {
+            return;
+        }
+        ServerPlayer player = level.getServer().getPlayerList().getPlayer(lastUser);
+        Advancement advancement = level.getServer().getAdvancements().getAdvancement(ModAdvancements.RESOURCE_WASTER);
+        if (player != null && advancement != null) {
+            player.getAdvancements().award(advancement, ModAdvancements.BURNED_PURIFIED_COAL);
+        }
+    }
+
     @Override
     public AbstractContainerMenu createMenu(int id, @NotNull Inventory playerInventory, @NotNull Player player) {
+        lastUser = player.getUUID();
+        setChanged();
         return new AlloyFoundryMenu(id, playerInventory, inventory, data, ContainerLevelAccess.create(level, worldPosition));
     }
 
@@ -272,6 +299,9 @@ public class AlloyFoundryBlockEntity extends BlockEntity implements MenuProvider
         tag.putInt("BurnHeat", burnHeat);
         tag.putInt("Progress", progress);
         tag.putInt("ProgressMax", progressMax);
+        if (lastUser != null) {
+            tag.putUUID("LastUser", lastUser);
+        }
     }
 
     @Override
@@ -284,6 +314,7 @@ public class AlloyFoundryBlockEntity extends BlockEntity implements MenuProvider
         burnHeat = tag.contains("BurnHeat") ? tag.getInt("BurnHeat") : Heat.levelOf(burnDuration);
         progress = tag.getInt("Progress");
         progressMax = tag.getInt("ProgressMax");
+        lastUser = tag.hasUUID("LastUser") ? tag.getUUID("LastUser") : null;
     }
 
     /** Throws the whole content into the world, when the foundry is broken. */

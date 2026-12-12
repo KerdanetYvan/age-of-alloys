@@ -1,0 +1,29 @@
+{
+  "parent": "ageofalloys:crucible",
+  "criteria": {
+    "burned_purified_coal": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.ageofalloys.resource_waster.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "item": "ageofalloys:purified_coal"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.ageofalloys.resource_waster.title"
+    }
+  },
+  "requirements": [
+    [
+      "burned_purified_coal"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

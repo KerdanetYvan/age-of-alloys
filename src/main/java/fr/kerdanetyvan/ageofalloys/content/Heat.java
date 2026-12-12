@@ -14,7 +14,7 @@ public final class Heat {
     public static final int LEVEL_3_MIN_TICKS = 10000;
     /**
      * How long purified coal burns, in ticks (2 seconds): a heat 3 fuel, but so brief that burning it is a
-     * waste, since it is the carbon of steel. In the foundry, at level 3, that is about 13 ticks.
+     * waste, since it is the carbon of steel. It burns as long as it says in the foundry too (see {@link FuelTier}).
      */
     public static final int PURIFIED_COAL_BURN_TICKS = 40;
 
@@ -27,15 +27,6 @@ public final class Heat {
         } else {
             return 1;
         }
-    }
-
-    /**
-     * How many ticks of fuel the foundry burns each game tick: the heat level of the fire. A hotter fire
-     * burns its fuel faster, so a coal block lasts a third of its burn time (see
-     * docs/design/alloy-creation.md, section 4). Never below 1: a fire always burns down.
-     */
-    public static int burnSpeed(int heatLevel) {
-        return Math.max(heatLevel, 1);
     }
 
     private Heat() {

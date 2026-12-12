@@ -63,17 +63,23 @@
 | 3 | au moins 10 000 ticks | bloc de charbon, seau de lave | Acier |
 
 - Un combustible d'un niveau supérieur convient aussi aux recettes d'un niveau inférieur.
-- **Un feu chaud brûle vite (#163).** Dans la fonderie, la réserve du combustible baisse de son niveau de chaleur à chaque tick : niveau 1 normalement, niveau 2 deux fois plus vite, niveau 3 trois fois plus vite. Le four ne change pas.
+- **Trois durées de combustion (#203, qui remplace #163).** Le coût en combustible était trop généreux : une planche donnait 12 lingots de bronze, contre 1,5 dans un four, parce qu'une fonte de 200 ticks fournit un lot entier. Dans la fonderie, un combustible brûle donc une durée de **palier**, rapide (100 ticks, une demi-fonte), modérée (400, 2 fontes) ou longue (1 600, 8 fontes), indépendante de sa chaleur et de sa durée dans le four. Le feu ne brûle plus plus vite quand il est chaud (le #163 est retiré) ; la chaleur ne sert plus qu'à débloquer les recettes. Le four ne change pas.
 
-| Combustible | Niveau | Durée du jeu | Durée dans la fonderie | Lots de 200 ticks |
-|---|---|---|---|---|
-| Planches, bâtons | 1 | inchangée | inchangée | inchangé |
-| Charbon, charbon de bois | 2 | 1 600 | 800 | 4 |
-| Bloc de charbon | 3 | 16 000 | 5 333 | 26 |
-| Seau de lave | 3 | 20 000 | 6 667 | 33 |
-| Charbon purifié | 3 (par étiquette) | 40 | 13 | une fraction de lot (voir ci-dessous) |
+| Combustible | Chaleur | Durée du jeu | Palier | Durée dans la fonderie | Lots de 200 ticks |
+|---|---|---|---|---|---|
+| Seau de lave | 3 | 20 000 | longue | 1 600 | 8 |
+| Bloc de charbon | 3 | 16 000 | rapide | 100 | 0,5 |
+| Charbon purifié | 3 (par étiquette) | 40 | (exception) | 40 | 0,2 |
+| Bloc d'algues séchées | 2 | 4 000 | longue | 1 600 | 8 |
+| Bâton de blaze | 2 | 2 400 | modérée | 400 | 2 |
+| Charbon, charbon de bois | 2 | 1 600 | rapide | 100 | 0,5 |
+| Bateaux, planches, bûches et le bois de 300 ticks et plus | 1 | 300 à 1 200 | longue | 1 600 | 8 |
+| Portes, panneaux, outils et dalles en bois (150 à 299) | 1 | 150 à 299 | modérée | 400 | 2 |
+| Bâtons, pousses, bols, bambou (moins de 150), algues séchées | 1 | 50 à 200 | rapide | 100 | 0,5 |
 
-**Le charbon purifié, un combustible de gâchis (#195).** Un testeur le prenait pour un combustible : il en est un, mais exprès ridicule. Il brûle au niveau 3 pendant 40 ticks dans le jeu (2 secondes dans un four), soit environ 13 ticks dans la fonderie, pour une fonte de 200 ticks : le brûler fait perdre le carbone de l'acier pour presque rien. Son niveau ne se déduit pas de sa durée (le niveau 1 serait le résultat de la règle) : il est dans l'étiquette d'objets `ageofalloys:heat_3_fuels`, qui prime sur la durée. La durée est la constante `Heat.PURIFIED_COAL_BURN_TICKS`, à régler en jouant. Maj + clic sur du charbon purifié l'envoie dans les entrées, pas dans la case combustible.
+Le palier est choisi à la main pour les combustibles nommés, par les étiquettes `ageofalloys:foundry_fast_fuels`, `foundry_moderate_fuels` et `foundry_long_fuels` (`ModItemTagsProvider`). Les autres suivent `FuelTier.fallback` : chaleur 1, selon la durée du jeu (300 ticks et plus : longue, 150 à 299 : modérée, moins : rapide) ; chaleur 2 ou 3 : modérée. La durée n'est jamais plus longue que celle du jeu, ce qui garde le charbon purifié bref. **Conséquences assumées** : une planche (longue) fait 8 fontes, soit 32 lingots de bronze, et un bloc de charbon (rapide) ne fait qu'une demi-fonte d'acier : ces valeurs sont un choix de conception, à ajuster en jouant.
+
+**Le charbon purifié, un combustible de gâchis (#195).** Un testeur le prenait pour un combustible : il en est un, mais exprès ridicule. Il brûle au niveau 3 pendant 40 ticks dans le jeu (2 secondes dans un four), soit la même durée dans la fonderie (le palier ne la rallonge jamais), pour une fonte de 200 ticks : le brûler fait perdre le carbone de l'acier pour presque rien. Son niveau ne se déduit pas de sa durée (le niveau 1 serait le résultat de la règle) : il est dans l'étiquette d'objets `ageofalloys:heat_3_fuels`, qui prime sur la durée. La durée est la constante `Heat.PURIFIED_COAL_BURN_TICKS`, à régler en jouant. Maj + clic sur du charbon purifié l'envoie dans les entrées, pas dans la case combustible.
 
 **Risque.** Le niveau de chaleur est la partie la plus incertaine de ce document : il ajoute une règle à implémenter et à expliquer au joueur. Il est isolé dans le ticket des recettes avancées (section 7, ticket 5) : s'il complique trop, on le retire sans toucher à la fonderie ni au bronze. Deux points à régler à l'équilibrage : le seau de lave laisse un seau vide à rendre, et la valeur exacte des seuils.
 
@@ -81,7 +87,7 @@
 - Le niveau du feu en cours est gardé dans le champ `burnHeat` (sauvegardé et envoyé au client pour la couleur de la flamme), fixé à l'allumage : il se déduit de la durée du combustible (`Heat.levelOf`), sauf pour les combustibles de l'étiquette `heat_3_fuels` (#195). Un monde sauvegardé avant #195 le déduit de `burnDuration` au chargement.
 - La règle s'applique à deux endroits : au **rallumage**, un combustible trop froid pour la recette n'est **pas consommé** ; pendant la **fonte**, la progression n'avance que si le feu en cours est assez chaud (sinon elle redescend, comme sans recette).
 - Le seau de lave laisse un **seau vide** dans l'emplacement du combustible, comme un four ; un entonnoir sur un côté peut le retirer.
-- Pour la durée de combustion (#163), `burnDuration` et `burnTime` gardent la durée du jeu : seule la baisse de `burnTime` change (`Heat.burnSpeed`, qui prend le niveau du feu). La flamme de l'écran et la sauvegarde de la durée restent donc inchangées.
+- Pour la durée de combustion (#203), `burnDuration` et `burnTime` prennent la durée du palier du combustible (`AlloyFoundryBlockEntity.foundryBurnTicks`) et baissent de 1 par tick. La flamme de l'écran se règle toujours sur `burnTime / burnDuration`.
 - Aucun retour n'est donné au joueur quand un combustible est trop froid : à surveiller en jouant (info-bulle ou succès, hors de ce ticket).
 
 ## 5. Format de la recette

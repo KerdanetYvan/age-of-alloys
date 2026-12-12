@@ -1,5 +1,6 @@
 package fr.kerdanetyvan.ageofalloys.block;
 
+import fr.kerdanetyvan.ageofalloys.content.FuelTier;
 import fr.kerdanetyvan.ageofalloys.content.Heat;
 import fr.kerdanetyvan.ageofalloys.menu.AlloyFoundryMenu;
 import fr.kerdanetyvan.ageofalloys.recipe.AlloyIngredient;
@@ -144,6 +145,25 @@ public class AlloyFoundryBlockEntity extends BlockEntity implements MenuProvider
         return fuel.is(ModTags.HEAT_3_FUELS) ? 3 : Heat.levelOf(burnTicks);
     }
 
+    /**
+     * How long a fuel burns in the foundry: the duration of its tier (the tags name the tier of the fuels we
+     * chose, the others follow {@link FuelTier#fallback}), but never longer than the fuel burns in a furnace,
+     * so purified coal stays brief.
+     */
+    public static int foundryBurnTicks(ItemStack fuel, int burnTicks, int heat) {
+        FuelTier tier;
+        if (fuel.is(ModTags.FOUNDRY_LONG_FUELS)) {
+            tier = FuelTier.LONG;
+        } else if (fuel.is(ModTags.FOUNDRY_MODERATE_FUELS)) {
+            tier = FuelTier.MODERATE;
+        } else if (fuel.is(ModTags.FOUNDRY_FAST_FUELS)) {
+            tier = FuelTier.FAST;
+        } else {
+            tier = FuelTier.fallback(heat, burnTicks);
+        }
+        return Math.min(tier.ticks(), burnTicks);
+    }
+
     public ItemStackHandler getInventory() {
         return inventory;
     }
@@ -159,8 +179,7 @@ public class AlloyFoundryBlockEntity extends BlockEntity implements MenuProvider
     /** Runs 20 times per second on the server. */
     public static void serverTick(Level level, BlockPos pos, BlockState state, AlloyFoundryBlockEntity foundry) {
         if (foundry.burnTime > 0) {
-            // A hotter fire burns its fuel faster: level 1 as is, level 2 twice as fast, level 3 three times.
-            foundry.burnTime = Math.max(foundry.burnTime - Heat.burnSpeed(foundry.burnHeat), 0);
+            foundry.burnTime--;
         }
 
         AlloyingRecipe recipe = foundry.recipeCheck.getRecipeFor(foundry.recipeInputs, level).orElse(null);
@@ -168,10 +187,11 @@ public class AlloyFoundryBlockEntity extends BlockEntity implements MenuProvider
 
         if (foundry.burnTime == 0 && canWork) {
             ItemStack fuel = foundry.inventory.getStackInSlot(FUEL_SLOT);
-            int duration = fuel.isEmpty() ? 0 : ForgeHooks.getBurnTime(fuel, RecipeType.SMELTING);
+            int gameBurnTicks = fuel.isEmpty() ? 0 : ForgeHooks.getBurnTime(fuel, RecipeType.SMELTING);
             // The fuel must burn, and be hot enough for the recipe: a cold fuel is not wasted.
-            int heat = heatOf(fuel, duration);
-            if (duration > 0 && heat >= recipe.heat()) {
+            int heat = heatOf(fuel, gameBurnTicks);
+            if (gameBurnTicks > 0 && heat >= recipe.heat()) {
+                int duration = foundryBurnTicks(fuel, gameBurnTicks, heat);
                 foundry.burnDuration = duration;
                 foundry.burnTime = duration;
                 foundry.burnHeat = heat;

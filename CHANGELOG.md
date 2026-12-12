@@ -16,6 +16,7 @@ et le projet suit le [Versionnement Sémantique](https://semver.org/lang/fr/).
 - Un clic sur une recette du livre de la fonderie que l'on peut faire place ses ingrédients dans les entrées (Maj + clic : autant de fois que possible, jusqu'à une pile). Ce qui était dans les entrées retourne dans le sac. Pour une recette qu'on ne peut pas encore faire, le clic en montre un aperçu : les ingrédients apparaissent en transparence dans les entrées, avec leur quantité, et le résultat dans la sortie. L'aperçu disparaît quand on clique un emplacement de la fonderie.
 
 ### Modifié
+- La fonderie brûle chaque combustible une durée fixe, rapide (5 secondes), modérée (20 secondes) ou longue (80 secondes), au lieu de reprendre celle du four, pour que le combustible coûte plus cher : une planche donnait 12 lingots de bronze. Le charbon, le charbon de bois et le bloc de charbon sont rapides, le bâton de blaze est modéré, le bois, la lave et le bloc d'algues séchées sont longs. Un feu chaud ne brûle plus plus vite : la chaleur ne sert plus qu'à débloquer les recettes.
 - Le bonus de vitesse de l'armure en duralumin dépend de la pièce : +10 % aux bottes, +6 % aux jambières, +2 % au plastron et au casque, soit +20 % le jeu complet (au lieu de +3 % par pièce, +12 % au total). L'info-bulle de chaque pièce affiche sa propre valeur.
 
 ### Corrigé

@@ -24,6 +24,18 @@ public final class ModTags {
     public static final TagKey<Item> HEAT_3_FUELS = TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(AgeOfAlloys.MOD_ID, "heat_3_fuels"));
 
+    /** The fuels that burn for the fast tier in the foundry (see {@code FuelTier}). */
+    public static final TagKey<Item> FOUNDRY_FAST_FUELS = foundryFuels("fast");
+    /** The fuels that burn for the moderate tier in the foundry. */
+    public static final TagKey<Item> FOUNDRY_MODERATE_FUELS = foundryFuels("moderate");
+    /** The fuels that burn for the long tier in the foundry. */
+    public static final TagKey<Item> FOUNDRY_LONG_FUELS = foundryFuels("long");
+
+    private static TagKey<Item> foundryFuels(String tier) {
+        return TagKey.create(Registries.ITEM,
+                ResourceLocation.fromNamespaceAndPath(AgeOfAlloys.MOD_ID, "foundry_" + tier + "_fuels"));
+    }
+
     /** The tag of the ingots of a metal, for example {@code forge:ingots/bronze}. */
     public static TagKey<Item> ingot(Metal metal) {
         return TagKey.create(Registries.ITEM,

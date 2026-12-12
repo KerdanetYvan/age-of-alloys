@@ -7,6 +7,9 @@ et le projet suit le [Versionnement Sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Corrigé
+- Le livre de recettes de la fonderie tient compte des quantités : une recette n'est grise (faisable) que si on a la quantité de chaque ingrédient, et plus dès qu'on en a un seul. Avec 3 lingots de fer et 1 charbon purifié, la recette de l'acier est rouge jusqu'au 4e lingot.
+
 ## [0.4.0] - 2026-10-28
 
 ### Ajouté

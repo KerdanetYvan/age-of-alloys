@@ -10,7 +10,7 @@
 ![Forge](https://img.shields.io/badge/Forge-47.x-d9672b)
 ![Status](https://img.shields.io/badge/status-beta-yellow)
 ![License](https://img.shields.io/badge/license-All%20Rights%20Reserved-lightgrey)
-<!-- TODO: CurseForge / Modrinth download badges -->
+[![CurseForge](https://img.shields.io/badge/CurseForge-Age%20of%20Alloys-f16436)](https://www.curseforge.com/minecraft/mc-mods/age-of-alloys)
 
 ## Concept
 

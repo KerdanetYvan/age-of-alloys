@@ -51,4 +51,4 @@ Pour la suite, direction [Comment jouer]({{ '/v0.4.0/comment-jouer/' | relative_
 | [Recettes]({{ '/v0.4.0/recettes/' | relative_url }}) | Toutes les recettes : fonderie, alliages, charbon purifié, blocs, outils, armes, armures |
 | [Historique]({{ '/historique/' | relative_url }}) | Les news de toutes les versions |
 
-Le code est sur [GitHub](https://github.com/KerdanetYvan/age-of-alloys). Certaines textures dérivent de celles de Minecraft (propriété de Mojang/Microsoft).
+Le code est sur [GitHub](https://github.com/KerdanetYvan/age-of-alloys), et le mod a sa page sur [CurseForge](https://www.curseforge.com/minecraft/mc-mods/age-of-alloys). Certaines textures dérivent de celles de Minecraft (propriété de Mojang/Microsoft).

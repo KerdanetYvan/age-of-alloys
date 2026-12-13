@@ -47,7 +47,7 @@
     </ul>
   </nav>
   <div class="flames" aria-hidden="true"></div>
-  {% assign this_ver = versions | where: "id", page.version | first %}
+  {% if page.version %}{% assign this_ver = versions | where: "id", page.version | first %}{% endif %}
   {% if this_ver.dev %}
   <p class="old">{{ nav.dev | replace: "%current%", page.version }}</p>
   {% elsif page.version and page.version != latest.id %}

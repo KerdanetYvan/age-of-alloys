@@ -2,6 +2,7 @@
 alloy_foundry: { fr: "Fonderie d'alliages", en: "Alloy Foundry" }
 aluminum_ingot: { fr: "Lingot d'aluminium", en: "Aluminum Ingot" }
 aluminum_ore: { fr: "Minerai d'aluminium", en: "Aluminum Ore" }
+blackstone: { fr: "Blackstone", en: "Blackstone" }
 blast_furnace: { fr: "Haut fourneau", en: "Blast Furnace" }
 blaze_rod: { fr: "Bâton de blaze", en: "Blaze Rod" }
 bronze_axe: { fr: "Hache en bronze", en: "Bronze Axe" }
@@ -18,6 +19,7 @@ bucket: { fr: "Seau", en: "Bucket" }
 charcoal: { fr: "Charbon de bois", en: "Charcoal" }
 coal: { fr: "Charbon", en: "Coal" }
 coal_block: { fr: "Bloc de charbon", en: "Block of Coal" }
+nether_bricks: { fr: "Briques du Nether", en: "Nether Bricks" }
 purified_coal: { fr: "Charbon purifié", en: "Purified Coal" }
 tin_block: { fr: "Bloc d'étain", en: "Block of Tin" }
 aluminum_block: { fr: "Bloc d'aluminium", en: "Block of Aluminum" }
@@ -47,6 +49,7 @@ duralumin_shovel: { fr: "Pelle en duralumin", en: "Duralumin Shovel" }
 duralumin_sword: { fr: "Épée en duralumin", en: "Duralumin Sword" }
 duralumin_upgrade_smithing_template: { fr: "Modèle de forge : amélioration en duralumin", en: "Duralumin Upgrade Smithing Template" }
 furnace: { fr: "Four", en: "Furnace" }
+high_alloy_foundry: { fr: "Haute fonderie d'alliages", en: "High Alloy Foundry" }
 iron_ingot: { fr: "Lingot de fer", en: "Iron Ingot" }
 lava_bucket: { fr: "Seau de lave", en: "Lava Bucket" }
 magnesium_ingot: { fr: "Lingot de magnésium", en: "Magnesium Ingot" }

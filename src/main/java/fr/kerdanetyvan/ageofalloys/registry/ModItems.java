@@ -142,6 +142,10 @@ public final class ModItems {
     public static final RegistryObject<Item> ALLOY_FOUNDRY = ITEMS.register("alloy_foundry",
             () -> new BlockItem(ModBlocks.ALLOY_FOUNDRY.get(), new Item.Properties()));
 
+    /** The item of the high alloy foundry: it places the block that reaches heat 3. */
+    public static final RegistryObject<Item> HIGH_ALLOY_FOUNDRY = ITEMS.register("high_alloy_foundry",
+            () -> new BlockItem(ModBlocks.HIGH_ALLOY_FOUNDRY.get(), new Item.Properties()));
+
     /** The raw items an ore drops: they are melted into an ingot in a furnace. */
     public static final RegistryObject<Item> RAW_TIN = raw(Metal.TIN);
     public static final RegistryObject<Item> RAW_ALUMINUM = raw(Metal.ALUMINUM);

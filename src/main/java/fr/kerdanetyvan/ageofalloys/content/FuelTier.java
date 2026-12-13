@@ -13,7 +13,14 @@ public enum FuelTier {
     /** Two batches. */
     MODERATE(400),
     /** Eight batches. */
-    LONG(1600);
+    LONG(1600),
+    /**
+     * The three tiers of the fuels that are too hot for a foundry (see {@link #boosted}): they burn longer than
+     * {@link #LONG}, as the reward of a foundry that cannot use their heat. Provisional values.
+     */
+    LONG_PLUS(2400),
+    LONG_PLUS_PLUS(3200),
+    LONG_PLUS_PLUS_PLUS(4800);
 
     private final int ticks;
 
@@ -24,6 +31,18 @@ public enum FuelTier {
     /** How many ticks a fuel of this tier burns in the foundry. */
     public int ticks() {
         return ticks;
+    }
+
+    /**
+     * The tier of a fuel that is hotter than the foundry can use, so that it only counts as the hottest fuel the
+     * foundry accepts: fast becomes long+, moderate long++, long (and longer) long+++.
+     */
+    public FuelTier boosted() {
+        return switch (this) {
+            case FAST -> LONG_PLUS;
+            case MODERATE -> LONG_PLUS_PLUS;
+            default -> LONG_PLUS_PLUS_PLUS;
+        };
     }
 
     /**

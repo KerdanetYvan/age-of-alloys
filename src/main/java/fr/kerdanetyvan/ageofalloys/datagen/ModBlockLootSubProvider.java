@@ -17,6 +17,7 @@ public class ModBlockLootSubProvider extends BlockLootSubProvider {
     @Override
     protected void generate() {
         dropSelf(ModBlocks.ALLOY_FOUNDRY.get());
+        dropSelf(ModBlocks.HIGH_ALLOY_FOUNDRY.get());
 
         // Every block drops itself.
         for (Metal metal : Metal.values()) {

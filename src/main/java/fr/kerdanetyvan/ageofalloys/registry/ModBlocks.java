@@ -2,6 +2,7 @@ package fr.kerdanetyvan.ageofalloys.registry;
 
 import fr.kerdanetyvan.ageofalloys.AgeOfAlloys;
 import fr.kerdanetyvan.ageofalloys.block.AlloyFoundryBlock;
+import fr.kerdanetyvan.ageofalloys.content.Heat;
 import fr.kerdanetyvan.ageofalloys.content.Metal;
 import java.util.EnumMap;
 import java.util.List;
@@ -21,13 +22,10 @@ public final class ModBlocks {
     private static final DeferredRegister<Block> BLOCKS =
             DeferredRegister.create(ForgeRegistries.BLOCKS, AgeOfAlloys.MOD_ID);
 
-    public static final RegistryObject<Block> ALLOY_FOUNDRY = BLOCKS.register("alloy_foundry",
-            () -> new AlloyFoundryBlock(BlockBehaviour.Properties.of()
-                    .strength(3.5F)
-                    .requiresCorrectToolForDrops()
-                    .sound(SoundType.METAL)
-                    .lightLevel(state -> state.getValue(AlloyFoundryBlock.LIT) ? 13 : 0)
-            ));
+    /** The foundry: it reaches heat 2 at most (bronze and duralumin). */
+    public static final RegistryObject<Block> ALLOY_FOUNDRY = foundry("alloy_foundry", 2);
+    /** The high foundry: it reaches heat 3, which steel needs. */
+    public static final RegistryObject<Block> HIGH_ALLOY_FOUNDRY = foundry("high_alloy_foundry", Heat.MAX_LEVEL);
 
     // The ores of each raw metal, in stone and in deepslate. The tables come first: the constants below fill them.
     private static final Map<Metal, RegistryObject<Block>> ORES = new EnumMap<>(Metal.class);
@@ -59,6 +57,15 @@ public final class ModBlocks {
     public static final RegistryObject<Block> RAW_ALUMINUM_BLOCK = rawBlock(Metal.ALUMINUM);
     public static final RegistryObject<Block> RAW_MAGNESIUM_BLOCK = rawBlock(Metal.MAGNESIUM);
     public static final RegistryObject<Block> RAW_MANGANESE_BLOCK = rawBlock(Metal.MANGANESE);
+
+    private static RegistryObject<Block> foundry(String name, int maxHeat) {
+        return BLOCKS.register(name, () -> new AlloyFoundryBlock(BlockBehaviour.Properties.of()
+                .strength(3.5F)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.METAL)
+                .lightLevel(state -> state.getValue(AlloyFoundryBlock.LIT) ? 13 : 0),
+                maxHeat));
+    }
 
     private static RegistryObject<Block> ore(Metal metal, boolean deepslate) {
         RegistryObject<Block> block;

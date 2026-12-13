@@ -15,7 +15,7 @@ public final class ModBlockEntities {
 
     public static final RegistryObject<BlockEntityType<AlloyFoundryBlockEntity>> ALLOY_FOUNDRY =
             BLOCK_ENTITIES.register("alloy_foundry", () -> BlockEntityType.Builder
-                    .of(AlloyFoundryBlockEntity::new, ModBlocks.ALLOY_FOUNDRY.get())
+                    .of(AlloyFoundryBlockEntity::new, ModBlocks.ALLOY_FOUNDRY.get(), ModBlocks.HIGH_ALLOY_FOUNDRY.get())
                     .build(null));
 
     public static void register(IEventBus modEventBus) {

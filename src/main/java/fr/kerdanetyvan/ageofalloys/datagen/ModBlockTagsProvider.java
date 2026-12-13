@@ -28,9 +28,9 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTiers.NEEDS_DURALUMIN_TOOL);
         tag(ModTiers.NEEDS_STEEL_TOOL);
 
-        // The foundry is mined with a pickaxe, and only drops its item with a stone pickaxe or better.
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ALLOY_FOUNDRY.get());
-        tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.ALLOY_FOUNDRY.get());
+        // The foundries are mined with a pickaxe, and only drop their item with a stone pickaxe or better.
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ALLOY_FOUNDRY.get(), ModBlocks.HIGH_ALLOY_FOUNDRY.get());
+        tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.ALLOY_FOUNDRY.get(), ModBlocks.HIGH_ALLOY_FOUNDRY.get());
 
         // The blocks of ingots and of raw items are mined with a pickaxe, at the same level as the ores of their
         // metal. They join Forge's shared forge:storage_blocks tag, one sub-tag per metal.

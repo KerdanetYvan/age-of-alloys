@@ -24,16 +24,25 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.network.NetworkHooks;
 
 /**
- * The alloy foundry. It has a front that faces the player when it is placed, a lit state,
+ * The alloy foundry and the high alloy foundry (the same block, with a different maximum heat). It has a front that faces the player when it is placed, a lit state,
  * and a block entity that holds its slots and its fire.
  */
 public class AlloyFoundryBlock extends HorizontalDirectionalBlock implements EntityBlock {
     /** Whether the foundry is burning: a second property of the state, next to the direction. */
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
-    public AlloyFoundryBlock(BlockBehaviour.Properties properties) {
+    /** The hottest heat level (see {@code Heat}) this foundry can reach: 2 for the foundry, 3 for the high foundry. */
+    private final int maxHeat;
+
+    public AlloyFoundryBlock(BlockBehaviour.Properties properties, int maxHeat) {
         super(properties);
+        this.maxHeat = maxHeat;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LIT, false));
+    }
+
+    /** The hottest heat level this foundry can reach: a hotter fuel only counts as this level. */
+    public int maxHeat() {
+        return maxHeat;
     }
 
     @Override

@@ -12,9 +12,9 @@ key: recipes
 
 Toutes les recettes du mod, comme à l'écran du jeu. Les recettes d'établi se débloquent dès qu'on possède un de leurs ingrédients, et celles de la fonderie sont aussi dans son [livre de recettes]({{ '/v0.4.0/fonderie/' | relative_url }}#le-livre-de-recettes). Les objets des cases alternent quand plusieurs conviennent.
 
-## Les fonderies {#fonderie}
+## La fonderie {#fonderie}
 
-À l'établi. Ces recettes se débloquent dès qu'on possède des briques de pierre, un seau ou de la pierre lisse (fonderie), des briques du Nether ou du blackstone (haute fonderie). Fonctionnement : [la fonderie]({{ '/v0.4.0/fonderie/' | relative_url }}).
+À l'établi. Cette recette se débloque dès qu'on possède des briques de pierre, un seau ou de la pierre lisse. Fonctionnement : [la fonderie]({{ '/v0.4.0/fonderie/' | relative_url }}).
 
 <div class="cards">
 {% for r in site.data.recipes.bench %}{% include craft.html r=r %}{% endfor %}
@@ -38,7 +38,7 @@ Du **charbon** cuit au four (**20 s**) ou au haut fourneau (**10 s**). Le charbo
 
 ## Les alliages {#alliages}
 
-Dans [la fonderie]({{ '/v0.4.0/fonderie/' | relative_url }}) (la [haute fonderie]({{ '/v0.4.0/fonderie/' | relative_url }}#deux-fonderies) pour l'acier). Chaque recette dure **10 secondes** et demande un **niveau de chaleur** : voir [la chaleur]({{ '/v0.4.0/fonderie/' | relative_url }}#la-chaleur). La case du bas est le combustible. Les trois alliages sont présentés ensemble sur la page [Alliages]({{ '/v0.4.0/alliages/' | relative_url }}).
+Dans [la fonderie]({{ '/v0.4.0/fonderie/' | relative_url }}). Chaque recette dure **10 secondes** et demande un **niveau de chaleur** : voir [la chaleur]({{ '/v0.4.0/fonderie/' | relative_url }}#la-chaleur). La case du bas est le combustible. Les trois alliages sont présentés ensemble sur la page [Alliages]({{ '/v0.4.0/alliages/' | relative_url }}).
 
 <div class="cards">
 {% for r in site.data.recipes.foundry %}{% include foundry.html r=r %}{% endfor %}

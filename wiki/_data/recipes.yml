@@ -8,12 +8,6 @@ bench:
     result: alloy_foundry
     count: 1
     text: { fr: "4 briques de pierre, 1 seau, 3 pierres lisses", en: "4 stone bricks, 1 bucket, 3 smooth stone" }
-  - id: high_foundry
-    title: { fr: "Haute fonderie d'alliages", en: "High Alloy Foundry" }
-    grid: [nether_bricks, bucket, nether_bricks, nether_bricks, ".", nether_bricks, blackstone, blackstone, blackstone]
-    result: high_alloy_foundry
-    count: 1
-    text: { fr: "4 briques du Nether, 1 seau, 3 blackstone", en: "4 nether bricks, 1 bucket, 3 blackstone" }
 tools:
   - id: pickaxe
     title: { fr: Pioche, en: Pickaxe }
@@ -83,7 +77,7 @@ foundry:
     heat: 3
     result: steel_ingot
     count: 1
-    text: { fr: "4 lingots de fer + 1 charbon purifié, un bloc de charbon ou un seau de lave, dans la haute fonderie", en: "4 iron ingots + 1 purified coal, a coal block or a lava bucket, in the high foundry" }
+    text: { fr: "4 lingots de fer + 1 charbon purifié, un bloc de charbon ou un seau de lave", en: "4 iron ingots + 1 purified coal, a coal block or a lava bucket" }
 # Blocks: nine of the item make the block (shown in the crafting grid); the block alone gives the nine items back.
 blocks:
   - { id: tin, item: tin_ingot, block: tin_block, title: { fr: "Bloc d'étain", en: "Block of Tin" }, text: { fr: "9 lingots d'étain", en: "9 tin ingots" } }

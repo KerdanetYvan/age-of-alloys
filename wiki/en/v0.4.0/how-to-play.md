@@ -21,21 +21,20 @@ From the first ingot to steel armor, step by step. Everything is played in **sur
 3. {% include icon.html id="alloy_foundry" s=3 %} **Craft the foundry** at a crafting table: its recipe is in [the recipes]({{ '/en/v0.4.0/recipes/' | relative_url }}#foundry).
 4. {% include icon.html id="bronze_ingot" s=3 %} **Make [bronze]({{ '/en/v0.4.0/bronze/' | relative_url }})**: 3 copper ingots and 1 tin ingot, with any fuel.
 5. {% include icon.html id="duralumin_ingot" s=3 %} With an iron-level pickaxe, **look for magnesium and manganese** (deeper) to make **[duralumin]({{ '/en/v0.4.0/duralumin/' | relative_url }})**, with a heat 2 fuel (a coal).
-6. {% include icon.html id="steel_ingot" s=3 %} For **[steel]({{ '/en/v0.4.0/steel/' | relative_url }})**, you need iron, **purified coal** (a coal cooked in a furnace or a blast furnace) and the **[high foundry]({{ '/en/v0.4.0/foundry/' | relative_url }}#two-foundries)** (nether bricks, blackstone), with a very hot fuel (a coal block or a lava bucket).
+6. {% include icon.html id="steel_ingot" s=3 %} For **[steel]({{ '/en/v0.4.0/steel/' | relative_url }})**, you need iron, **purified coal** (a coal cooked in a furnace or a blast furnace) and a very hot fuel (a coal block or a lava bucket).
 7. {% include icon.html id="steel_chestplate" s=3 %} **Craft** tools, weapons and armor with the ingots (duralumin goes through the smithing table, with a smithing template): [the recipes]({{ '/en/v0.4.0/recipes/' | relative_url }}). With the four pieces of an armor, a bonus kicks in: see [the alloys]({{ '/en/v0.4.0/alloys/' | relative_url }}).
 {: .steps}
 
 ## The guide in the game
 
-The mod has its own **advancement** tab, "Age of Alloys" (**L** key by default). It appears as soon as you pick up your **first raw metal**, and guides you in ten steps. The texts give hints without spoiling the recipes: they are in the recipe book of the foundry, or in [the recipes]({{ '/en/v0.4.0/recipes/' | relative_url }}).
+The mod has its own **advancement** tab, "Age of Alloys" (**L** key by default). It appears as soon as you pick up your **first raw metal**, and guides you in nine steps. The texts give hints without spoiling the recipes: they are in the recipe book of the foundry, or in [the recipes]({{ '/en/v0.4.0/recipes/' | relative_url }}).
 
 <div class="chain">
 <span class="chain-step">{% include icon.html id="tin_ore" s=3 %}Prospector</span><span class="arrow">&rarr;</span>
 <span class="chain-step">{% include icon.html id="manganese_ore" s=3 %}A Tour of the Metals</span><span class="arrow">&rarr;</span>
 <span class="chain-step">{% include icon.html id="alloy_foundry" s=3 %}A Crucible</span><span class="arrow">&rarr;</span>
 <span class="chain-step">{% include icon.html id="bronze_ingot" s=3 %}First Alloy</span><span class="arrow">&rarr;</span>
-<span class="chain-step">{% include icon.html id="duralumin_ingot" s=3 %}Lighter</span><span class="arrow">&rarr;</span>
-<span class="chain-step">{% include icon.html id="high_alloy_foundry" s=3 %}Infernal Furnace</span><span class="arrow">&rarr;</span>
+<span class="chain-step">{% include icon.html id="duralumin_ingot" s=3 %}Hotter</span><span class="arrow">&rarr;</span>
 <span class="chain-step">{% include icon.html id="steel_ingot" s=3 %}Almost Diamond</span><span class="arrow">&rarr;</span>
 <span class="chain-step">{% include icon.html id="bronze_pickaxe" s=3 %}Alloy Tools</span><span class="arrow">&rarr;</span>
 <span class="chain-step">{% include icon.html id="steel_helmet" s=3 %}Under Armor</span><span class="arrow">&rarr;</span>
@@ -46,7 +45,7 @@ The mod has its own **advancement** tab, "Age of Alloys" (**L** key by default).
 
 <div class="tip-tiles">
 {% capture t %}"Iron level" means iron, bronze, duralumin or steel: they all mine at iron level. Magnesium and manganese need one.{% endcapture %}{% include tile.html icon="iron_ingot" title="Pickaxe level" text=t %}
-{% capture t %}Each alloy needs a fuel that is hot enough, and each fuel burns for a fast, moderate or long time. A fuel that is too cool is not consumed, and heat 3 (steel) needs the high foundry. See <a href="{{ '/en/v0.4.0/foundry/' | relative_url }}#heat">heat</a>.{% endcapture %}{% include tile.html icon="coal_block" title="Heat" text=t %}
+{% capture t %}Each alloy needs a fuel that is hot enough, and each fuel burns for a fast, moderate or long time. A fuel that is too cool is not consumed. See <a href="{{ '/en/v0.4.0/foundry/' | relative_url }}#heat">heat</a>.{% endcapture %}{% include tile.html icon="coal_block" title="Heat" text=t %}
 {% capture t %}It opens next to the foundry and shows the recipes you have unlocked. See <a href="{{ '/en/v0.4.0/foundry/' | relative_url }}#the-recipe-book">the foundry</a>.{% endcapture %}{% include tile.html icon="alloy_foundry" title="The recipe book" text=t %}
 {% capture t %}As soon as you hold one of their ingredients: an ingot of the metal for the crafting table, stone bricks, a bucket or smooth stone for the foundry.{% endcapture %}{% include tile.html icon="stone_bricks" title="Recipes unlock" text=t %}
 {% capture t %}Nine ingots make a block, and the block gives its nine ingots back: handy to store and to build. See <a href="{{ '/en/v0.4.0/recipes/' | relative_url }}#blocks">the recipes</a>.{% endcapture %}{% include tile.html icon="steel_block" title="Blocks" text=t %}

@@ -58,7 +58,7 @@ You dig the [ores]({{ '/en/v0.4.0/ores/' | relative_url }}), smelt the raw item 
 
 ## Steel {#steel}
 
-**The best alloy, just below diamond**, and the most demanding: 4 iron ingots and 1 [purified coal]({{ '/en/v0.4.0/recipes/' | relative_url }}#purified-coal) (coal cooked in a furnace) for **a single** ingot, in the [high foundry]({{ '/en/v0.4.0/foundry/' | relative_url }}#two-foundries), with a coal block or a lava bucket (heat 3). A full armor takes 96 iron ingots.
+**The best alloy, just below diamond**, and the most demanding: 4 iron ingots and 1 [purified coal]({{ '/en/v0.4.0/recipes/' | relative_url }}#purified-coal) (coal cooked in a furnace) for **a single** ingot, with a coal block or a lava bucket (heat 3). A full armor takes 96 iron ingots.
 
 <div class="alloy-section">
 <div class="cards">
@@ -75,7 +75,6 @@ You dig the [ores]({{ '/en/v0.4.0/ores/' | relative_url }}), smelt the raw item 
 |---|---|---|---|
 | Role | durable | fast, enchantable | powerful |
 | Heat | 1 | 2 | 3 |
-| Melted in | foundry | foundry | high foundry |
 | Ingots per batch | 4 | 8 | 1 |
 | Tool durability | 400 | 300 | 1,000 |
 | Mining speed | 6 | 9 | 7.5 |

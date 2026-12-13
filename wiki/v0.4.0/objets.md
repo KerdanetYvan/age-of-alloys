@@ -87,8 +87,8 @@ Onze blocs de rangement, qui se fabriquent dans les deux sens : un **bloc de neu
 
 {% include gallery.html ids="bronze_block,duralumin_block,steel_block,tin_block,aluminum_block,magnesium_block,manganese_block,raw_tin_block,raw_aluminum_block,raw_magnesium_block,raw_manganese_block" %}
 
-## Les fonderies
+## La fonderie
 
-Deux blocs, la **fonderie d'alliages** et la **haute fonderie d'alliages** (la seule qui atteint la chaleur 3), avec leur livre de recettes : [la fonderie]({{ '/v0.4.0/fonderie/' | relative_url }}).
+Un bloc, la **fonderie d'alliages**, avec son livre de recettes : [la fonderie]({{ '/v0.4.0/fonderie/' | relative_url }}).
 
-{% include gallery.html ids="alloy_foundry,high_alloy_foundry" %}
+{% include gallery.html ids="alloy_foundry" %}

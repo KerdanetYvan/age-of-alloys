@@ -12,9 +12,9 @@ key: recipes
 
 Every recipe of the mod, as on the screen of the game. The crafting table recipes unlock as soon as you hold one of their ingredients, and the foundry ones are also in its [recipe book]({{ '/en/v0.4.0/foundry/' | relative_url }}#the-recipe-book). The items in the cells alternate when several fit.
 
-## The foundries {#foundry}
+## The foundry {#foundry}
 
-At a crafting table. These recipes unlock as soon as you hold stone bricks, a bucket or smooth stone (foundry), nether bricks or blackstone (high foundry). How it works: [the foundry]({{ '/en/v0.4.0/foundry/' | relative_url }}).
+At a crafting table. This recipe unlocks as soon as you hold stone bricks, a bucket or smooth stone. How it works: [the foundry]({{ '/en/v0.4.0/foundry/' | relative_url }}).
 
 <div class="cards">
 {% for r in site.data.recipes.bench %}{% include craft.html r=r %}{% endfor %}
@@ -38,7 +38,7 @@ The raw item and both ore blocks (stone and deepslate) smelt into an ingot: **10
 
 ## The alloys {#alloys}
 
-In [the foundry]({{ '/en/v0.4.0/foundry/' | relative_url }}) (the [high foundry]({{ '/en/v0.4.0/foundry/' | relative_url }}#two-foundries) for steel). Each recipe takes **10 seconds** and asks for a **heat level**: see [heat]({{ '/en/v0.4.0/foundry/' | relative_url }}#heat). The bottom cell is the fuel. The three alloys are presented together on the [Alloys]({{ '/en/v0.4.0/alloys/' | relative_url }}) page.
+In [the foundry]({{ '/en/v0.4.0/foundry/' | relative_url }}). Each recipe takes **10 seconds** and asks for a **heat level**: see [heat]({{ '/en/v0.4.0/foundry/' | relative_url }}#heat). The bottom cell is the fuel. The three alloys are presented together on the [Alloys]({{ '/en/v0.4.0/alloys/' | relative_url }}) page.
 
 <div class="cards">
 {% for r in site.data.recipes.foundry %}{% include foundry.html r=r %}{% endfor %}

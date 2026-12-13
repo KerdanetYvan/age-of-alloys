@@ -30,7 +30,7 @@
   P P P      P = pierre lisse
   ```
   4 briques, 3 pierres lisses et 1 seau (3 lingots de fer) donnent 1 fonderie. La recette se débloque dès qu'on possède des briques de pierre.
-- **La haute fonderie** (#220) se fabrique de la même façon, avec 4 briques du Nether (le bloc), 3 blackstone et 1 seau. Elle débloque la chaleur 3 (voir la section 4).
+- **La haute fonderie** (#220) se fabrique de la même façon, avec 4 briques du Nether (le bloc), 3 blackstone et 1 seau. Elle débloque la chaleur 3 (voir la section 4). **Aspect (#221)** : les textures de la fonderie recolorées, pour se reconnaître d'un coup d'œil : corps en briques du Nether (`#33161B` · `#4B2229` · `#632E36` · `#7E3C45` · `#A25A62`), ouverture en blackstone (`#09080B` · `#14111A` · `#201C27` · `#2A2430` · `#322B38`), liseré d'acier (`#6B625D` · `#948A83` · `#BDB3AB` · `#D0C7C0` · `#E0D8D1`) et flamme bleue, celle de la chaleur 3 de l'interface (`#0C2456` · `#1C52A0` · `#3A88DC` · `#78C0F4` · `#D2EFFF`).
 - **Ingrédients par tags** : les entrées sont des **tags** (`forge:ingots/<métal>`), comme pour les outils (#15 et #80). Les lingots d'un autre mod qui rejoignent le même tag sont acceptés, ce qui prépare l'étape 4.
 
 ## 3. Recettes et ratios

@@ -8,7 +8,7 @@ et le projet suit le [Versionnement Sémantique](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
-- La haute fonderie d'alliages : un second bloc, fabriqué comme la fonderie avec 4 briques du Nether, 1 seau et 3 blackstone. Elle est la seule à atteindre la chaleur 3, donc la seule à pouvoir fondre l'acier. Elle ouvre la même interface que la fonderie.
+- La haute fonderie d'alliages : un second bloc, fabriqué comme la fonderie avec 4 briques du Nether, 1 seau et 3 blackstone. Elle est la seule à atteindre la chaleur 3, donc la seule à pouvoir fondre l'acier. Elle ouvre la même interface que la fonderie, mais se reconnaît de loin : corps en briques du Nether, liseré d'acier et flamme bleue quand elle est allumée.
 - Quatre nouveaux succès récompensent l'équipement complet : l'armure et les cinq outils de bronze, de duralumin ou d'acier (un succès par alliage), puis un défi pour avoir les trois équipements en même temps.
 - Un nouveau défi demande un bloc de chaque métal (les sept : étain, aluminium, magnésium, manganèse, bronze, duralumin et acier), après « Fondeur en chef ».
 - Un nouveau succès récompense celui qui a fait fondre chaque minerai : les quatre lingots d'étain, d'aluminium, de magnésium et de manganèse, après « Le tour des métaux ».

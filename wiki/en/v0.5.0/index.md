@@ -24,9 +24,11 @@ key: home
 
 The [Alloys]({{ '/en/v0.5.0/alloys/' | relative_url }}) page presents them side by side, with their recipes and their character.
 
+{% if site.data.news[page.version] %}
 ## What's new in {{ page.version }}
 
 {% include news.html version=page.version %}
+{% endif %}
 All versions: [the history]({{ '/en/history/' | relative_url }}).
 
 ## Installation

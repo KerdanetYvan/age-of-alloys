@@ -24,9 +24,11 @@ key: home
 
 La page [Alliages]({{ '/v0.5.0/alliages/' | relative_url }}) les présente côte à côte, avec leurs recettes et leur caractère.
 
+{% if site.data.news[page.version] %}
 ## Les news de {{ page.version }}
 
 {% include news.html version=page.version %}
+{% endif %}
 Toutes les versions : [l'historique]({{ '/historique/' | relative_url }}).
 
 ## Installation

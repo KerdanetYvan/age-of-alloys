@@ -128,6 +128,19 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_smooth_stone", has(Items.SMOOTH_STONE))
                 .save(writer);
 
+        // The high foundry has the shape of the foundry, built of what the Nether gives: nether bricks and blackstone.
+        // It reaches heat 3, which steel needs. No alloy in the recipe: nobody is forced through duralumin.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.HIGH_ALLOY_FOUNDRY.get())
+                .pattern("XSX")
+                .pattern("X X")
+                .pattern("PPP")
+                .define('X', Items.NETHER_BRICKS)
+                .define('S', Items.BUCKET)
+                .define('P', Items.BLACKSTONE)
+                .unlockedBy("has_nether_bricks", has(Items.NETHER_BRICKS))
+                .unlockedBy("has_blackstone", has(Items.BLACKSTONE))
+                .save(writer);
+
         // The raw item and both ores of each raw metal melt into its ingot, in a furnace and in a blast furnace.
         for (Metal metal : Metal.values()) {
             if (metal.kind() != Metal.Kind.RAW) {

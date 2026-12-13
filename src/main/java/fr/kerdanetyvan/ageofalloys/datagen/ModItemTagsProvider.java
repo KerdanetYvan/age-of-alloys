@@ -37,8 +37,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ModTags.HEAT_3_FUELS).add(ModItems.PURIFIED_COAL.get());
 
         // How long the fuels we named burn in the foundry; the others follow FuelTier.fallback.
-        tag(ModTags.FOUNDRY_FAST_FUELS).add(Items.COAL_BLOCK, Items.COAL, Items.CHARCOAL, Items.DRIED_KELP);
-        tag(ModTags.FOUNDRY_MODERATE_FUELS).add(Items.BLAZE_ROD);
+        tag(ModTags.FOUNDRY_FAST_FUELS).add(Items.COAL, Items.CHARCOAL, Items.DRIED_KELP);
+        tag(ModTags.FOUNDRY_MODERATE_FUELS).add(Items.COAL_BLOCK, Items.BLAZE_ROD);
         tag(ModTags.FOUNDRY_LONG_FUELS).add(Items.LAVA_BUCKET, Items.DRIED_KELP_BLOCK);
 
         // Forge's own forge:ingots tag holds one sub-tag per metal; ours join them.

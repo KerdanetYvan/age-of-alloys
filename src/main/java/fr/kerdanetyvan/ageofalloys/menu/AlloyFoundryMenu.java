@@ -1,5 +1,6 @@
 package fr.kerdanetyvan.ageofalloys.menu;
 
+import fr.kerdanetyvan.ageofalloys.block.AlloyFoundryBlock;
 import fr.kerdanetyvan.ageofalloys.block.AlloyFoundryBlockEntity;
 import fr.kerdanetyvan.ageofalloys.recipe.AlloyingRecipe;
 import fr.kerdanetyvan.ageofalloys.registry.ModBlocks;
@@ -157,7 +158,9 @@ public class AlloyFoundryMenu extends RecipeBookMenu<Container> {
 
     @Override
     public boolean stillValid(@NotNull Player player) {
-        return stillValid(access, player, ModBlocks.ALLOY_FOUNDRY.get());
+        // Both foundries open this menu: any block that is a foundry, close enough, keeps it open.
+        return access.evaluate((level, pos) -> level.getBlockState(pos).getBlock() instanceof AlloyFoundryBlock
+                && player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64.0, true);
     }
 
     // The recipe book part. Our ingredients are tags with quantities, so the placement of a recipe is our

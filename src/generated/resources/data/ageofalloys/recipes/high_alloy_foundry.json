@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "minecraft:blackstone"
+    },
+    "S": {
+      "item": "minecraft:bucket"
+    },
+    "X": {
+      "item": "minecraft:nether_bricks"
+    }
+  },
+  "pattern": [
+    "XSX",
+    "X X",
+    "PPP"
+  ],
+  "result": {
+    "item": "ageofalloys:high_alloy_foundry"
+  },
+  "show_notification": true
+}

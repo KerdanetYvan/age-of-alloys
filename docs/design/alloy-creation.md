@@ -30,6 +30,7 @@
   P P P      P = pierre lisse
   ```
   4 briques, 3 pierres lisses et 1 seau (3 lingots de fer) donnent 1 fonderie. La recette se débloque dès qu'on possède des briques de pierre.
+- **La haute fonderie** (#220) se fabrique de la même façon, avec 4 briques du Nether (le bloc), 3 blackstone et 1 seau. Elle débloque la chaleur 3 (voir la section 4).
 - **Ingrédients par tags** : les entrées sont des **tags** (`forge:ingots/<métal>`), comme pour les outils (#15 et #80). Les lingots d'un autre mod qui rejoignent le même tag sont acceptés, ce qui prépare l'étape 4.
 
 ## 3. Recettes et ratios
@@ -68,7 +69,7 @@
 | Combustible | Chaleur | Durée du jeu | Palier | Durée dans la fonderie | Lots de 200 ticks |
 |---|---|---|---|---|---|
 | Seau de lave | 3 | 20 000 | longue | 1 600 | 8 |
-| Bloc de charbon | 3 | 16 000 | rapide | 100 | 0,5 |
+| Bloc de charbon | 3 | 16 000 | modérée | 400 | 2 |
 | Charbon purifié | 3 (par étiquette) | 40 | (exception) | 40 | 0,2 |
 | Bloc d'algues séchées | 2 | 4 000 | longue | 1 600 | 8 |
 | Bâton de blaze | 2 | 2 400 | modérée | 400 | 2 |
@@ -77,7 +78,13 @@
 | Portes, panneaux, outils et dalles en bois (150 à 299) | 1 | 150 à 299 | modérée | 400 | 2 |
 | Bâtons, pousses, bols, bambou (moins de 150), algues séchées | 1 | 50 à 200 | rapide | 100 | 0,5 |
 
-Le palier est choisi à la main pour les combustibles nommés, par les étiquettes `ageofalloys:foundry_fast_fuels`, `foundry_moderate_fuels` et `foundry_long_fuels` (`ModItemTagsProvider`). Les autres suivent `FuelTier.fallback` : chaleur 1, selon la durée du jeu (300 ticks et plus : longue, 150 à 299 : modérée, moins : rapide) ; chaleur 2 ou 3 : modérée. La durée n'est jamais plus longue que celle du jeu, ce qui garde le charbon purifié bref. **Conséquences assumées** : une planche (longue) fait 8 fontes, soit 32 lingots de bronze, et un bloc de charbon (rapide) ne fait qu'une demi-fonte d'acier : ces valeurs sont un choix de conception, à ajuster en jouant.
+Le palier est choisi à la main pour les combustibles nommés, par les étiquettes `ageofalloys:foundry_fast_fuels`, `foundry_moderate_fuels` et `foundry_long_fuels` (`ModItemTagsProvider`). Les autres suivent `FuelTier.fallback` : chaleur 1, selon la durée du jeu (300 ticks et plus : longue, 150 à 299 : modérée, moins : rapide) ; chaleur 2 ou 3 : modérée. La durée n'est jamais plus longue que celle du jeu, ce qui garde le charbon purifié bref. **Conséquences assumées** : une planche (longue) fait 8 fontes, soit 32 lingots de bronze, et un bloc de charbon (modérée) fait 2 fontes d'acier, soit 2 lingots, dans la haute fonderie : ces valeurs sont un choix de conception, à ajuster en jouant.
+
+**Deux fonderies, deux plafonds de chaleur (#220, parent #201).** La chaleur 3 ne demandait qu'un bloc de charbon ou un seau de lave, donc on faisait souvent l'acier avant le duralumin. Elle est maintenant réservée à un second bloc, la **haute fonderie d'alliages**, plus tardive à fabriquer (briques du Nether et blackstone, sans alliage : personne n'est forcé de passer par le duralumin, l'ordre duralumin puis acier devient probable, pas garanti).
+- **Haute fonderie** : chaleur maximale 3, durées de combustion du tableau ci-dessus.
+- **Fonderie** : chaleur maximale 2. Un combustible qui serait de chaleur 3 y compte comme de la chaleur 2 (sa flamme aussi) et brûle plus longtemps que « longue » : `FuelTier.boosted()` fait passer rapide et modérée en longue+ (2 400 ticks, 12 fontes) et longue en longue++ (4 800). Le bloc de charbon passe ainsi de 400 à 2 400 ticks et le seau de lave de 1 600 à 4 800. Valeurs provisoires, à régler en jouant.
+- **Le charbon purifié ne change pas** : 40 ticks dans les deux fonderies (la durée n'est jamais plus longue que celle du jeu).
+- La chaleur maximale est un paramètre du bloc (`AlloyFoundryBlock`, `maxHeat`) : les deux fonderies partagent la même *block entity*, le même menu et le même écran. L'acier (chaleur 3) ne se fond pas dans la fonderie : le combustible n'y est pas consommé, comme tout combustible trop froid.
 
 **Le charbon purifié, un combustible de gâchis (#195).** Un testeur le prenait pour un combustible : il en est un, mais exprès ridicule. Il brûle au niveau 3 pendant 40 ticks dans le jeu (2 secondes dans un four), soit la même durée dans la fonderie (le palier ne la rallonge jamais), pour une fonte de 200 ticks : le brûler fait perdre le carbone de l'acier pour presque rien. Son niveau ne se déduit pas de sa durée (le niveau 1 serait le résultat de la règle) : il est dans l'étiquette d'objets `ageofalloys:heat_3_fuels`, qui prime sur la durée. La durée est la constante `Heat.PURIFIED_COAL_BURN_TICKS`, à régler en jouant. Maj + clic sur du charbon purifié l'envoie dans les entrées, pas dans la case combustible.
 

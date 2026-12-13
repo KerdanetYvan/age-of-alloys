@@ -8,6 +8,8 @@ package fr.kerdanetyvan.ageofalloys.content;
  * Neutral code: it must not import anything from Forge (see docs/architecture.md).
  */
 public final class Heat {
+    /** The hottest level there is: the high foundry reaches it, the foundry stops one level below. */
+    public static final int MAX_LEVEL = 3;
     /** The burn time, in ticks, from which a fuel reaches level 2 (coal, charcoal, blaze rod). */
     public static final int LEVEL_2_MIN_TICKS = 1600;
     /** The burn time, in ticks, from which a fuel reaches level 3 (coal block, lava bucket). */

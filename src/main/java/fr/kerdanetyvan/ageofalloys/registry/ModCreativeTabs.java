@@ -66,6 +66,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.STEEL_LEGGINGS.get());
                 output.accept(ModItems.STEEL_BOOTS.get());
                 output.accept(ModItems.ALLOY_FOUNDRY.get());
+                output.accept(ModItems.HIGH_ALLOY_FOUNDRY.get());
             })
             .build());
 

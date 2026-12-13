@@ -148,9 +148,10 @@ public class AlloyFoundryBlockEntity extends BlockEntity implements MenuProvider
     /**
      * How long a fuel burns in the foundry: the duration of its tier (the tags name the tier of the fuels we
      * chose, the others follow {@link FuelTier#fallback}), but never longer than the fuel burns in a furnace,
-     * so purified coal stays brief.
+     * so purified coal stays brief. A fuel hotter than the foundry can use ({@code hotter}) burns for a longer
+     * tier (see {@link FuelTier#boosted}).
      */
-    public static int foundryBurnTicks(ItemStack fuel, int burnTicks, int heat) {
+    public static int foundryBurnTicks(ItemStack fuel, int burnTicks, int heat, boolean hotter) {
         FuelTier tier;
         if (fuel.is(ModTags.FOUNDRY_LONG_FUELS)) {
             tier = FuelTier.LONG;
@@ -160,6 +161,9 @@ public class AlloyFoundryBlockEntity extends BlockEntity implements MenuProvider
             tier = FuelTier.FAST;
         } else {
             tier = FuelTier.fallback(heat, burnTicks);
+        }
+        if (hotter) {
+            tier = tier.boosted();
         }
         return Math.min(tier.ticks(), burnTicks);
     }
@@ -189,9 +193,12 @@ public class AlloyFoundryBlockEntity extends BlockEntity implements MenuProvider
             ItemStack fuel = foundry.inventory.getStackInSlot(FUEL_SLOT);
             int gameBurnTicks = fuel.isEmpty() ? 0 : ForgeHooks.getBurnTime(fuel, RecipeType.SMELTING);
             // The fuel must burn, and be hot enough for the recipe: a cold fuel is not wasted.
-            int heat = heatOf(fuel, gameBurnTicks);
+            // A foundry cannot burn hotter than its maximum: a hotter fuel counts as that level, and lasts longer.
+            int maxHeat = state.getBlock() instanceof AlloyFoundryBlock block ? block.maxHeat() : Heat.MAX_LEVEL;
+            int fuelHeat = heatOf(fuel, gameBurnTicks);
+            int heat = Math.min(fuelHeat, maxHeat);
             if (gameBurnTicks > 0 && heat >= recipe.heat()) {
-                int duration = foundryBurnTicks(fuel, gameBurnTicks, heat);
+                int duration = foundryBurnTicks(fuel, gameBurnTicks, fuelHeat, fuelHeat > maxHeat);
                 foundry.burnDuration = duration;
                 foundry.burnTime = duration;
                 foundry.burnHeat = heat;
@@ -260,7 +267,7 @@ public class AlloyFoundryBlockEntity extends BlockEntity implements MenuProvider
 
     @Override
     public @NotNull Component getDisplayName() {
-        return Component.translatable("block.ageofalloys.alloy_foundry");
+        return getBlockState().getBlock().getName();
     }
 
     /**

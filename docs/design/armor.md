@@ -58,7 +58,7 @@ La durabilité par pièce est donnée dans l'ordre bottes, jambières, plastron,
 
 ## 4. Recettes et quantités
 
-Les recettes sont celles de Minecraft, avec le lingot de l'alliage :
+Les recettes sont celles de Minecraft, avec le lingot de l'alliage. **Exception : le duralumin** (#202) se fabrique à la table de forgeron : une pièce en fer + le modèle de forge + 1 lingot de duralumin (voir [starter-alloys.md](starter-alloys.md)). Le tableau suivant vaut pour le bronze et l'acier ; un jeu complet en duralumin demande 4 lingots, plus un jeu d'armure en fer (24 lingots de fer) :
 
 | Pièce | Lingots |
 |---|---:|

@@ -26,6 +26,7 @@ public final class DataGenerators {
                 new ModItemTagsProvider(output, lookupProvider, blockTags.contentsGetter(), existingFileHelper));
         generator.addProvider(event.includeServer(), new ModRecipeProvider(output));
         generator.addProvider(event.includeServer(), ModLootTableProvider.create(output));
+        generator.addProvider(event.includeServer(), new ModGlobalLootModifierProvider(output));
         generator.addProvider(event.includeServer(), new ForgeAdvancementProvider(output, lookupProvider,
                 existingFileHelper, List.of(new ModAdvancementProvider())));
         // The generation of the ores: configured features, placed features and biome modifiers.

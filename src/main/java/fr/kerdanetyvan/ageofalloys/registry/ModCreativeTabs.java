@@ -26,6 +26,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.MAGNESIUM_INGOT.get());
                 output.accept(ModItems.MANGANESE_INGOT.get());
                 output.accept(ModItems.PURIFIED_COAL.get());
+                output.accept(ModItems.DURALUMIN_UPGRADE_TEMPLATE.get());
                 for (Metal metal : Metal.values()) {
                     output.accept(ModItems.metalBlockItemOf(metal).get());
                 }

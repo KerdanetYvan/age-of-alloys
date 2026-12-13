@@ -6,6 +6,7 @@ import fr.kerdanetyvan.ageofalloys.registry.ModBlockEntities;
 import fr.kerdanetyvan.ageofalloys.registry.ModBlocks;
 import fr.kerdanetyvan.ageofalloys.registry.ModCreativeTabs;
 import fr.kerdanetyvan.ageofalloys.registry.ModItems;
+import fr.kerdanetyvan.ageofalloys.registry.ModLootModifiers;
 import fr.kerdanetyvan.ageofalloys.registry.ModMenuTypes;
 import fr.kerdanetyvan.ageofalloys.registry.ModRecipeBookTypes;
 import fr.kerdanetyvan.ageofalloys.registry.ModRecipeTypes;
@@ -38,6 +39,7 @@ public class AgeOfAlloys {
         ModRecipeTypes.register(modEventBus);
         ModItems.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
+        ModLootModifiers.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(this::clientSetup);

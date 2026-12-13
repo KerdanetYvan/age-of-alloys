@@ -6,9 +6,14 @@ import fr.kerdanetyvan.ageofalloys.content.AlloyArmorMaterial;
 import fr.kerdanetyvan.ageofalloys.content.Heat;
 import fr.kerdanetyvan.ageofalloys.content.Metal;
 import fr.kerdanetyvan.ageofalloys.content.ToolType;
+import java.util.Arrays;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BlockItem;
@@ -17,6 +22,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.SmithingTemplateItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
@@ -59,6 +65,15 @@ public final class ModItems {
                     return Heat.PURIFIED_COAL_BURN_TICKS;
                 }
             });
+
+    /**
+     * The smithing template of the duralumin: with a vanilla iron tool or armor piece and a duralumin ingot, a
+     * smithing table makes the duralumin version. Modeled on the netherite upgrade template, but duplicated
+     * with bronze and smooth stone, and found in shipwreck and village forge chests (see
+     * {@code ModGlobalLootModifierProvider}).
+     */
+    public static final RegistryObject<Item> DURALUMIN_UPGRADE_TEMPLATE = ITEMS.register(
+            "duralumin_upgrade_smithing_template", ModItems::duraluminUpgradeTemplate);
 
     // Attack damage and attack speed are set per tool, not per material: the values below are the
     // vanilla iron ones (read from net.minecraft.world.item.Items in 1.20.1).
@@ -156,6 +171,33 @@ public final class ModItems {
     public static final RegistryObject<Item> RAW_ALUMINUM_BLOCK = rawBlockItem(Metal.ALUMINUM);
     public static final RegistryObject<Item> RAW_MAGNESIUM_BLOCK = rawBlockItem(Metal.MAGNESIUM);
     public static final RegistryObject<Item> RAW_MANGANESE_BLOCK = rawBlockItem(Metal.MANGANESE);
+
+    /**
+     * Builds the template like the vanilla netherite one: blue "applies to" and "ingredients" lines, a grey
+     * title, and the vanilla icons of the empty slots (armor pieces and tools for the base, an ingot for the addition).
+     */
+    private static SmithingTemplateItem duraluminUpgradeTemplate() {
+        String id = "smithing_template.duralumin_upgrade";
+        return new SmithingTemplateItem(
+                Component.translatable("item." + AgeOfAlloys.MOD_ID + "." + id + ".applies_to")
+                        .withStyle(ChatFormatting.BLUE),
+                Component.translatable("item." + AgeOfAlloys.MOD_ID + "." + id + ".ingredients")
+                        .withStyle(ChatFormatting.BLUE),
+                Component.translatable("upgrade." + AgeOfAlloys.MOD_ID + ".duralumin_upgrade")
+                        .withStyle(ChatFormatting.GRAY),
+                Component.translatable("item." + AgeOfAlloys.MOD_ID + "." + id + ".base_slot_description"),
+                Component.translatable("item." + AgeOfAlloys.MOD_ID + "." + id + ".additions_slot_description"),
+                vanillaIcons("empty_armor_slot_helmet", "empty_slot_sword", "empty_armor_slot_chestplate",
+                        "empty_slot_pickaxe", "empty_armor_slot_leggings", "empty_slot_axe",
+                        "empty_armor_slot_boots", "empty_slot_hoe", "empty_slot_shovel"),
+                vanillaIcons("empty_slot_ingot"));
+    }
+
+    private static List<ResourceLocation> vanillaIcons(String... names) {
+        return Arrays.stream(names)
+                .map(name -> ResourceLocation.fromNamespaceAndPath("minecraft", "item/" + name))
+                .toList();
+    }
 
     private static RegistryObject<Item> raw(Metal metal) {
         RegistryObject<Item> item = ITEMS.register(metal.rawName(), () -> new Item(new Item.Properties()));

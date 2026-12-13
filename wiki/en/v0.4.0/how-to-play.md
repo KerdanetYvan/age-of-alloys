@@ -22,7 +22,7 @@ From the first ingot to steel armor, step by step. Everything is played in **sur
 4. {% include icon.html id="bronze_ingot" s=3 %} **Make [bronze]({{ '/en/v0.4.0/bronze/' | relative_url }})**: 3 copper ingots and 1 tin ingot, with any fuel.
 5. {% include icon.html id="duralumin_ingot" s=3 %} With an iron-level pickaxe, **look for magnesium and manganese** (deeper) to make **[duralumin]({{ '/en/v0.4.0/duralumin/' | relative_url }})**, with a heat 2 fuel (a coal).
 6. {% include icon.html id="steel_ingot" s=3 %} For **[steel]({{ '/en/v0.4.0/steel/' | relative_url }})**, you need iron, **purified coal** (a coal cooked in a furnace or a blast furnace) and a very hot fuel (a coal block or a lava bucket).
-7. {% include icon.html id="steel_chestplate" s=3 %} **Craft** tools, weapons and armor with the ingots: [the recipes]({{ '/en/v0.4.0/recipes/' | relative_url }}). With the four pieces of an armor, a bonus kicks in: see [the alloys]({{ '/en/v0.4.0/alloys/' | relative_url }}).
+7. {% include icon.html id="steel_chestplate" s=3 %} **Craft** tools, weapons and armor with the ingots (duralumin goes through the smithing table, with a smithing template): [the recipes]({{ '/en/v0.4.0/recipes/' | relative_url }}). With the four pieces of an armor, a bonus kicks in: see [the alloys]({{ '/en/v0.4.0/alloys/' | relative_url }}).
 {: .steps}
 
 ## The guide in the game

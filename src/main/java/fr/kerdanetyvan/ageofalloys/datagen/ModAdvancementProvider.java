@@ -93,8 +93,15 @@ public class ModAdvancementProvider implements ForgeAdvancementProvider.Advancem
                         .addCriterion("has_duralumin_ingot", has(ModItems.DURALUMIN_INGOT.get())),
                 "hotter", saver, helper);
 
+        // Steel needs the high foundry (heat 3), not duralumin: it comes after the high foundry, a sibling of the
+        // first alloy under the crucible.
+        Advancement highFoundry = save(
+                builder("high_foundry", crucible, ModItems.HIGH_ALLOY_FOUNDRY.get(), FrameType.TASK)
+                        .addCriterion("has_high_alloy_foundry", has(ModItems.HIGH_ALLOY_FOUNDRY.get())),
+                "high_foundry", saver, helper);
+
         Advancement almostDiamond = save(
-                builder("almost_diamond", firstAlloy, ModItems.STEEL_INGOT.get(), FrameType.GOAL)
+                builder("almost_diamond", highFoundry, ModItems.STEEL_INGOT.get(), FrameType.GOAL)
                         .addCriterion("has_steel_ingot", has(ModItems.STEEL_INGOT.get())),
                 "almost_diamond", saver, helper);
 

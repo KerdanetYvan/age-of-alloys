@@ -12,6 +12,19 @@ key: foundry
 
 The foundry is the block that **melts several ingots into one alloy**. You put the ingredients and a fuel in it; the more advanced the alloy, the hotter the fuel must be. Its crafting recipe and the alloy recipes are in [the recipes]({{ '/en/v0.4.0/recipes/' | relative_url }}); the alloys themselves are presented on [the Alloys page]({{ '/en/v0.4.0/alloys/' | relative_url }}).
 
+## Two foundries {#two-foundries}
+
+There are two blocks, used the same way (same screen, same recipe book) but not reaching the same heat.
+
+| | {% include icon.html id="alloy_foundry" s=2 %} Foundry | {% include icon.html id="high_alloy_foundry" s=2 %} High foundry |
+|---|---|---|
+| Recipe | stone bricks, bucket, smooth stone | nether bricks, bucket, blackstone |
+| Maximum heat | 2: bronze and duralumin | 3: steel too |
+| Flame when lit | orange | blue |
+| Very hot fuel | counts as heat 2 and lasts longer | normal durations (see below) |
+
+You do not need duralumin to build the high foundry: you have to fetch its bricks in the Nether. The foundry is enough for bronze and duralumin; its very hot fuels last longer there (see below).
+
 ## How to use it
 
 - It is placed facing the player and mined with a pickaxe (stone or better); it drops its contents when broken.
@@ -40,6 +53,8 @@ Each recipe asks for a **heat level**. A hotter fuel also suits the cooler recip
 
 A fuel that is too cool for the recipe **is not consumed**. A lava bucket leaves an empty bucket.
 
+The **foundry** stops at heat 2: a level 3 fuel counts as level 2 there (its flame too). Level 3, the one of steel, only works in the **high foundry**.
+
 One exception: {% include icon.html id="purified_coal" s=2 %} **purified coal** burns at level 3, but for **only 2 seconds** (the same in a furnace): using it as a fuel is a waste, better keep it for steel.
 
 ### Three burn durations
@@ -48,8 +63,14 @@ In the foundry, a fuel does not burn as long as in a furnace: it has a **fast** 
 
 | Duration | Fuels | Meltings |
 |---|---|---:|
-| Fast (100 ticks) | {% include icon.html id="coal" s=2 %} {% include icon.html id="charcoal" s=2 %} coal, charcoal (heat 2); {% include icon.html id="coal_block" s=2 %} coal block (heat 3); {% include icon.html id="stick" s=2 %} sticks, dried kelp | half a melting |
-| Moderate (400 ticks) | {% include icon.html id="blaze_rod" s=2 %} blaze rod (heat 2); wooden doors, signs, slabs | 2 |
+| Fast (100 ticks) | {% include icon.html id="coal" s=2 %} {% include icon.html id="charcoal" s=2 %} coal, charcoal (heat 2); {% include icon.html id="stick" s=2 %} sticks, dried kelp | half a melting |
+| Moderate (400 ticks) | {% include icon.html id="blaze_rod" s=2 %} blaze rod (heat 2); {% include icon.html id="coal_block" s=2 %} coal block (heat 3); wooden doors, signs, slabs | 2 |
 | Long (1,600 ticks) | {% include icon.html id="lava_bucket" s=2 %} lava bucket (heat 3); dried kelp block (heat 2); planks, logs and boats (heat 1) | 8 |
+
+This table applies to the high foundry, and to the foundry except for heat 3 fuels (see below).
+
+### In the foundry, very hot fuels last longer
+
+The foundry does not benefit from heat 3, so its level 3 fuels burn longer: the {% include icon.html id="coal_block" s=2 %} **coal block** 2,400 ticks (2 minutes, 12 meltings) and the {% include icon.html id="lava_bucket" s=2 %} **lava bucket** 4,800 ticks (4 minutes, 24 meltings). Purified coal does not change: 2 seconds in both foundries.
 
 Fuels from other mods follow the burn time of their item: over 300 ticks, long; 150 to 299, moderate; less, fast (moderate for a heat 2 or 3 fuel).

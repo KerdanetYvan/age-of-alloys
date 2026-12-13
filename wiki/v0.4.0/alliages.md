@@ -58,7 +58,7 @@ On creuse les [minerais]({{ '/v0.4.0/minerais/' | relative_url }}), on fond l'ob
 
 ## L'acier {#acier}
 
-**Le meilleur alliage, juste sous le diamant**, et le plus exigeant : 4 lingots de fer et 1 [charbon purifié]({{ '/v0.4.0/recettes/' | relative_url }}#charbon-purifie) (du charbon cuit au four) pour **un seul** lingot, avec un bloc de charbon ou un seau de lave (chaleur 3). Une armure complète demande 96 lingots de fer.
+**Le meilleur alliage, juste sous le diamant**, et le plus exigeant : 4 lingots de fer et 1 [charbon purifié]({{ '/v0.4.0/recettes/' | relative_url }}#charbon-purifie) (du charbon cuit au four) pour **un seul** lingot, dans la [haute fonderie]({{ '/v0.4.0/fonderie/' | relative_url }}#deux-fonderies), avec un bloc de charbon ou un seau de lave (chaleur 3). Une armure complète demande 96 lingots de fer.
 
 <div class="alloy-section">
 <div class="cards">
@@ -75,6 +75,7 @@ On creuse les [minerais]({{ '/v0.4.0/minerais/' | relative_url }}), on fond l'ob
 |---|---|---|---|
 | Rôle | durable | rapide, enchantable | puissant |
 | Chaleur | 1 | 2 | 3 |
+| Fonte dans | fonderie | fonderie | haute fonderie |
 | Lingots par fonte | 4 | 8 | 1 |
 | Durabilité des outils | 400 | 300 | 1 000 |
 | Vitesse de minage | 6 | 9 | 7,5 |

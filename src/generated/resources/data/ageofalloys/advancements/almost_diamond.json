@@ -1,5 +1,5 @@
 {
-  "parent": "ageofalloys:first_alloy",
+  "parent": "ageofalloys:high_foundry",
   "criteria": {
     "has_steel_ingot": {
       "conditions": {

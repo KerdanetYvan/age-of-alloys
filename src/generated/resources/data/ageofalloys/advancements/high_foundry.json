@@ -1,0 +1,38 @@
+{
+  "parent": "ageofalloys:crucible",
+  "criteria": {
+    "has_high_alloy_foundry": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "ageofalloys:high_alloy_foundry"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancements.ageofalloys.high_foundry.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "ageofalloys:high_alloy_foundry"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.ageofalloys.high_foundry.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_high_alloy_foundry"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

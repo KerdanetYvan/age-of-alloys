@@ -87,8 +87,8 @@ Eleven storage blocks, crafted both ways: a **block of nine ingots** for each of
 
 {% include gallery.html ids="bronze_block,duralumin_block,steel_block,tin_block,aluminum_block,magnesium_block,manganese_block,raw_tin_block,raw_aluminum_block,raw_magnesium_block,raw_manganese_block" %}
 
-## The foundry
+## The foundries
 
-One block, the **alloy foundry**, with its recipe book: [the foundry]({{ '/en/v0.4.0/foundry/' | relative_url }}).
+Two blocks, the **alloy foundry** and the **high alloy foundry** (the only one that reaches heat 3), with their recipe book: [the foundry]({{ '/en/v0.4.0/foundry/' | relative_url }}).
 
-{% include gallery.html ids="alloy_foundry" %}
+{% include gallery.html ids="alloy_foundry,high_alloy_foundry" %}

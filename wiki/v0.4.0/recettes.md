@@ -48,7 +48,7 @@ Les lingots sont reconnus par leur tag (`forge:ingots/<métal>`) : un lingot de 
 
 ## Outils et armes
 
-À l'établi, pour le bronze et l'acier. Les formes sont celles de Minecraft : un outil de fer se fabrique de la même manière. Les lingots et le résultat alternent entre bronze et acier : **la forme est la même pour les deux**. Le duralumin se fabrique autrement, [à la table de forgeron](#forgeron).
+À l'établi. Les formes sont celles de Minecraft : un outil de fer se fabrique de la même manière. Les lingots et le résultat alternent entre bronze, duralumin et acier : **la forme est la même pour les trois**.
 
 <div class="cards">
 {% for r in site.data.recipes.tools %}{% include craft.html r=r %}{% endfor %}
@@ -56,31 +56,10 @@ Les lingots sont reconnus par leur tag (`forge:ingots/<métal>`) : un lingot de 
 
 ## Armures
 
-À l'établi, même principe (bronze et acier).
+À l'établi, même principe.
 
 <div class="cards">
 {% for r in site.data.recipes.armor %}{% include craft.html r=r %}{% endfor %}
-</div>
-
-## Le duralumin : table de forgeron {#forgeron}
-
-Le duralumin ne se fabrique pas à l'établi : c'est une **amélioration**, comme la netherite. À la table de forgeron, une **pièce de fer** (casque, plastron, jambières, bottes, pioche, hache, pelle, houe ou épée), un **modèle de forge en duralumin** et **un lingot de duralumin** donnent la même pièce en duralumin, avec ses enchantements. Le modèle se trouve dans les coffres d'épave et dans les forges des villages, et se copie avec du bronze.
-
-<div class="cards cards-small">
-<figure class="card card-small">
-  <figcaption>Amélioration</figcaption>
-  <div class="flow" aria-hidden="true">
-    {% include slot.html ids="duralumin_upgrade_smithing_template" %}<span class="arrow">+</span>{% include slot.html ids="duralumin_ingot" %}<span class="arrow">&rarr;</span>{% include slot.html ids="duralumin_pickaxe,duralumin_chestplate,duralumin_sword,duralumin_boots" %}
-  </div>
-  <p class="card-text">1 modèle + 1 pièce de fer + 1 lingot de duralumin</p>
-</figure>
-<figure class="card card-small">
-  <figcaption>Copier le modèle</figcaption>
-  <div class="flow" aria-hidden="true">
-    {% include slot.html ids="bronze_ingot" n=7 %}<span class="arrow">+</span>{% include slot.html ids="duralumin_upgrade_smithing_template" %}<span class="arrow">+</span>{% include slot.html ids="smooth_stone" %}<span class="arrow">&rarr;</span>{% include slot.html ids="duralumin_upgrade_smithing_template" n=2 %}
-  </div>
-  <p class="card-text">À l'établi : 7 lingots de bronze + 1 modèle + 1 pierre lisse</p>
-</figure>
 </div>
 
 ## Les blocs {#blocs}

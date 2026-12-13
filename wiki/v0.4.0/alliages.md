@@ -28,7 +28,7 @@ Le mod ajoute trois alliages : le **bronze**, le **duralumin** et l'**acier**. C
 <span class="chain-step">{% include icon.html id="steel_pickaxe" s=4 %}Équipement</span>
 </div>
 
-On creuse les [minerais]({{ '/v0.4.0/minerais/' | relative_url }}), on fond l'objet brut en lingot au four, on mélange les lingots dans la fonderie avec un combustible assez chaud, puis on fabrique outils, armes et armures à l'établi (à la table de forgeron pour le duralumin) ([les recettes]({{ '/v0.4.0/recettes/' | relative_url }})). [Comment jouer]({{ '/v0.4.0/comment-jouer/' | relative_url }}) reprend ces étapes une à une.
+On creuse les [minerais]({{ '/v0.4.0/minerais/' | relative_url }}), on fond l'objet brut en lingot au four, on mélange les lingots dans la fonderie avec un combustible assez chaud, puis on fabrique outils, armes et armures à l'établi ([les recettes]({{ '/v0.4.0/recettes/' | relative_url }})). [Comment jouer]({{ '/v0.4.0/comment-jouer/' | relative_url }}) reprend ces étapes une à une.
 
 ## Le bronze {#bronze}
 

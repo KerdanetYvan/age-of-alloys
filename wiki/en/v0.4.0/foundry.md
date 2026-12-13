@@ -26,7 +26,7 @@ A button on the left of the screen, under the inputs, opens the **recipe book** 
 
 - It shows the **unlocked** recipes. A recipe unlocks as soon as you hold one of its ingredients: a copper or tin ingot for bronze, for example.
 - Hovering a recipe shows its ingredients with their quantities, the **heat** it needs and the **melting time**.
-- It also **sets up the melting**: clicking a recipe you can make puts its ingredients in the inputs (shift + click: as many times as possible). If you cannot make it yet, the click shows a see-through preview of it in the slots, with the quantities.
+- It is for **looking things up**: clicking a recipe does not put anything in the slots, it is up to you to fill the foundry.
 
 ## Heat {#heat}
 
@@ -40,16 +40,16 @@ Each recipe asks for a **heat level**. A hotter fuel also suits the cooler recip
 
 A fuel that is too cool for the recipe **is not consumed**. A lava bucket leaves an empty bucket.
 
-One exception: {% include icon.html id="purified_coal" s=2 %} **purified coal** burns at level 3, but for **only 2 seconds** (the same in a furnace): using it as a fuel is a waste, better keep it for steel.
+### A hot fire burns fast
 
-### Three burn durations
+In the foundry, the reserve of a fuel goes down **faster when it is hot**: level 1 burns normally, level 2 **twice as fast**, level 3 **three times as fast**. The furnace does not change. A melting takes 10 seconds (200 ticks):
 
-In the foundry, a fuel does not burn as long as in a furnace: it has a **fast** (5 seconds), **moderate** (20 seconds) or **long** (80 seconds) duration, whatever its heat. A melting takes 10 seconds (200 ticks), so a fast fuel makes half a melting, a moderate one 2 meltings, a long one 8.
+| Fuel | Level | Time in the furnace | Time in the foundry | Meltings |
+|---|---|---:|---:|---:|
+| {% include icon.html id="stick" s=2 %} Planks, sticks | 1 | unchanged | unchanged | depends on the item |
+| {% include icon.html id="coal" s=2 %} {% include icon.html id="charcoal" s=2 %} Coal, charcoal | 2 | 80 s | 40 s | 4 |
+| {% include icon.html id="blaze_rod" s=2 %} Blaze rod | 2 | 120 s | 60 s | 6 |
+| {% include icon.html id="coal_block" s=2 %} Coal block | 3 | 800 s | 267 s (4 min 27 s) | 26 |
+| {% include icon.html id="lava_bucket" s=2 %} Lava bucket | 3 | 1,000 s | 333 s (5 min 33 s) | 33 |
 
-| Duration | Fuels | Meltings |
-|---|---|---:|
-| Fast (100 ticks) | {% include icon.html id="coal" s=2 %} {% include icon.html id="charcoal" s=2 %} coal, charcoal (heat 2); {% include icon.html id="coal_block" s=2 %} coal block (heat 3); {% include icon.html id="stick" s=2 %} sticks, dried kelp | half a melting |
-| Moderate (400 ticks) | {% include icon.html id="blaze_rod" s=2 %} blaze rod (heat 2); wooden doors, signs, slabs | 2 |
-| Long (1,600 ticks) | {% include icon.html id="lava_bucket" s=2 %} lava bucket (heat 3); dried kelp block (heat 2); planks, logs and boats (heat 1) | 8 |
-
-Fuels from other mods follow the burn time of their item: over 300 ticks, long; 150 to 299, moderate; less, fast (moderate for a heat 2 or 3 fuel).
+A coal block therefore makes 26 meltings: with steel at one ingot per melting, that is 26 steel ingots.

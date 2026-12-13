@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "ageofalloys:duralumin_helmet"
+        "recipe": "ageofalloys:duralumin_pickaxe_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "ageofalloys:duralumin_helmet"
+      "ageofalloys:duralumin_pickaxe_smithing"
     ]
   },
   "sends_telemetry_event": false

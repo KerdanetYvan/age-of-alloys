@@ -6,7 +6,9 @@ import fr.kerdanetyvan.ageofalloys.content.ToolType;
 import fr.kerdanetyvan.ageofalloys.registry.ModItems;
 import fr.kerdanetyvan.ageofalloys.registry.ModBlocks;
 import fr.kerdanetyvan.ageofalloys.registry.ModTags;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.FinishedRecipe;
@@ -14,12 +16,14 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -36,8 +40,9 @@ public class ModRecipeProvider extends RecipeProvider {
     @Override
     protected void buildRecipes(Consumer<FinishedRecipe> writer) {
         // X is an ingot of the alloy, S is a stick: the same shapes as the vanilla tools.
+        // The duralumin is the exception: its tools and armor are made at a smithing table (see below).
         for (Metal metal : Metal.values()) {
-            if (metal.kind() != Metal.Kind.ALLOY) {
+            if (metal.kind() != Metal.Kind.ALLOY || metal == Metal.DURALUMIN) {
                 continue;
             }
             tool(writer, metal, ToolType.PICKAXE, RecipeCategory.TOOLS, "XXX", " S ", " S ");
@@ -76,7 +81,7 @@ public class ModRecipeProvider extends RecipeProvider {
 
         // The shapes of the vanilla armor, with the ingot of the alloy (X is an ingot).
         for (Metal metal : Metal.values()) {
-            if (metal.kind() != Metal.Kind.ALLOY) {
+            if (metal.kind() != Metal.Kind.ALLOY || metal == Metal.DURALUMIN) {
                 continue;
             }
             armor(writer, metal, ArmorItem.Type.HELMET, "XXX", "X X");
@@ -84,6 +89,31 @@ public class ModRecipeProvider extends RecipeProvider {
             armor(writer, metal, ArmorItem.Type.LEGGINGS, "XXX", "X X", "X X");
             armor(writer, metal, ArmorItem.Type.BOOTS, "X X", "X X");
         }
+
+        // The duralumin is an upgrade of vanilla iron, like the netherite is one of the diamond: a smithing table
+        // turns an iron piece into the duralumin one, with the template and a duralumin ingot. Enchantments stay.
+        for (Map.Entry<Item, Item> piece : duraluminUpgrades().entrySet()) {
+            Item result = piece.getValue();
+            SmithingTransformRecipeBuilder.smithing(Ingredient.of(ModItems.DURALUMIN_UPGRADE_TEMPLATE.get()),
+                            Ingredient.of(piece.getKey()), Ingredient.of(ModTags.ingot(Metal.DURALUMIN)),
+                            result instanceof ArmorItem || result instanceof SwordItem
+                                    ? RecipeCategory.COMBAT : RecipeCategory.TOOLS, result)
+                    .unlocks("has_duralumin_ingot", has(ModTags.ingot(Metal.DURALUMIN)))
+                    .save(writer, ResourceLocation.fromNamespaceAndPath(AgeOfAlloys.MOD_ID, getItemName(result)
+                            + "_smithing"));
+        }
+
+        // The template is copied like the netherite one: seven bronze ingots (instead of diamonds) and a smooth
+        // stone (instead of netherrack) around a template make two.
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.DURALUMIN_UPGRADE_TEMPLATE.get(), 2)
+                .pattern("#T#")
+                .pattern("#S#")
+                .pattern("###")
+                .define('#', ModTags.ingot(Metal.BRONZE))
+                .define('T', ModItems.DURALUMIN_UPGRADE_TEMPLATE.get())
+                .define('S', Items.SMOOTH_STONE)
+                .unlockedBy("has_duralumin_upgrade_template", has(ModItems.DURALUMIN_UPGRADE_TEMPLATE.get()))
+                .save(writer);
 
         // The foundry looks like a crucible: walls of stone bricks, a bucket on top and a smooth stone base.
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.ALLOY_FOUNDRY.get())
@@ -191,6 +221,21 @@ public class ModRecipeProvider extends RecipeProvider {
         recipe.define('X', ingot)
                 .unlockedBy("has_" + metal.ingotName(), has(ingot))
                 .save(writer);
+    }
+
+    /** The vanilla iron piece that each duralumin tool and armor piece is made from. */
+    private static Map<Item, Item> duraluminUpgrades() {
+        Map<Item, Item> pieces = new LinkedHashMap<>();
+        pieces.put(Items.IRON_HELMET, ModItems.DURALUMIN_HELMET.get());
+        pieces.put(Items.IRON_CHESTPLATE, ModItems.DURALUMIN_CHESTPLATE.get());
+        pieces.put(Items.IRON_LEGGINGS, ModItems.DURALUMIN_LEGGINGS.get());
+        pieces.put(Items.IRON_BOOTS, ModItems.DURALUMIN_BOOTS.get());
+        pieces.put(Items.IRON_PICKAXE, ModItems.DURALUMIN_PICKAXE.get());
+        pieces.put(Items.IRON_AXE, ModItems.DURALUMIN_AXE.get());
+        pieces.put(Items.IRON_SHOVEL, ModItems.DURALUMIN_SHOVEL.get());
+        pieces.put(Items.IRON_HOE, ModItems.DURALUMIN_HOE.get());
+        pieces.put(Items.IRON_SWORD, ModItems.DURALUMIN_SWORD.get());
+        return pieces;
     }
 
     /** Finds an item of the mod by its registered name, and fails loudly if it does not exist. */

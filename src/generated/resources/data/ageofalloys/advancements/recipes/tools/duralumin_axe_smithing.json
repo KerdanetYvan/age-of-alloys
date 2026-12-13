@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "ageofalloys:duralumin_chestplate"
+        "recipe": "ageofalloys:duralumin_axe_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "ageofalloys:duralumin_chestplate"
+      "ageofalloys:duralumin_axe_smithing"
     ]
   },
   "sends_telemetry_event": false

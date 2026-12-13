@@ -21,6 +21,8 @@ Le duralumin est l'alliage des **mineurs pressés** : léger, il mine bien plus 
 
 Il se fond dans [la fonderie]({{ '/v0.4.0/fonderie/' | relative_url }}) avec un combustible de **chaleur 2** (voir [la chaleur]({{ '/v0.4.0/fonderie/' | relative_url }}#la-chaleur)). Il faut donc trouver les quatre métaux : [l'aluminium et l'étain avec une pioche en pierre, le magnésium et le manganèse avec une pioche de niveau fer]({{ '/v0.4.0/minerais/' | relative_url }}). Le cuivre vient de Minecraft. Toutes les recettes : [les recettes]({{ '/v0.4.0/recettes/' | relative_url }}).
 
+Ses outils et son armure ne se fabriquent pas à l'établi : ce sont des **améliorations de pièces en fer**, à la table de forgeron, avec un **modèle de forge en duralumin** (trouvé dans les coffres d'épave et les forges des villages, copiable avec du bronze) et un lingot. Détail : [la table de forgeron]({{ '/v0.4.0/recettes/' | relative_url }}#forgeron).
+
 <div class="cards">
 {% assign r = site.data.recipes.foundry | where: "id", "duralumin" | first %}{% include foundry.html r=r %}
 </div>

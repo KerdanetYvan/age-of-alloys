@@ -1,6 +1,6 @@
 # Recipes shown on the recipes page, shared by both languages.
-# Grid cells: an icon id, "." for an empty cell, "A" for "an alloy ingot" (bronze, duralumin or steel, shown in turn).
-# `alloy_result` is the tool or armor piece made from that alloy (bronze_<piece>, duralumin_<piece>, steel_<piece>).
+# Grid cells: an icon id, "." for an empty cell, "A" for "an alloy ingot" (bronze or steel, shown in turn: the duralumin is made at a smithing table).
+# `alloy_result` is the tool or armor piece made from that alloy (bronze_<piece>, steel_<piece>).
 bench:
   - id: foundry
     title: { fr: "Fonderie d'alliages", en: "Alloy Foundry" }

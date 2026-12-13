@@ -22,7 +22,7 @@ Du premier lingot à l'armure d'acier, étape par étape. Tout se joue en **surv
 4. {% include icon.html id="bronze_ingot" s=3 %} **Faites du [bronze]({{ '/v0.4.0/bronze/' | relative_url }})** : 3 lingots de cuivre et 1 lingot d'étain, avec n'importe quel combustible.
 5. {% include icon.html id="duralumin_ingot" s=3 %} Avec une pioche de niveau fer, **cherchez du magnésium et du manganèse** (plus profond) pour le **[duralumin]({{ '/v0.4.0/duralumin/' | relative_url }})**, avec un combustible de chaleur 2 (un charbon).
 6. {% include icon.html id="steel_ingot" s=3 %} Pour l'**[acier]({{ '/v0.4.0/acier/' | relative_url }})**, il faut du fer, du **charbon purifié** (un charbon cuit au four ou au haut fourneau) et un combustible très chaud (bloc de charbon ou seau de lave).
-7. {% include icon.html id="steel_chestplate" s=3 %} **Fabriquez** outils, armes et armures avec les lingots : [les recettes]({{ '/v0.4.0/recettes/' | relative_url }}). Avec les quatre pièces d'une armure, un bonus se déclenche : voir [les alliages]({{ '/v0.4.0/alliages/' | relative_url }}).
+7. {% include icon.html id="steel_chestplate" s=3 %} **Fabriquez** outils, armes et armures avec les lingots (le duralumin passe par la table de forgeron, avec un modèle de forge) : [les recettes]({{ '/v0.4.0/recettes/' | relative_url }}). Avec les quatre pièces d'une armure, un bonus se déclenche : voir [les alliages]({{ '/v0.4.0/alliages/' | relative_url }}).
 {: .steps}
 
 ## Le guide en jeu

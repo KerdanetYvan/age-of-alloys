@@ -45,6 +45,7 @@ duralumin_leggings: { fr: "Jambières en duralumin", en: "Duralumin Leggings" }
 duralumin_pickaxe: { fr: "Pioche en duralumin", en: "Duralumin Pickaxe" }
 duralumin_shovel: { fr: "Pelle en duralumin", en: "Duralumin Shovel" }
 duralumin_sword: { fr: "Épée en duralumin", en: "Duralumin Sword" }
+duralumin_upgrade_smithing_template: { fr: "Modèle de forge : amélioration en duralumin", en: "Duralumin Upgrade Smithing Template" }
 furnace: { fr: "Four", en: "Furnace" }
 iron_ingot: { fr: "Lingot de fer", en: "Iron Ingot" }
 lava_bucket: { fr: "Seau de lave", en: "Lava Bucket" }

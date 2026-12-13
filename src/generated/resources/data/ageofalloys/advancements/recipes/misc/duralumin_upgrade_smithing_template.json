@@ -1,11 +1,13 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_duralumin_ingot": {
+    "has_duralumin_upgrade_template": {
       "conditions": {
         "items": [
           {
-            "tag": "forge:ingots/duralumin"
+            "items": [
+              "ageofalloys:duralumin_upgrade_smithing_template"
+            ]
           }
         ]
       },
@@ -13,20 +15,20 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "ageofalloys:duralumin_pickaxe"
+        "recipe": "ageofalloys:duralumin_upgrade_smithing_template"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
   },
   "requirements": [
     [
-      "has_duralumin_ingot",
+      "has_duralumin_upgrade_template",
       "has_the_recipe"
     ]
   ],
   "rewards": {
     "recipes": [
-      "ageofalloys:duralumin_pickaxe"
+      "ageofalloys:duralumin_upgrade_smithing_template"
     ]
   },
   "sends_telemetry_event": false

@@ -48,7 +48,7 @@ The ingots are recognized by their tag (`forge:ingots/<metal>`): a copper, tin, 
 
 ## Tools and weapons
 
-At a crafting table. The shapes are Minecraft's: an iron tool is crafted the same way. The ingots and the result alternate between bronze, duralumin and steel: **the shape is the same for the three**.
+At a crafting table, for bronze and steel. The shapes are Minecraft's: an iron tool is crafted the same way. The ingots and the result alternate between bronze and steel: **the shape is the same for both**. Duralumin is made another way, [at a smithing table](#smithing).
 
 <div class="cards">
 {% for r in site.data.recipes.tools %}{% include craft.html r=r %}{% endfor %}
@@ -56,10 +56,31 @@ At a crafting table. The shapes are Minecraft's: an iron tool is crafted the sam
 
 ## Armor
 
-At a crafting table, same principle.
+At a crafting table, same principle (bronze and steel).
 
 <div class="cards">
 {% for r in site.data.recipes.armor %}{% include craft.html r=r %}{% endfor %}
+</div>
+
+## Duralumin: smithing table {#smithing}
+
+Duralumin is not crafted at a crafting table: it is an **upgrade**, like netherite. At a smithing table, an **iron piece** (helmet, chestplate, leggings, boots, pickaxe, axe, shovel, hoe or sword), a **duralumin smithing template** and **a duralumin ingot** give the same piece in duralumin, with its enchantments. The template is found in shipwreck chests and village forges, and is copied with bronze.
+
+<div class="cards cards-small">
+<figure class="card card-small">
+  <figcaption>Upgrade</figcaption>
+  <div class="flow" aria-hidden="true">
+    {% include slot.html ids="duralumin_upgrade_smithing_template" %}<span class="arrow">+</span>{% include slot.html ids="duralumin_ingot" %}<span class="arrow">&rarr;</span>{% include slot.html ids="duralumin_pickaxe,duralumin_chestplate,duralumin_sword,duralumin_boots" %}
+  </div>
+  <p class="card-text">1 template + 1 iron piece + 1 duralumin ingot</p>
+</figure>
+<figure class="card card-small">
+  <figcaption>Copying the template</figcaption>
+  <div class="flow" aria-hidden="true">
+    {% include slot.html ids="bronze_ingot" n=7 %}<span class="arrow">+</span>{% include slot.html ids="duralumin_upgrade_smithing_template" %}<span class="arrow">+</span>{% include slot.html ids="smooth_stone" %}<span class="arrow">&rarr;</span>{% include slot.html ids="duralumin_upgrade_smithing_template" n=2 %}
+  </div>
+  <p class="card-text">At a crafting table: 7 bronze ingots + 1 template + 1 smooth stone</p>
+</figure>
 </div>
 
 ## The blocks {#blocks}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "tag": "forge:ingots/bronze"
+    },
+    "S": {
+      "item": "minecraft:smooth_stone"
+    },
+    "T": {
+      "item": "ageofalloys:duralumin_upgrade_smithing_template"
+    }
+  },
+  "pattern": [
+    "#T#",
+    "#S#",
+    "###"
+  ],
+  "result": {
+    "count": 2,
+    "item": "ageofalloys:duralumin_upgrade_smithing_template"
+  },
+  "show_notification": true
+}

@@ -35,7 +35,7 @@ Project: GitHub Projects v2 number `6`, owner `KerdanetYvan`, id `PVT_kwHOCjZVkc
    - `slug`: 2-4 lowercase words from the title, joined by `-`.
    - Uncommitted changes on the current branch: do not carry them over silently. Tell the user and ask.
 4. **Confirm** in one short line: ticket moved (and its parents, level by level, if it had any and they were moved), branch name.
-5. **Plan before coding.** Enter plan mode (EnterPlanMode) and propose a plan for the ticket: files to create or change, steps in order, what the user will code themselves if it is a crucial learning moment, how it will be verified. **Write the plan in French** (the plan file, the approval text and any question). Write no code and touch no project file until the user approves the plan.
+5. **Plan before coding.** Enter plan mode (EnterPlanMode) and propose a plan for the ticket: files to create or change, steps in order, what the user will code themselves if it is a crucial learning moment, how it will be verified. **Write the plan in French** (the plan file, the approval text and any question). Write no code and touch no project file until the user approves the plan. If the ticket changes the game (a recipe, an item, a mechanic, an advancement), the plan includes the update of the wiki version in preparation (`dev: true` in `wiki/_data/versions.yml`), never a published version (see `docs/wiki.md`).
 
 ## Rules
 

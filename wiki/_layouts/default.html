@@ -34,18 +34,23 @@
         <label for="version">{{ nav.version }}</label>
         <select id="version" onchange="location.href = this.value">
           {% for v in versions %}
+          {% unless v.dev and v.id != page.version %}
           {% assign target = site.pages | where: "version", v.id | where: "key", page.key | where: "lang", lang | first %}
           {% if target %}{% assign dest = target.url %}{% else %}{% capture dest %}{{ nav.prefix }}/{{ v.id }}/{% endcapture %}{% endif %}
           <option value="{{ dest | relative_url }}"{% if v.id == page.version %} selected{% endif %}>{{ v.id }}{% if v.latest %} ({{ nav.latest }}){% endif %}</option>
+          {% endunless %}
           {% endfor %}
         </select>
-        <noscript>{% for v in versions %}<a href="{{ nav.prefix | append: '/' | append: v.id | append: '/' | relative_url }}">{{ v.id }}</a> {% endfor %}</noscript>
+        <noscript>{% for v in versions %}{% unless v.dev %}<a href="{{ nav.prefix | append: '/' | append: v.id | append: '/' | relative_url }}">{{ v.id }}</a> {% endunless %}{% endfor %}</noscript>
       </li>{% endif %}
       <li class="lang"><a href="{{ page.alt | relative_url }}">{{ nav.other }}</a></li>
     </ul>
   </nav>
   <div class="flames" aria-hidden="true"></div>
-  {% if page.version and page.version != latest.id %}
+  {% assign this_ver = versions | where: "id", page.version | first %}
+  {% if this_ver.dev %}
+  <p class="old">{{ nav.dev | replace: "%current%", page.version }}</p>
+  {% elsif page.version and page.version != latest.id %}
   <p class="old">{{ nav.old | replace: "%current%", page.version | replace: "%latest%", latest.id }} <a href="{{ nav.prefix | append: '/' | append: latest.id | append: '/' | relative_url }}">{{ latest.id }}</a></p>
   {% endif %}
   <main class="page">

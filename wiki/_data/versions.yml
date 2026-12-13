@@ -1,3 +1,5 @@
 # Versions of the mod documented by the wiki. The one marked `latest` is where "/" leads.
+# `dev`: the version being prepared (not released yet). It is not in the version selector and its pages carry a notice.
+- { id: v0.5.0, dev: true }
 - { id: v0.4.0, latest: true }
 - { id: v0.3.0 }

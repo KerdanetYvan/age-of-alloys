@@ -4,6 +4,7 @@ fr:
   version: Version
   latest: dernière
   old: "Vous lisez la documentation de %current%, la dernière version est %latest%."
+  dev: "Documentation de la %current%, en préparation : elle décrit des fonctionnalités pas encore publiées."
   added: Ajouté
   changed: Modifié
   fixed: Corrigé
@@ -43,6 +44,7 @@ en:
   version: Version
   latest: latest
   old: "You are reading the documentation of %current%, the latest version is %latest%."
+  dev: "Documentation of %current%, work in progress: it describes features that are not released yet."
   added: Added
   changed: Changed
   fixed: Fixed

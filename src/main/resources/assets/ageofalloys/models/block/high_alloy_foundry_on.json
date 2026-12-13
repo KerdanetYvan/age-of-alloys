@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "ageofalloys:block/high_alloy_foundry_top_on",
+    "front": "ageofalloys:block/high_alloy_foundry_front_on",
+    "side": "ageofalloys:block/high_alloy_foundry_side"
+  }
+}

@@ -8,6 +8,7 @@ version: v0.4.0
 key: bronze
 nav: alloys
 ---
+{% assign vk = page.version | replace: ".", "_" %}{% assign recipes = site.data.recipes[vk] %}
 
 # Bronze
 
@@ -22,7 +23,7 @@ Bronze is the **sturdy mid-game alloy**: it has the power of iron but lasts long
 It is melted in [the foundry]({{ '/en/v0.4.0/foundry/' | relative_url }}), with any fuel (see [heat]({{ '/en/v0.4.0/foundry/' | relative_url }}#heat)). The copper comes from Minecraft, the tin is found in [the ores]({{ '/en/v0.4.0/ores/' | relative_url }}). All the recipes (tools, weapons, armor, blocks): [the recipes]({{ '/en/v0.4.0/recipes/' | relative_url }}).
 
 <div class="cards">
-{% assign r = site.data.recipes.foundry | where: "id", "bronze" | first %}{% include foundry.html r=r %}
+{% assign r = recipes.foundry | where: "id", "bronze" | first %}{% include foundry.html r=r %}
 </div>
 
 ## Its character

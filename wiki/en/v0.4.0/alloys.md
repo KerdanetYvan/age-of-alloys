@@ -7,6 +7,7 @@ lang: en
 version: v0.4.0
 key: alloys
 ---
+{% assign vk = page.version | replace: ".", "_" %}{% assign recipes = site.data.recipes[vk] %}
 
 # The alloys
 
@@ -28,7 +29,7 @@ The mod adds three alloys: **bronze**, **duralumin** and **steel**. Each has its
 <span class="chain-step">{% include icon.html id="steel_pickaxe" s=4 %}Gear</span>
 </div>
 
-You dig the [ores]({{ '/en/v0.4.0/ores/' | relative_url }}), smelt the raw item into an ingot in a furnace, mix the ingots in the foundry with a fuel that is hot enough, then craft tools, weapons and armor at a crafting table (at a smithing table for duralumin) ([the recipes]({{ '/en/v0.4.0/recipes/' | relative_url }})). [How to play]({{ '/en/v0.4.0/how-to-play/' | relative_url }}) goes through these steps one by one.
+You dig the [ores]({{ '/en/v0.4.0/ores/' | relative_url }}), smelt the raw item into an ingot in a furnace, mix the ingots in the foundry with a fuel that is hot enough, then craft tools, weapons and armor at a crafting table ([the recipes]({{ '/en/v0.4.0/recipes/' | relative_url }})). [How to play]({{ '/en/v0.4.0/how-to-play/' | relative_url }}) goes through these steps one by one.
 
 ## Bronze {#bronze}
 
@@ -36,7 +37,7 @@ You dig the [ores]({{ '/en/v0.4.0/ores/' | relative_url }}), smelt the raw item 
 
 <div class="alloy-section">
 <div class="cards">
-{% assign r = site.data.recipes.foundry | where: "id", "bronze" | first %}{% include foundry.html r=r %}
+{% assign r = recipes.foundry | where: "id", "bronze" | first %}{% include foundry.html r=r %}
 </div>
 {% include traits.html alloy="bronze" %}
 </div>
@@ -49,7 +50,7 @@ You dig the [ores]({{ '/en/v0.4.0/ores/' | relative_url }}), smelt the raw item 
 
 <div class="alloy-section">
 <div class="cards">
-{% assign r = site.data.recipes.foundry | where: "id", "duralumin" | first %}{% include foundry.html r=r %}
+{% assign r = recipes.foundry | where: "id", "duralumin" | first %}{% include foundry.html r=r %}
 </div>
 {% include traits.html alloy="duralumin" %}
 </div>
@@ -62,7 +63,7 @@ You dig the [ores]({{ '/en/v0.4.0/ores/' | relative_url }}), smelt the raw item 
 
 <div class="alloy-section">
 <div class="cards">
-{% assign r = site.data.recipes.foundry | where: "id", "steel" | first %}{% include foundry.html r=r %}
+{% assign r = recipes.foundry | where: "id", "steel" | first %}{% include foundry.html r=r %}
 </div>
 {% include traits.html alloy="steel" %}
 </div>

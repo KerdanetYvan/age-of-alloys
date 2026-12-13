@@ -26,7 +26,7 @@ Un bouton à gauche de l'interface, sous les entrées, ouvre le **livre de recet
 
 - Il montre les recettes **débloquées**. Une recette se débloque dès qu'on possède l'un de ses ingrédients : un lingot de cuivre ou d'étain pour le bronze, par exemple.
 - En survolant une recette, on voit ses ingrédients avec leurs quantités, la **chaleur** requise et la **durée de fonte**.
-- Il sert aussi à **préparer la fonte** : cliquer sur une recette que vous pouvez faire place ses ingrédients dans les entrées (Maj + clic : autant de fois que possible). Si vous ne l'avez pas encore, le clic en montre un aperçu en transparence dans les emplacements, avec les quantités.
+- Il sert à **consulter** : cliquer sur une recette ne place rien dans les emplacements, c'est à vous de remplir la fonderie.
 
 ## La chaleur {#la-chaleur}
 
@@ -40,16 +40,16 @@ Chaque recette demande un **niveau de chaleur**. Un combustible plus chaud convi
 
 Un combustible trop froid pour la recette **n'est pas consommé**. Un seau de lave laisse un seau vide.
 
-Une exception : le {% include icon.html id="purified_coal" s=2 %} **charbon purifié** brûle au niveau 3, mais **seulement 2 secondes** (autant dans un four) : l'utiliser comme combustible est un gâchis, il vaut mieux le garder pour l'acier.
+### Un feu chaud brûle vite
 
-### Trois durées de combustion
+Dans la fonderie, la réserve d'un combustible baisse **plus vite quand il est chaud** : le niveau 1 brûle normalement, le niveau 2 **deux fois plus vite**, le niveau 3 **trois fois plus vite**. Le four ne change pas. Une fonte dure 10 secondes (200 ticks) :
 
-Dans la fonderie, un combustible ne brûle pas aussi longtemps que dans un four : il a une durée **rapide** (5 secondes), **modérée** (20 secondes) ou **longue** (80 secondes), quelle que soit sa chaleur. Une fonte dure 10 secondes (200 ticks), donc un combustible rapide fait une demi-fonte, un modéré 2 fontes, un long 8.
+| Combustible | Niveau | Durée dans le four | Durée dans la fonderie | Fontes |
+|---|---|---:|---:|---:|
+| {% include icon.html id="stick" s=2 %} Planches, bâtons | 1 | inchangée | inchangée | selon l'objet |
+| {% include icon.html id="coal" s=2 %} {% include icon.html id="charcoal" s=2 %} Charbon, charbon de bois | 2 | 80 s | 40 s | 4 |
+| {% include icon.html id="blaze_rod" s=2 %} Bâton de blaze | 2 | 120 s | 60 s | 6 |
+| {% include icon.html id="coal_block" s=2 %} Bloc de charbon | 3 | 800 s | 267 s (4 min 27 s) | 26 |
+| {% include icon.html id="lava_bucket" s=2 %} Seau de lave | 3 | 1 000 s | 333 s (5 min 33 s) | 33 |
 
-| Durée | Combustibles | Fontes |
-|---|---|---:|
-| Rapide (100 ticks) | {% include icon.html id="coal" s=2 %} {% include icon.html id="charcoal" s=2 %} charbon, charbon de bois (chaleur 2) ; {% include icon.html id="coal_block" s=2 %} bloc de charbon (chaleur 3) ; {% include icon.html id="stick" s=2 %} bâtons, algues séchées | une demi-fonte |
-| Modérée (400 ticks) | {% include icon.html id="blaze_rod" s=2 %} bâton de blaze (chaleur 2) ; portes, panneaux, dalles en bois | 2 |
-| Longue (1 600 ticks) | {% include icon.html id="lava_bucket" s=2 %} seau de lave (chaleur 3) ; bloc d'algues séchées (chaleur 2) ; planches, bûches et bateaux (chaleur 1) | 8 |
-
-Les combustibles d'autres mods suivent la durée de leur objet : plus de 300 ticks, longue ; de 150 à 299, modérée ; moins, rapide (modérée pour un combustible de chaleur 2 ou 3).
+Un bloc de charbon fait donc 26 fontes : avec l'acier à un lingot par fonte, cela fait 26 lingots d'acier.

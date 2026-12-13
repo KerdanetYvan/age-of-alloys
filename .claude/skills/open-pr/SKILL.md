@@ -13,6 +13,12 @@ description: Push the current branch and open a pull request for this repo, link
 2. Everything is committed (use `commit`). Unrelated local edits must not be swept in.
 3. **Always run `./gradlew build` locally first**, even for docs-only changes. It must succeed. If it fails, fix it or report it; do not open the PR.
 4. If the change is visible to players, `CHANGELOG.md` has an entry under `[Non publié]`.
+5. **Published wiki versions stay frozen.** This must print nothing (it lists the changed pages of a version that is not `dev`; the site deploys on every merge to `main`):
+   ```bash
+   DEV=$(grep -E 'dev: *true' wiki/_data/versions.yml | sed -E 's/.*id: *(v[0-9.]+).*/\1/')
+   git diff --name-only origin/main...HEAD -- 'wiki/v*' 'wiki/en/v*' | grep -E '^wiki/(en/)?v[0-9]' | grep -v -E "^wiki/(en/)?($(echo $DEV | tr ' ' '|'))/"
+   ```
+   A change in the game must be documented in the version in preparation. Only the ticket that freezes or restructures the wiki may touch a published version.
 
 ## 2. Consistency check (can crash the game if it drifts)
 

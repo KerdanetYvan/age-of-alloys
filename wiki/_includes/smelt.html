@@ -1,4 +1,4 @@
-{%- comment -%} One smelting line. r: an entry of recipes.yml (smelt). {%- endcomment -%}
+{%- comment -%} One smelting line. r: an entry of the recipes file of the version (_data/recipes/<version>.yml) (smelt). {%- endcomment -%}
 {%- assign r = include.r -%}
 {%- if r.ore -%}{%- assign ins = r.raw | append: "," | append: r.ore -%}{%- else -%}{%- assign ins = r.raw -%}{%- endif -%}
 {%- assign ins_list = ins | split: "," -%}

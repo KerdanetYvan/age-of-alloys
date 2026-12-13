@@ -1,11 +1,11 @@
-{%- comment -%} A crafting table recipe. r: an entry of recipes.yml (bench, tools or armor). {%- endcomment -%}
+{%- comment -%} A crafting table recipe. r: an entry of the recipes file of the version (_data/recipes/<version>.yml) (bench, tools or armor). {%- endcomment -%}
 {%- assign r = include.r -%}
 <figure class="card">
   <figcaption>{{ r.title[page.lang] }}</figcaption>
   <div class="gui gui-craft" aria-hidden="true">
     {%- for cell in r.grid -%}
       {%- if cell != "." -%}
-        {%- if cell == "A" -%}{%- assign ids = "bronze_ingot,steel_ingot" -%}{%- else -%}{%- assign ids = cell -%}{%- endif -%}
+        {%- if cell == "A" -%}{%- assign ids = recipes.alloys | join: "_ingot," | append: "_ingot" -%}{%- else -%}{%- assign ids = cell -%}{%- endif -%}
         {%- assign col = forloop.index0 | modulo: 3 -%}
         {%- assign row = forloop.index0 | divided_by: 3 -%}
         {%- assign x = col | times: 18 | plus: 4 -%}
@@ -14,7 +14,7 @@
       {%- endif -%}
     {%- endfor -%}
     {%- if r.alloy_result -%}
-      {%- capture res -%}bronze_{{ r.alloy_result }},steel_{{ r.alloy_result }}{%- endcapture -%}
+      {%- capture res -%}{%- for a in recipes.alloys -%}{{ a }}_{{ r.alloy_result }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endcapture -%}
       {% include slot.html ids=res x=98 y=22 %}
     {%- else -%}
       {% include slot.html ids=r.result x=98 y=22 n=r.count %}

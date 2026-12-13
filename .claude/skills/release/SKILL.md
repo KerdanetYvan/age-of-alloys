@@ -28,9 +28,10 @@ Repo `KerdanetYvan/age-of-alloys` (public). Version lives in `mod_version` of `g
 3. **Edit**:
    - `CHANGELOG.md`: `## [Non publié]` becomes `## [X.Y.Z] - <today, from date +%F>`, and a new empty `## [Non publié]` section is recreated above it;
    - `gradle.properties`: `mod_version=X.Y.Z`;
+   - the wiki (see `docs/wiki.md`, "Publier la version en préparation"): in `wiki/_data/news.yml` add `vX.Y.Z` at the top (FR and EN, from the new `CHANGELOG.md` section), and in `wiki/_data/versions.yml` remove `dev: true` from `vX.Y.Z` and move `latest: true` onto it. If no wiki version `vX.Y.Z` is in preparation, tell the user;
    - the banner: first `java .claude/skills/release/ReleaseBanner.java --check`, which must exit 0 (it redraws the original title and proves that the drawing rules still match), then `java .claude/skills/release/ReleaseBanner.java X.Y.Z docs/assets/releases/banner-vX.Y.Z.png`. It shows "AoA vX.Y.Z" on the banner without text. Never draw the banner by hand.
 4. **Check**: `./gradlew build` must succeed, then the version check of `open-pr` ("Version number matches the release being prepared").
-5. **Commit** with the `commit` skill: `chore(release): vX.Y.Z`, staging by name `CHANGELOG.md`, `gradle.properties` and `docs/assets/releases/banner-vX.Y.Z.png`. Open the PR with `open-pr` **only when the user asks**.
+5. **Commit** with the `commit` skill: `chore(release): vX.Y.Z`, staging by name `CHANGELOG.md`, `gradle.properties`, `wiki/_data/news.yml`, `wiki/_data/versions.yml` and `docs/assets/releases/banner-vX.Y.Z.png`. Open the PR with `open-pr` **only when the user asks**.
 
 ## Phase B: publish (only after the user says the PR is merged)
 
@@ -60,7 +61,8 @@ Repo `KerdanetYvan/age-of-alloys` (public). Version lives in `mod_version` of `g
    gh release create vX.Y.Z build/libs/ageofalloys-X.Y.Z.jar --title "vX.Y.Z" --notes-file <notes> [--prerelease]
    ```
    Use `--prerelease` while the major version is `0` (beta).
-10. Give the release link as a markdown link. Then remind the user that CurseForge and Modrinth are not handled by this skill and only concern versions that are playable in survival (see `ROADMAP.md`, ticket #70).
+10. Propose a ticket (`new-ticket`) that opens the wiki of the next version in preparation (see `docs/wiki.md`, "Ouvrir une version en préparation"), so that the next changes never land on the version just released.
+11. Give the release link as a markdown link. Then remind the user that CurseForge and Modrinth are not handled by this skill and only concern versions that are playable in survival (see `ROADMAP.md`, ticket #70).
 
 ## Preview (`--dry-run` or no version)
 

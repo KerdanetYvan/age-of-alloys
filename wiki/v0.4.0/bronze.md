@@ -8,6 +8,7 @@ version: v0.4.0
 key: bronze
 nav: alloys
 ---
+{% assign vk = page.version | replace: ".", "_" %}{% assign recipes = site.data.recipes[vk] %}
 
 # Le bronze
 
@@ -22,7 +23,7 @@ Le bronze est l'alliage **robuste de milieu de partie** : il a la puissance du f
 Il se fond dans [la fonderie]({{ '/v0.4.0/fonderie/' | relative_url }}), avec n'importe quel combustible (voir [la chaleur]({{ '/v0.4.0/fonderie/' | relative_url }}#la-chaleur)). Le cuivre vient de Minecraft, l'étain se trouve dans [les minerais]({{ '/v0.4.0/minerais/' | relative_url }}). Toutes les recettes (outils, armes, armures, blocs) : [les recettes]({{ '/v0.4.0/recettes/' | relative_url }}).
 
 <div class="cards">
-{% assign r = site.data.recipes.foundry | where: "id", "bronze" | first %}{% include foundry.html r=r %}
+{% assign r = recipes.foundry | where: "id", "bronze" | first %}{% include foundry.html r=r %}
 </div>
 
 ## Son caractère

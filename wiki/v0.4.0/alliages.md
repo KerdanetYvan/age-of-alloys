@@ -7,6 +7,7 @@ lang: fr
 version: v0.4.0
 key: alloys
 ---
+{% assign vk = page.version | replace: ".", "_" %}{% assign recipes = site.data.recipes[vk] %}
 
 # Les alliages
 
@@ -36,7 +37,7 @@ On creuse les [minerais]({{ '/v0.4.0/minerais/' | relative_url }}), on fond l'ob
 
 <div class="alloy-section">
 <div class="cards">
-{% assign r = site.data.recipes.foundry | where: "id", "bronze" | first %}{% include foundry.html r=r %}
+{% assign r = recipes.foundry | where: "id", "bronze" | first %}{% include foundry.html r=r %}
 </div>
 {% include traits.html alloy="bronze" %}
 </div>
@@ -49,7 +50,7 @@ On creuse les [minerais]({{ '/v0.4.0/minerais/' | relative_url }}), on fond l'ob
 
 <div class="alloy-section">
 <div class="cards">
-{% assign r = site.data.recipes.foundry | where: "id", "duralumin" | first %}{% include foundry.html r=r %}
+{% assign r = recipes.foundry | where: "id", "duralumin" | first %}{% include foundry.html r=r %}
 </div>
 {% include traits.html alloy="duralumin" %}
 </div>
@@ -62,7 +63,7 @@ On creuse les [minerais]({{ '/v0.4.0/minerais/' | relative_url }}), on fond l'ob
 
 <div class="alloy-section">
 <div class="cards">
-{% assign r = site.data.recipes.foundry | where: "id", "steel" | first %}{% include foundry.html r=r %}
+{% assign r = recipes.foundry | where: "id", "steel" | first %}{% include foundry.html r=r %}
 </div>
 {% include traits.html alloy="steel" %}
 </div>

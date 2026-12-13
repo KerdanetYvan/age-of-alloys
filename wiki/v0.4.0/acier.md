@@ -8,6 +8,7 @@ version: v0.4.0
 key: steel
 nav: alloys
 ---
+{% assign vk = page.version | replace: ".", "_" %}{% assign recipes = site.data.recipes[vk] %}
 
 # L'acier
 
@@ -22,7 +23,7 @@ L'acier est le **meilleur alliage** du mod : un cran sous le diamant sur chaque 
 Il se fond dans [la fonderie]({{ '/v0.4.0/fonderie/' | relative_url }}) avec un combustible de **chaleur 3** (voir [la chaleur]({{ '/v0.4.0/fonderie/' | relative_url }}#la-chaleur)). Le **charbon purifié** est du charbon cuit au four (20 s) ou au haut fourneau (10 s), pas du charbon de bois : voir [la recette]({{ '/v0.4.0/recettes/' | relative_url }}#charbon-purifie).
 
 <div class="cards">
-{% assign r = site.data.recipes.foundry | where: "id", "steel" | first %}{% include foundry.html r=r %}
+{% assign r = recipes.foundry | where: "id", "steel" | first %}{% include foundry.html r=r %}
 </div>
 
 Un lingot coûte donc 4 fer et 1 charbon purifié : une armure complète en acier demande 24 lingots, soit 96 lingots de fer. Un bloc de charbon donne 26 fontes (26 lingots) dans la fonderie. Toutes les recettes : [les recettes]({{ '/v0.4.0/recettes/' | relative_url }}).

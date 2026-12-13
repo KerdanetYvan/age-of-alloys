@@ -8,6 +8,7 @@ version: v0.4.0
 key: duralumin
 nav: alloys
 ---
+{% assign vk = page.version | replace: ".", "_" %}{% assign recipes = site.data.recipes[vk] %}
 
 # Le duralumin
 
@@ -22,7 +23,7 @@ Le duralumin est l'alliage des **mineurs pressés** : léger, il mine bien plus 
 Il se fond dans [la fonderie]({{ '/v0.4.0/fonderie/' | relative_url }}) avec un combustible de **chaleur 2** (voir [la chaleur]({{ '/v0.4.0/fonderie/' | relative_url }}#la-chaleur)). Il faut donc trouver les quatre métaux : [l'aluminium et l'étain avec une pioche en pierre, le magnésium et le manganèse avec une pioche de niveau fer]({{ '/v0.4.0/minerais/' | relative_url }}). Le cuivre vient de Minecraft. Toutes les recettes : [les recettes]({{ '/v0.4.0/recettes/' | relative_url }}).
 
 <div class="cards">
-{% assign r = site.data.recipes.foundry | where: "id", "duralumin" | first %}{% include foundry.html r=r %}
+{% assign r = recipes.foundry | where: "id", "duralumin" | first %}{% include foundry.html r=r %}
 </div>
 
 ## Son caractère

@@ -8,6 +8,7 @@ version: v0.4.0
 key: duralumin
 nav: alloys
 ---
+{% assign vk = page.version | replace: ".", "_" %}{% assign recipes = site.data.recipes[vk] %}
 
 # Duralumin
 
@@ -22,7 +23,7 @@ Duralumin is the alloy of **hurried miners**: light, it mines much faster than t
 It is melted in [the foundry]({{ '/en/v0.4.0/foundry/' | relative_url }}) with a **heat 2** fuel (see [heat]({{ '/en/v0.4.0/foundry/' | relative_url }}#heat)). You therefore have to find the four metals: [aluminum and tin with a stone pickaxe, magnesium and manganese with an iron-level pickaxe]({{ '/en/v0.4.0/ores/' | relative_url }}). The copper comes from Minecraft. All the recipes: [the recipes]({{ '/en/v0.4.0/recipes/' | relative_url }}).
 
 <div class="cards">
-{% assign r = site.data.recipes.foundry | where: "id", "duralumin" | first %}{% include foundry.html r=r %}
+{% assign r = recipes.foundry | where: "id", "duralumin" | first %}{% include foundry.html r=r %}
 </div>
 
 ## Its character

@@ -8,6 +8,7 @@ version: v0.4.0
 key: steel
 nav: alloys
 ---
+{% assign vk = page.version | replace: ".", "_" %}{% assign recipes = site.data.recipes[vk] %}
 
 # Steel
 
@@ -22,7 +23,7 @@ Steel is the **best alloy** of the mod: a notch below diamond on every criterion
 It is melted in [the foundry]({{ '/en/v0.4.0/foundry/' | relative_url }}) with a **heat 3** fuel (see [heat]({{ '/en/v0.4.0/foundry/' | relative_url }}#heat)). **Purified coal** is coal cooked in a furnace (20 s) or a blast furnace (10 s), not charcoal: see [the recipe]({{ '/en/v0.4.0/recipes/' | relative_url }}#purified-coal).
 
 <div class="cards">
-{% assign r = site.data.recipes.foundry | where: "id", "steel" | first %}{% include foundry.html r=r %}
+{% assign r = recipes.foundry | where: "id", "steel" | first %}{% include foundry.html r=r %}
 </div>
 
 An ingot therefore costs 4 iron and 1 purified coal: a full steel armor takes 24 ingots, that is 96 iron ingots. A coal block gives 26 meltings (26 ingots) in the foundry. All the recipes: [the recipes]({{ '/en/v0.4.0/recipes/' | relative_url }}).

@@ -1,0 +1,30 @@
+{
+  "parent": "ageofalloys:under_armor",
+  "criteria": {
+    "wore_full_set": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.ageofalloys.against_the_waves.description"
+    },
+    "frame": "challenge",
+    "hidden": true,
+    "icon": {
+      "item": "ageofalloys:tinfoil_helmet",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.ageofalloys.against_the_waves.title"
+    }
+  },
+  "requirements": [
+    [
+      "wore_full_set"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -3,7 +3,10 @@ package fr.kerdanetyvan.ageofalloys.event;
 import fr.kerdanetyvan.ageofalloys.AgeOfAlloys;
 import fr.kerdanetyvan.ageofalloys.content.AlloySet;
 import fr.kerdanetyvan.ageofalloys.content.SetBonus;
+import fr.kerdanetyvan.ageofalloys.registry.ModAdvancements;
 import fr.kerdanetyvan.ageofalloys.registry.ModArmorMaterials;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.monster.warden.Warden;
@@ -51,11 +54,23 @@ public final class TinfoilEffects {
                 || !AlloySet.isComplete(player, ModArmorMaterials.TINFOIL)) {
             return;
         }
+        awardAdvancement(player);
         for (Warden warden : player.level().getEntitiesOfClass(Warden.class,
                 player.getBoundingBox().inflate(SetBonus.TINFOIL_WARDEN_RADIUS))) {
             warden.clearAnger(player);
             forget(warden, MemoryModuleType.ATTACK_TARGET, player);
             forget(warden, MemoryModuleType.NEAREST_ATTACKABLE, player);
+        }
+    }
+
+    /** Gives the hidden advancement of the armor, once. */
+    private static void awardAdvancement(Player player) {
+        if (!(player instanceof ServerPlayer serverPlayer)) {
+            return;
+        }
+        Advancement advancement = serverPlayer.server.getAdvancements().getAdvancement(ModAdvancements.AGAINST_THE_WAVES);
+        if (advancement != null && !serverPlayer.getAdvancements().getOrStartProgress(advancement).isDone()) {
+            serverPlayer.getAdvancements().award(advancement, ModAdvancements.WORE_FULL_SET);
         }
     }
 

@@ -90,6 +90,17 @@ public class ModRecipeProvider extends RecipeProvider {
             armor(writer, metal, ArmorItem.Type.BOOTS, "X X", "X X");
         }
 
+        // The tinfoil hat armor: the same shapes, with aluminum ingots (it is not an alloy, so it has no Metal).
+        for (ArmorItem.Type type : ArmorItem.Type.values()) {
+            String[] rows = switch (type) {
+                case HELMET -> new String[] {"XXX", "X X"};
+                case CHESTPLATE -> new String[] {"X X", "XXX", "XXX"};
+                case LEGGINGS -> new String[] {"XXX", "X X", "X X"};
+                case BOOTS -> new String[] {"X X", "X X"};
+            };
+            armor(writer, "tinfoil_" + type.getName(), Metal.ALUMINUM, rows);
+        }
+
         // The duralumin is an upgrade of vanilla iron, like the netherite is one of the diamond: a smithing table
         // turns an iron piece into the duralumin one, with the template and a duralumin ingot. Enchantments stay.
         for (Map.Entry<Item, Item> piece : duraluminUpgrades().entrySet()) {
@@ -226,8 +237,13 @@ public class ModRecipeProvider extends RecipeProvider {
     }
 
     private static void armor(Consumer<FinishedRecipe> writer, Metal metal, ArmorItem.Type type, String... rows) {
+        armor(writer, metal.armorName(type), metal, rows);
+    }
+
+    /** A piece of armor by its name, made from the ingots of a metal. */
+    private static void armor(Consumer<FinishedRecipe> writer, String pieceName, Metal metal, String... rows) {
         TagKey<Item> ingot = ModTags.ingot(metal);
-        ShapedRecipeBuilder recipe = ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, itemNamed(metal.armorName(type)));
+        ShapedRecipeBuilder recipe = ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, itemNamed(pieceName));
         for (String row : rows) {
             recipe.pattern(row);
         }

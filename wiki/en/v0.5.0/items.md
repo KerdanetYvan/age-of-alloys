@@ -47,6 +47,19 @@ All of them mine at iron level.
 
 The detail of each piece is on the sheet of the alloy.
 
+### {% include icon.html id="tinfoil_helmet" s=2 %} The tinfoil hat armor
+
+An armor made of aluminum foil: it is not an alloy. It is light, for the fun of wearing the hat. The four pieces are crafted at a crafting table with **aluminum ingots**, in the shapes of Minecraft's armor, and are repaired with an aluminum ingot.
+
+| Piece | | Ingots | Protection | Durability |
+|---|---|---:|---:|---:|
+| Tinfoil Hat | {% include icon.html id="tinfoil_helmet" s=2 %} | 5 | 1 | 110 |
+| Tinfoil Chestplate | {% include icon.html id="tinfoil_chestplate" s=2 %} | 8 | 4 | 160 |
+| Tinfoil Leggings | {% include icon.html id="tinfoil_leggings" s=2 %} | 7 | 3 | 150 |
+| Tinfoil Boots | {% include icon.html id="tinfoil_boots" s=2 %} | 4 | 1 | 130 |
+
+The full set gives 9 protection, 550 durability and an enchantability of 18. Its effects (endermen and the warden) come with a later update.
+
 ## The alloy traits
 
 Each alloy has its own **character**, without any enchantment: a small effect on the armor pieces, a bonus when you wear the four pieces, and an effect on its tools and weapons. The tooltips announce it: the bonus of the set shows in green when you wear the four pieces.

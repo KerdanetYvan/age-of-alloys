@@ -125,6 +125,8 @@ Un ticket, une branche, une PR chacun. L'ordre compte.
 
 ## 9. L'armure « fou du bus » (aluminium)
 
+> **Secret (easter egg).** Cette armure doit rester mystérieuse pour les joueurs : elle n'est décrite ni dans le CHANGELOG, ni dans le wiki (on n'y montre qu'une silhouette noire « armure secrète »). Elle et ses effets se découvrent en jouant. En jeu, le joueur voit ce qu'il porte (noms et info-bulles) ; ce document de conception est la seule trace écrite hors du jeu : ne pas recopier ses effets dans le CHANGELOG ni le wiki.
+
 Une armure gag, clin d'œil aux gens qui se couvrent la tête de papier d'aluminium contre les ondes (#153). Ce n'est **pas un alliage** : elle est faite d'aluminium brut, donc elle n'a pas de `Metal` et ses pièces portent l'identifiant `tinfoil` (`ageofalloys:tinfoil_helmet`, `_chestplate`, `_leggings`, `_boots`). Elle reste une `AlloyArmorItem`, ce qui permet de détecter l'ensemble avec `AlloySet`.
 
 **Choix arrêtés** (avec l'utilisateur) : armure complète ; stats faibles, entre le cuir et les mailles ; recettes aux formes de Minecraft avec des lingots d'aluminium ; réparation avec un lingot d'aluminium ; son d'équipement des mailles.
@@ -135,5 +137,9 @@ Une armure gag, clin d'œil aux gens qui se couvrent la tête de papier d'alumin
 
 Le jeu complet a 550 de durabilité (cuir 275, mailles et fer 825). Les recettes sont celles de la section 4 : casque 5, plastron 8, jambières 7, bottes 4 lingots d'aluminium.
 
-**Effets prévus** (tickets à part, #236) : casque porté, les endermen ne s'énervent pas ; armure complète portée, le warden ne détecte pas le joueur. Le **cône du chapeau** (#235) est un modèle d'armure côté client (`TinfoilHatModel`) : il remplace la pièce « chapeau » du casque par trois cubes empilés, qui lisent la zone x 32-59, y 0-15 de `tinfoil_layer_1`.
+**Effets** (#236) :
+- **casque porté** : les endermen ne s'énervent pas quand on les regarde. Le casque surcharge `isEnderMask`, comme la citrouille sculptée vanilla ;
+- **armure complète portée** : le warden ne détecte pas le joueur (`TinfoilEffects`). Le warden décide seul qui il peut cibler (`canTargetEntity`) et cela ne se change pas sans mixin, donc : les événements de jeu du joueur sont annulés (`VanillaGameEvent`), ce qui coupe les vibrations (pas, sauts, blocs posés), et toutes les 4 ticks les wardens à moins de 24 blocs oublient le joueur (colère, cible d'attaque et mémoire du plus proche).
+
+**Limites** : le warden n'est jamais en colère contre le joueur équipé, même s'il le touche ou si le joueur le frappe ; retirer une pièce suffit à le rendre détectable de nouveau ; les autres joueurs et mobs sont détectés normalement. Le **cône du chapeau** (#235) est un modèle d'armure côté client (`TinfoilHatModel`) : il remplace la pièce « chapeau » du casque par trois cubes empilés, qui lisent la zone x 32-59, y 0-15 de `tinfoil_layer_1`.
 

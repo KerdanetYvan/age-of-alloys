@@ -12,6 +12,11 @@ public final class SetBonus {
     /** Bronze: each piece regains 1 point of durability every so many ticks (3,600 ticks are 3 minutes). */
     public static final int BRONZE_REPAIR_INTERVAL_TICKS = 3600;
 
+    /** Tinfoil hat: the wardens this close (in blocks) to a player wearing the full set forget them. */
+    public static final int TINFOIL_WARDEN_RADIUS = 24;
+    /** Tinfoil hat: how often (in ticks) the wardens around are made to forget the player. */
+    public static final int TINFOIL_WARDEN_CHECK_INTERVAL_TICKS = 4;
+
     private static final int TICKS_PER_MINUTE = 20 * 60;
 
     /**

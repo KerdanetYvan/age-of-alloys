@@ -15,6 +15,12 @@ public final class ModAdvancements {
     /** Its only criterion. */
     public static final String BURNED_PURIFIED_COAL = "burned_purified_coal";
 
+    /** The hidden advancement for wearing the full secret armor (see docs/design/armor.md, section 9). */
+    public static final ResourceLocation AGAINST_THE_WAVES =
+            new ResourceLocation(AgeOfAlloys.MOD_ID, "against_the_waves");
+    /** Its only criterion. */
+    public static final String WORE_FULL_SET = "wore_full_set";
+
     private ModAdvancements() {
     }
 }

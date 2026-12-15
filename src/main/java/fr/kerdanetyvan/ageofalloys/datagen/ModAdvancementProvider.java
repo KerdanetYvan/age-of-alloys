@@ -148,6 +148,12 @@ public class ModAdvancementProvider implements ForgeAdvancementProvider.Advancem
         sets.forEach(fullSet::addCriterion);
         save(fullSet, "full_set", saver, helper);
 
+        // Hidden, and given by the code when the player wears the full secret armor (see TinfoilEffects): no
+        // criterion of the game knows what a player wears.
+        save(builder("against_the_waves", underArmor, ModItems.TINFOIL_HELMET.get(), FrameType.CHALLENGE, true)
+                        .addCriterion(ModAdvancements.WORE_FULL_SET, new ImpossibleTrigger.TriggerInstance()),
+                "against_the_waves", saver, helper);
+
         Advancement.Builder best = builder("best_of_every_metal", almostDiamond, ModItems.BRONZE_INGOT.get(),
                 FrameType.CHALLENGE);
         for (Metal metal : alloys()) {

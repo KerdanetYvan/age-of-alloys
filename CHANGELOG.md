@@ -9,6 +9,7 @@ et le projet suit le [Versionnement Sémantique](https://semver.org/lang/fr/).
 
 ### Ajouté
 - Un équipement secret se cache dans le jeu. Pas un mot de plus : à vous de le trouver, et de découvrir ce qu'il fait.
+- Un autre succès caché attend celui qui portera cet équipement jusqu'au bout. Il n'apparaît dans l'onglet qu'une fois obtenu.
 - Un nouveau succès, « Fournaise infernale », récompense la haute fonderie d'alliages. Il vient après « Un creuset », et « Presque du diamant » (l'acier) vient désormais après lui, puisque l'acier se fond dans la haute fonderie.
 - La haute fonderie d'alliages : un second bloc, fabriqué comme la fonderie avec 4 briques du Nether, 1 seau et 3 blackstone. Elle est la seule à atteindre la chaleur 3, donc la seule à pouvoir fondre l'acier. Elle ouvre la même interface que la fonderie, mais se reconnaît de loin : corps en briques du Nether, liseré d'acier et flamme bleue quand elle est allumée.
 - Quatre nouveaux succès récompensent l'équipement complet : l'armure et les cinq outils de bronze, de duralumin ou d'acier (un succès par alliage), puis un défi pour avoir les trois équipements en même temps.

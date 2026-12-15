@@ -141,5 +141,7 @@ Le jeu complet a 550 de durabilité (cuir 275, mailles et fer 825). Les recettes
 - **casque porté** : les endermen ne s'énervent pas quand on les regarde. Le casque surcharge `isEnderMask`, comme la citrouille sculptée vanilla ;
 - **armure complète portée** : le warden ne détecte pas le joueur (`TinfoilEffects`). Le warden décide seul qui il peut cibler (`canTargetEntity`) et cela ne se change pas sans mixin, donc : les événements de jeu du joueur sont annulés (`VanillaGameEvent`), ce qui coupe les vibrations (pas, sauts, blocs posés), et toutes les 4 ticks les wardens à moins de 24 blocs oublient le joueur (colère, cible d'attaque et mémoire du plus proche).
 
+**Succès** (#239) : « Contre les ondes » (`against_the_waves`), caché, de cadre défi, rangé sous « Sous l'armure ». `TinfoilEffects` l'accorde dès que le joueur porte les quatre pièces (même contrôle que le warden, toutes les 4 ticks, une seule fois). Son critère est impossible : seul le code le remplit, comme « Gâcheur de ressources ».
+
 **Limites** : le warden n'est jamais en colère contre le joueur équipé, même s'il le touche ou si le joueur le frappe ; retirer une pièce suffit à le rendre détectable de nouveau ; les autres joueurs et mobs sont détectés normalement. Le **cône du chapeau** (#235) est un modèle d'armure côté client (`TinfoilHatModel`) : il remplace la pièce « chapeau » du casque par trois cubes empilés, qui lisent la zone x 32-59, y 0-15 de `tinfoil_layer_1`.
 

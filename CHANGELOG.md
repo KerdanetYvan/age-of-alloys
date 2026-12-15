@@ -24,6 +24,7 @@ et le projet suit le [Versionnement Sémantique](https://semver.org/lang/fr/).
 - La fonderie brûle chaque combustible une durée fixe, rapide (5 secondes), modérée (20 secondes) ou longue (80 secondes), au lieu de reprendre celle du four, pour que le combustible coûte plus cher : une planche donnait 12 lingots de bronze. Le charbon et le charbon de bois sont rapides, le bloc de charbon et le bâton de blaze sont modérés, le bois, la lave et le bloc d'algues séchées sont longs. Un feu chaud ne brûle plus plus vite : la chaleur ne sert plus qu'à débloquer les recettes.
 - Le bonus de vitesse de l'armure en duralumin dépend de la pièce : +10 % aux bottes, +6 % aux jambières, +2 % au plastron et au casque, soit +20 % le jeu complet (au lieu de +3 % par pièce, +12 % au total). L'info-bulle de chaque pièce affiche sa propre valeur.
 - La fonderie et la haute fonderie sont redessinées : nouvelles textures sur toutes les faces, dont le dessous, et une nouvelle interface pour la fonderie.
+- L'interface de la fonderie change de disposition : les quatre entrées sont en ligne, la case de sortie est plus grande et en haut à droite, et la flamme, le livre de recettes et la case de combustible ont chacun leur place dessinée en dessous.
 
 ### Corrigé
 - Le livre de recettes de la fonderie tient compte des quantités : une recette n'est grise (faisable) que si on a la quantité de chaque ingrédient, et plus dès qu'on en a un seul. Avec 3 lingots de fer et 1 charbon purifié, la recette de l'acier est rouge jusqu'au 4e lingot.

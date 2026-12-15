@@ -68,17 +68,17 @@ public class AlloyFoundryMenu extends RecipeBookMenu<Container> {
         this.inputs = new RecipeWrapper(handler);
 
         // The foundry slots come first (0 to 5): quick moving relies on this order.
-        addSlot(new SlotItemHandler(handler, 0, 20, 17));
-        addSlot(new SlotItemHandler(handler, 1, 38, 17));
-        addSlot(new SlotItemHandler(handler, 2, 20, 35));
-        addSlot(new SlotItemHandler(handler, 3, 38, 35));
-        addSlot(new SlotItemHandler(handler, AlloyFoundryBlockEntity.FUEL_SLOT, 74, 53) {
+        addSlot(new SlotItemHandler(handler, 0, 15, 17));
+        addSlot(new SlotItemHandler(handler, 1, 33, 17));
+        addSlot(new SlotItemHandler(handler, 2, 51, 17));
+        addSlot(new SlotItemHandler(handler, 3, 69, 17));
+        addSlot(new SlotItemHandler(handler, AlloyFoundryBlockEntity.FUEL_SLOT, 65, 47) {
             @Override
             public boolean mayPlace(@NotNull ItemStack stack) {
                 return AlloyFoundryBlockEntity.isFuel(stack);
             }
         });
-        addSlot(new SlotItemHandler(handler, AlloyFoundryBlockEntity.OUTPUT_SLOT, 134, 35) {
+        addSlot(new SlotItemHandler(handler, AlloyFoundryBlockEntity.OUTPUT_SLOT, 134, 17) {
             @Override
             public boolean mayPlace(@NotNull ItemStack stack) {
                 return false;

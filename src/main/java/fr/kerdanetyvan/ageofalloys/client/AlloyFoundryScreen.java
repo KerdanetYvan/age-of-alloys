@@ -26,8 +26,15 @@ public class AlloyFoundryScreen extends AbstractContainerScreen<AlloyFoundryMenu
     private static final ResourceLocation RECIPE_BUTTON = new ResourceLocation("textures/gui/recipe_button.png");
 
     /** Position of the recipe book button in the window. */
-    private static final int BUTTON_X = 20;
-    private static final int BUTTON_Y = 54;
+    private static final int BUTTON_X = 14;
+    private static final int BUTTON_Y = 46;
+
+    /** Where the flame is drawn: over the flame drawn in the panel, left of the fuel slot (65, 47). */
+    private static final int FLAME_X = 42;
+    private static final int FLAME_Y = 48;
+    /** Where the arrow is drawn: over the empty arrow of the panel. */
+    private static final int ARROW_X = 96;
+    private static final int ARROW_Y = 19;
 
     private final AlloyFoundryRecipeBookComponent recipeBook = new AlloyFoundryRecipeBookComponent();
     private boolean widthTooNarrow;
@@ -67,12 +74,12 @@ public class AlloyFoundryScreen extends AbstractContainerScreen<AlloyFoundryMenu
         int flameHeight = burnDuration > 0 ? (menu.getBurnTime() * 14 + burnDuration - 1) / burnDuration : 0;
         // One flame per heat level, 14 pixels apart in the texture: orange, orange-red, blue.
         int flameU = 176 + (Math.max(menu.getBurnHeat(), 1) - 1) * 14;
-        graphics.blit(TEXTURE, leftPos + 75, topPos + 36 + 14 - flameHeight, flameU, 14 - flameHeight, 14, flameHeight);
+        graphics.blit(TEXTURE, leftPos + FLAME_X, topPos + FLAME_Y + 14 - flameHeight, flameU, 14 - flameHeight, 14, flameHeight);
 
         // The arrow grows from left to right with the progress of the melting.
         int progressMax = menu.getProgressMax();
         int arrowWidth = progressMax > 0 ? menu.getProgress() * 24 / progressMax : 0;
-        graphics.blit(TEXTURE, leftPos + 96, topPos + 34, 176, 14, arrowWidth, 17);
+        graphics.blit(TEXTURE, leftPos + ARROW_X, topPos + ARROW_Y, 176, 14, arrowWidth, 17);
     }
 
     @Override

@@ -65,6 +65,10 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.STEEL_CHESTPLATE.get());
                 output.accept(ModItems.STEEL_LEGGINGS.get());
                 output.accept(ModItems.STEEL_BOOTS.get());
+                output.accept(ModItems.TINFOIL_HELMET.get());
+                output.accept(ModItems.TINFOIL_CHESTPLATE.get());
+                output.accept(ModItems.TINFOIL_LEGGINGS.get());
+                output.accept(ModItems.TINFOIL_BOOTS.get());
                 output.accept(ModItems.ALLOY_FOUNDRY.get());
                 output.accept(ModItems.HIGH_ALLOY_FOUNDRY.get());
             })

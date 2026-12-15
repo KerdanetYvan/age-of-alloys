@@ -138,6 +138,16 @@ public final class ModItems {
     public static final RegistryObject<Item> STEEL_BOOTS =
             armor(Metal.STEEL, ModArmorMaterials.STEEL, ArmorItem.Type.BOOTS);
 
+    // The tinfoil hat armor: made of aluminum, but not an alloy, so its pieces are named by an id and not by a metal.
+    public static final RegistryObject<Item> TINFOIL_HELMET =
+            armor("tinfoil", ModArmorMaterials.TINFOIL, ArmorItem.Type.HELMET);
+    public static final RegistryObject<Item> TINFOIL_CHESTPLATE =
+            armor("tinfoil", ModArmorMaterials.TINFOIL, ArmorItem.Type.CHESTPLATE);
+    public static final RegistryObject<Item> TINFOIL_LEGGINGS =
+            armor("tinfoil", ModArmorMaterials.TINFOIL, ArmorItem.Type.LEGGINGS);
+    public static final RegistryObject<Item> TINFOIL_BOOTS =
+            armor("tinfoil", ModArmorMaterials.TINFOIL, ArmorItem.Type.BOOTS);
+
     /** The item of the alloy foundry: the thing in the inventory that places the block. */
     public static final RegistryObject<Item> ALLOY_FOUNDRY = ITEMS.register("alloy_foundry",
             () -> new BlockItem(ModBlocks.ALLOY_FOUNDRY.get(), new Item.Properties()));
@@ -268,7 +278,13 @@ public final class ModItems {
     }
 
     private static RegistryObject<Item> armor(Metal metal, AlloyArmorMaterial material, ArmorItem.Type type) {
-        return ITEMS.register(metal.armorName(type), () -> new AlloyArmorItem(material, type, new Item.Properties()));
+        return armor(metal.id(), material, type);
+    }
+
+    /** A piece of armor named after an id, for example {@code tinfoil_helmet}. */
+    private static RegistryObject<Item> armor(String id, AlloyArmorMaterial material, ArmorItem.Type type) {
+        return ITEMS.register(id + "_" + type.getName(),
+                () -> new AlloyArmorItem(material, type, new Item.Properties()));
     }
 
     private static RegistryObject<Item> tool(Metal metal, ToolType type, Supplier<Item> factory) {

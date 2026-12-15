@@ -8,6 +8,7 @@ et le projet suit le [Versionnement Sémantique](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté
+- L'armure « fou du bus » : un chapeau, un plastron, des jambières et des bottes en papier alu, qui se fabriquent à l'établi avec des lingots d'aluminium (5, 8, 7 et 4) et se réparent avec un lingot d'aluminium. Elle est légère (9 points de protection pour le jeu complet). Ses effets arriveront avec une prochaine mise à jour.
 - Un nouveau succès, « Fournaise infernale », récompense la haute fonderie d'alliages. Il vient après « Un creuset », et « Presque du diamant » (l'acier) vient désormais après lui, puisque l'acier se fond dans la haute fonderie.
 - La haute fonderie d'alliages : un second bloc, fabriqué comme la fonderie avec 4 briques du Nether, 1 seau et 3 blackstone. Elle est la seule à atteindre la chaleur 3, donc la seule à pouvoir fondre l'acier. Elle ouvre la même interface que la fonderie, mais se reconnaît de loin : corps en briques du Nether, liseré d'acier et flamme bleue quand elle est allumée.
 - Quatre nouveaux succès récompensent l'équipement complet : l'armure et les cinq outils de bronze, de duralumin ou d'acier (un succès par alliage), puis un défi pour avoir les trois équipements en même temps.

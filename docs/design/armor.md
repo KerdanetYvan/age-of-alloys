@@ -122,3 +122,18 @@ Un ticket, une branche, une PR chacun. L'ordre compte.
 - Des armures pour d'autres créatures (chevaux, loups).
 - L'**intégration** avec d'autres mods (étape 4).
 - Les **valeurs exactes** de protection, de durabilité et d'enchantabilité : à régler en jouant.
+
+## 9. L'armure « fou du bus » (aluminium)
+
+Une armure gag, clin d'œil aux gens qui se couvrent la tête de papier d'aluminium contre les ondes (#153). Ce n'est **pas un alliage** : elle est faite d'aluminium brut, donc elle n'a pas de `Metal` et ses pièces portent l'identifiant `tinfoil` (`ageofalloys:tinfoil_helmet`, `_chestplate`, `_leggings`, `_boots`). Elle reste une `AlloyArmorItem`, ce qui permet de détecter l'ensemble avec `AlloySet`.
+
+**Choix arrêtés** (avec l'utilisateur) : armure complète ; stats faibles, entre le cuir et les mailles ; recettes aux formes de Minecraft avec des lingots d'aluminium ; réparation avec un lingot d'aluminium ; son d'équipement des mailles.
+
+| Protection (bottes, jambières, plastron, casque) | Total | Multiplicateur | Durabilité par pièce | Enchantabilité | Résistance | Recul | Vitesse |
+|---|---:|---:|---|---:|---:|---:|---:|
+| 1, 3, 4, 1 | 9 | 10 | 130, 150, 160, 110 | 18 | 0 | 0 | 0 |
+
+Le jeu complet a 550 de durabilité (cuir 275, mailles et fer 825). Les recettes sont celles de la section 4 : casque 5, plastron 8, jambières 7, bottes 4 lingots d'aluminium.
+
+**Effets prévus** (tickets à part, #236) : casque porté, les endermen ne s'énervent pas ; armure complète portée, le warden ne détecte pas le joueur. Le **cône du chapeau**, un modèle d'armure côté client, est le ticket #235.
+

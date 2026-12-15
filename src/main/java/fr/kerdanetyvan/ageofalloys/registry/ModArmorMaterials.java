@@ -23,6 +23,11 @@ public final class ModArmorMaterials {
             AgeOfAlloys.MOD_ID + ":steel", SoundEvents.ARMOR_EQUIP_DIAMOND,
             () -> Ingredient.of(ModItems.STEEL_INGOT.get()));
 
+    /** The tinfoil hat armor: light, with the chain sound and the aluminum ingot to repair it. */
+    public static final AlloyArmorMaterial TINFOIL = new AlloyArmorMaterial(ArmorStats.TINFOIL,
+            AgeOfAlloys.MOD_ID + ":tinfoil", SoundEvents.ARMOR_EQUIP_CHAIN,
+            () -> Ingredient.of(ModItems.ALUMINUM_INGOT.get()));
+
     private ModArmorMaterials() {
     }
 }

@@ -47,6 +47,19 @@ Tous minent au niveau du fer.
 
 Le détail de chaque pièce est sur la fiche de l'alliage.
 
+### {% include icon.html id="tinfoil_helmet" s=2 %} L'armure « fou du bus »
+
+Une armure en papier alu, faite d'aluminium : ce n'est pas un alliage. Elle est légère, pour le plaisir de porter le chapeau. Les quatre pièces se fabriquent à l'établi avec des **lingots d'aluminium**, dans les formes de l'armure de Minecraft, et se réparent avec un lingot d'aluminium.
+
+| Pièce | | Lingots | Protection | Durabilité |
+|---|---|---:|---:|---:|
+| Chapeau en papier alu | {% include icon.html id="tinfoil_helmet" s=2 %} | 5 | 1 | 110 |
+| Plastron en papier alu | {% include icon.html id="tinfoil_chestplate" s=2 %} | 8 | 4 | 160 |
+| Jambières en papier alu | {% include icon.html id="tinfoil_leggings" s=2 %} | 7 | 3 | 150 |
+| Bottes en papier alu | {% include icon.html id="tinfoil_boots" s=2 %} | 4 | 1 | 130 |
+
+Le jeu complet donne 9 de protection, 550 de durabilité et une enchantabilité de 18. Ses effets (les endermen et le warden) arrivent avec une prochaine mise à jour.
+
 ## Les traits d'alliage
 
 Chaque alliage a son **caractère**, sans enchantement : un petit effet sur les pièces d'armure, un bonus quand on porte les quatre pièces, et un effet sur ses outils et ses armes. Les infobulles l'annoncent : le bonus de l'ensemble s'affiche en vert quand on porte les quatre pièces.

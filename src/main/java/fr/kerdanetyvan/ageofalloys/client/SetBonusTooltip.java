@@ -7,6 +7,7 @@ import fr.kerdanetyvan.ageofalloys.content.AlloySet;
 import fr.kerdanetyvan.ageofalloys.content.SetBonus;
 import java.util.List;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
@@ -33,6 +34,10 @@ public final class SetBonusTooltip {
         boolean active = worn == AlloySet.PIECES;
 
         String key = "tooltip." + AgeOfAlloys.MOD_ID + ".set." + material.alloyId();
+        // A set with no bonus text (yet) shows no line, instead of its raw keys.
+        if (!I18n.exists(key + ".title")) {
+            return;
+        }
         List<Component> tooltip = event.getToolTip();
         tooltip.add(Component.empty());
         tooltip.add(Component.translatable(key + ".title", worn)

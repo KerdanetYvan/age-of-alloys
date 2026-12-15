@@ -21,6 +21,8 @@ public record ArmorStats(int boots, int leggings, int chestplate, int helmet, in
     public static final ArmorStats BRONZE = new ArmorStats(2, 5, 6, 2, 20, 0.0F, 0.0F, SpeedBonus.NONE, 10);
     public static final ArmorStats DURALUMIN = new ArmorStats(2, 5, 6, 2, 13, 0.0F, 0.0F, new SpeedBonus(0.10, 0.06, 0.02, 0.02), 22);
     public static final ArmorStats STEEL = new ArmorStats(3, 5, 7, 3, 27, 1.0F, 0.05F, SpeedBonus.uniform(-0.01), 9);
+    /** The tinfoil hat armor: light, between leather and chain, and a good enchantability. */
+    public static final ArmorStats TINFOIL = new ArmorStats(1, 3, 4, 1, 10, 0.0F, 0.0F, SpeedBonus.NONE, 18);
 
     /**
      * The change of speed of each piece, as a share of the base speed. The pieces add up: the boots count for

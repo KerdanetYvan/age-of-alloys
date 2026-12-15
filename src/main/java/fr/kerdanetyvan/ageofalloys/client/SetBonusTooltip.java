@@ -8,6 +8,7 @@ import fr.kerdanetyvan.ageofalloys.content.SetBonus;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.resources.language.I18n;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
@@ -33,8 +34,18 @@ public final class SetBonusTooltip {
         int worn = player == null ? 0 : AlloySet.piecesWorn(player, material);
         boolean active = worn == AlloySet.PIECES;
 
+        // A piece that has an effect of its own (the helmet of the tinfoil hat): green when worn, grey otherwise.
+        String pieceKey = "tooltip." + AgeOfAlloys.MOD_ID + ".piece."
+                + BuiltInRegistries.ITEM.getKey(piece).getPath();
+        if (I18n.exists(pieceKey)) {
+            boolean pieceWorn = player != null && player.getItemBySlot(piece.getEquipmentSlot()).getItem() == piece;
+            event.getToolTip().add(Component.empty());
+            event.getToolTip().add(Component.translatable(pieceKey)
+                    .withStyle(pieceWorn ? ChatFormatting.GREEN : ChatFormatting.DARK_GRAY));
+        }
+
         String key = "tooltip." + AgeOfAlloys.MOD_ID + ".set." + material.alloyId();
-        // A set with no bonus text (yet) shows no line, instead of its raw keys.
+        // A set with no bonus text shows no line, instead of its raw keys.
         if (!I18n.exists(key + ".title")) {
             return;
         }

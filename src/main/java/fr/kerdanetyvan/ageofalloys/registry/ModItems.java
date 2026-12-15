@@ -16,6 +16,8 @@ import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.BlockItem;
@@ -148,6 +150,12 @@ public final class ModItems {
                 @Override
                 public void initializeClient(Consumer<IClientItemExtensions> consumer) {
                     TinfoilHatModel.register(consumer);
+                }
+
+                /** The hat hides the face: the endermen can be looked at without turning hostile, like with a pumpkin. */
+                @Override
+                public boolean isEnderMask(ItemStack stack, Player player, EnderMan enderMan) {
+                    return true;
                 }
             });
     public static final RegistryObject<Item> TINFOIL_CHESTPLATE =

@@ -75,7 +75,4 @@ stick: { fr: "Bâton", en: "Stick" }
 stone_bricks: { fr: "Briques de pierre", en: "Stone Bricks" }
 tin_ingot: { fr: "Lingot d'étain", en: "Tin Ingot" }
 tin_ore: { fr: "Minerai d'étain", en: "Tin Ore" }
-tinfoil_helmet: { fr: "Chapeau en papier alu", en: "Tinfoil Hat" }
-tinfoil_chestplate: { fr: "Plastron en papier alu", en: "Tinfoil Chestplate" }
-tinfoil_leggings: { fr: "Jambières en papier alu", en: "Tinfoil Leggings" }
-tinfoil_boots: { fr: "Bottes en papier alu", en: "Tinfoil Boots" }
+secret_armor: { fr: "???", en: "???" }

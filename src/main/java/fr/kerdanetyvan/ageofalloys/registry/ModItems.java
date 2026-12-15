@@ -5,11 +5,13 @@ import fr.kerdanetyvan.ageofalloys.content.AlloyArmorItem;
 import fr.kerdanetyvan.ageofalloys.content.AlloyArmorMaterial;
 import fr.kerdanetyvan.ageofalloys.content.Heat;
 import fr.kerdanetyvan.ageofalloys.content.Metal;
+import fr.kerdanetyvan.ageofalloys.client.TinfoilHatModel;
 import fr.kerdanetyvan.ageofalloys.content.ToolType;
 import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -26,6 +28,7 @@ import net.minecraft.world.item.SmithingTemplateItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -139,8 +142,14 @@ public final class ModItems {
             armor(Metal.STEEL, ModArmorMaterials.STEEL, ArmorItem.Type.BOOTS);
 
     // The tinfoil hat armor: made of aluminum, but not an alloy, so its pieces are named by an id and not by a metal.
-    public static final RegistryObject<Item> TINFOIL_HELMET =
-            armor("tinfoil", ModArmorMaterials.TINFOIL, ArmorItem.Type.HELMET);
+    // The helmet is worn with its cone: the client gives it its own model (see TinfoilHatModel).
+    public static final RegistryObject<Item> TINFOIL_HELMET = ITEMS.register("tinfoil_helmet",
+            () -> new AlloyArmorItem(ModArmorMaterials.TINFOIL, ArmorItem.Type.HELMET, new Item.Properties()) {
+                @Override
+                public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+                    TinfoilHatModel.register(consumer);
+                }
+            });
     public static final RegistryObject<Item> TINFOIL_CHESTPLATE =
             armor("tinfoil", ModArmorMaterials.TINFOIL, ArmorItem.Type.CHESTPLATE);
     public static final RegistryObject<Item> TINFOIL_LEGGINGS =

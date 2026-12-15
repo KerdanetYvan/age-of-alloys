@@ -135,5 +135,5 @@ Une armure gag, clin d'œil aux gens qui se couvrent la tête de papier d'alumin
 
 Le jeu complet a 550 de durabilité (cuir 275, mailles et fer 825). Les recettes sont celles de la section 4 : casque 5, plastron 8, jambières 7, bottes 4 lingots d'aluminium.
 
-**Effets prévus** (tickets à part, #236) : casque porté, les endermen ne s'énervent pas ; armure complète portée, le warden ne détecte pas le joueur. Le **cône du chapeau**, un modèle d'armure côté client, est le ticket #235.
+**Effets prévus** (tickets à part, #236) : casque porté, les endermen ne s'énervent pas ; armure complète portée, le warden ne détecte pas le joueur. Le **cône du chapeau** (#235) est un modèle d'armure côté client (`TinfoilHatModel`) : il remplace la pièce « chapeau » du casque par trois cubes empilés, qui lisent la zone x 32-59, y 0-15 de `tinfoil_layer_1`.
 

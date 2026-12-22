@@ -84,7 +84,7 @@ function calculer(defilement: number): Record<string, string> {
   };
 }
 
-export default function EnTete({ courant }) {
+export default function EnTete({ courant }: { courant: "accueil" | "demarrer" | "contenu" | "recettes" | "ressources" | "none" }) {
   const racineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

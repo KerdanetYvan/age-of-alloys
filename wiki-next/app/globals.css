@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Design tokens from the Figma file (variables of "Wiki · Accueil", light theme). */
+@theme {
+  --color-fond: #f5efe6;
+  --color-surface: #fffaf2;
+  --color-texte: #2a2522;
+  --color-texte-attenue: #6e645b;
+  --color-trait: #ddd2c3;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-cuivre: #9a5a1f;
+  --color-braise: #b8430b;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-contour: #2b2625;
+  --color-blanc: #ffffff;
+
+  --color-chaleur-1: #948a83;
+  --color-chaleur-2: #8a3b1c;
+  --color-chaleur-3: #c4491a;
+  --color-chaleur-4: #f07a1e;
+  --color-chaleur-5: #ffc15a;
+  --color-chaleur-6: #fff0cc;
+  --color-chaleur-bleu: #7db6ea;
+
+  --shadow-autocollant: 6px 6px 0 0 var(--color-contour);
+  --shadow-autocollant-petit: 3px 3px 0 0 var(--color-contour);
+
+  --font-titre: var(--font-barlow-condensed), sans-serif;
+  --font-corps: var(--font-ibm-plex-sans), sans-serif;
+  --font-rustre: var(--font-rokkitt), serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-fond);
+  color: var(--color-texte);
+  font-family: var(--font-corps);
+  font-size: 16px;
+  line-height: 26px;
 }

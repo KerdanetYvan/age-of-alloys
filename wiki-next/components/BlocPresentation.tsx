@@ -28,7 +28,7 @@ export default function BlocPresentation({
       style={{ height: hauteur }}
     >
       <div className={imageClasses} style={{ width: largeur, height: hauteur }}>
-        <Image src={image} alt="" fill className="object-cover" />
+        <Image src={image} alt="" fill sizes={`${largeur}px`} className="object-cover" />
         {fondu && (
           <div className="absolute left-0 top-0 h-full w-[166px] bg-linear-to-r from-fond to-transparent" />
         )}

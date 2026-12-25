@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useLayoutEffect, useRef } from "react";
+import { useRef } from "react";
+import { useDeroulement } from "@/lib/useDeroulement";
 import type { VersionRef } from "@/lib/types";
 import BadgeDeVersion from "./BadgeDeVersion";
 
@@ -9,36 +10,13 @@ import BadgeDeVersion from "./BadgeDeVersion";
 export default function SelecteurVersion({ version, versions, ouvert, surChangement }: { version: string, versions: VersionRef[], ouvert: boolean, surChangement: (ouvert: boolean) => void }) {
   const listeRef = useRef<HTMLUListElement>(null);
 
-  // Opening animation: the list first unrolls downward showing only the versions,
-  // then unrolls to the left to reveal the badges (its right edge stays under the button).
-  useLayoutEffect(() => {
-    const liste = listeRef.current;
-    if (!ouvert || !liste) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const largeurPleine = liste.offsetWidth;
-    const hauteurPleine = liste.offsetHeight;
+  // Opening animation: the list unrolls downward showing only the versions, then to the left
+  // to reveal the badges (its right edge stays under the button).
+  useDeroulement(listeRef, ouvert, (liste) => {
     // Width that shows the versions only: right edge of the first version label + the row padding.
     const etiquette = liste.querySelector("[data-version]");
-    const largeurVersions = etiquette
-      ? etiquette.getBoundingClientRect().right - liste.getBoundingClientRect().left + 14
-      : largeurPleine;
-
-    liste.style.overflow = "hidden";
-    const animation = liste.animate(
-      [
-        { width: `${largeurVersions}px`, height: "0px" },
-        { width: `${largeurVersions}px`, height: `${hauteurPleine}px`, offset: 0.5 },
-        { width: `${largeurPleine}px`, height: `${hauteurPleine}px` },
-      ],
-      { duration: 500, easing: "ease-out" },
-    );
-    // Overflow is visible again afterwards so that the tooltips are not clipped.
-    animation.onfinish = animation.oncancel = () => {
-      liste.style.overflow = "";
-    };
-    return () => animation.cancel();
-  }, [ouvert]);
+    return etiquette ? etiquette.getBoundingClientRect().right - liste.getBoundingClientRect().left + 14 : liste.offsetWidth;
+  });
 
   return (
     <div className="relative">

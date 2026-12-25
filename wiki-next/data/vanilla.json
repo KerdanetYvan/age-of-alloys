@@ -88,5 +88,10 @@
     "id": "stone_bricks",
     "name": "Briques de pierre",
     "image": "/images/items/stone_bricks.png"
+  },
+  {
+    "id": "coal_block",
+    "name": "Bloc de charbon",
+    "image": "/images/items/coal_block.png"
   }
 ]

@@ -7,7 +7,6 @@ const plateformes = {
     detail: "Forge 1.20.1 · v0.5.0",
     logo: "/images/accueil/logo-curseforge.svg",
     logoFond: "/images/accueil/logo-curseforge-fond.svg",
-    bordure: "border-contour",
     fond: "linear-gradient(90deg, #f16436 0%, #f1643640 100%), #261a14",
   },
   github: {
@@ -16,7 +15,6 @@ const plateformes = {
     detail: "Releases et code",
     logo: "/images/accueil/logo-github.svg",
     logoFond: "/images/accueil/logo-github-fond.svg",
-    bordure: "border-fond",
     fond: "linear-gradient(90deg, #4d5763 0%, #4d576340 100%), #1a1c21",
   },
 };
@@ -29,7 +27,7 @@ export default function CartePlateforme({ plateforme, href }: { plateforme: "git
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`relative flex flex-1 items-center gap-3.5 overflow-hidden rounded-2xl border-3 p-5.5 text-blanc shadow-autocollant ${p.bordure}`}
+      className={`relative flex flex-1 items-center gap-3.5 overflow-hidden rounded-2xl border-3 border-contour p-5.5 text-blanc shadow-autocollant`}
       style={{ background: p.fond }}
     >
       <Image src={p.logo} alt="" width={52} height={52} className="shrink-0" />

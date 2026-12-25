@@ -96,3 +96,57 @@ export type Onglet = SectionNav["id"] | "none";
 
 // The one menu of the header that is open right now, or null when all are closed.
 export type MenuOuvert = "demarrer" | "contenu" | "ressources" | "version" | "reglages" | "mobile" | null;
+
+// --- Pages "Démarrer" (data/demarrer.json) ------------------------------------------------
+
+// A button on a step of the installation. `principal` is the colored one, the other is neutral.
+export type BoutonEtape = {
+    label: string;
+    href: string; // "{version}" is replaced by the displayed version
+    icone: string;
+    iconeDroite: string;
+    principal: boolean;
+    telechargement: boolean; // direct download of a file: same tab, no new tab
+}
+
+export type EtapeInstallation = {
+    titre: string;
+    texte: string; // "{version}" is replaced by the displayed version
+    bouton?: BoutonEtape;
+}
+
+// One tab of the installation card (CurseForge, Forge).
+export type MethodeInstallation = {
+    id: string;
+    titre: string;
+    icone: string;
+    intro: string;
+    etapes: EtapeInstallation[];
+}
+
+// "MINECRAFT / 1.20.1 / Java Edition"
+export type Specification = {
+    nom: string;
+    valeur: string;
+    detail: string;
+}
+
+export type QuestionFaq = {
+    question: string;
+    reponse: string;
+}
+
+// One banner of "Comment jouer".
+export type PremierPas = {
+    icone: string;
+    titre: string;
+    texte: string;
+    image: string;
+}
+
+export type Demarrer = {
+    prerequis: Specification[];
+    methodes: MethodeInstallation[];
+    faq: QuestionFaq[];
+    premiersPas: PremierPas[];
+}

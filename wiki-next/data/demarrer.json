@@ -1,0 +1,119 @@
+{
+  "prerequis": [
+    { "nom": "MINECRAFT", "valeur": "1.20.1", "detail": "Java Edition" },
+    { "nom": "FORGE", "valeur": "47.x", "detail": "Le chargeur de mods" },
+    { "nom": "JAVA", "valeur": "17", "detail": "Déjà fourni avec le lanceur" }
+  ],
+  "methodes": [
+    {
+      "id": "curseforge",
+      "titre": "Installation CurseForge",
+      "icone": "/images/demarrer/onglet-curseforge.svg",
+      "intro": "La méthode la plus simple : l'application installe Forge et le mod pour toi, et garde le mod à jour.",
+      "etapes": [
+        {
+          "titre": "Installe l'application CurseForge",
+          "texte": "Télécharge-la sur curseforge.com (elle est gratuite), ouvre-la et choisis Minecraft.",
+          "bouton": {
+            "label": "Aller sur CurseForge",
+            "href": "https://www.curseforge.com/download/app",
+            "icone": "/images/demarrer/bouton-curseforge.svg",
+            "iconeDroite": "/images/demarrer/lien-externe-blanc.svg",
+            "principal": true,
+            "telechargement": false
+          }
+        },
+        {
+          "titre": "Cherche Age of Alloys",
+          "texte": "Dans l'onglet Parcourir, tape « Age of Alloys » et ouvre la page du mod."
+        },
+        {
+          "titre": "Clique sur Installer",
+          "texte": "Choisis un profil Minecraft 1.20.1 avec Forge, ou laisse l'application en créer un : elle s'occupe de Forge et du mod."
+        },
+        {
+          "titre": "Lance le jeu depuis l'application",
+          "texte": "Appuie sur Jouer. Age of Alloys apparaît dans la liste des mods, et tout est dans l'onglet créatif « Age of Alloys »."
+        }
+      ]
+    },
+    {
+      "id": "forge",
+      "titre": "Installation Forge",
+      "icone": "/images/demarrer/onglet-forge.svg",
+      "intro": "Pour les lanceurs sans CurseForge, ou si tu préfères tout gérer toi-même.",
+      "etapes": [
+        {
+          "titre": "Installe Forge",
+          "texte": "Télécharge l'installeur de Forge pour Minecraft 1.20.1 sur le site officiel, lance-le et choisis « Install client ».",
+          "bouton": {
+            "label": "Télécharger Forge",
+            "href": "https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html",
+            "icone": "/images/demarrer/bouton-forge.svg",
+            "iconeDroite": "/images/demarrer/fleche-droite.svg",
+            "principal": false,
+            "telechargement": false
+          }
+        },
+        {
+          "titre": "Télécharge le mod",
+          "texte": "Utilise le bouton à droite : tu récupères le fichier ageofalloys-{version}.jar.",
+          "bouton": {
+            "label": "Télécharger le mod",
+            "href": "https://github.com/KerdanetYvan/age-of-alloys/releases/download/v{version}/ageofalloys-{version}.jar",
+            "icone": "/images/demarrer/bouton-java.svg",
+            "iconeDroite": "/images/demarrer/fleche-droite-blanche.svg",
+            "principal": true,
+            "telechargement": true
+          }
+        },
+        {
+          "titre": "Dépose-le dans le dossier mods",
+          "texte": "Ouvre le dossier du jeu (.minecraft) et glisse le fichier .jar dans le sous-dossier mods. Crée-le s'il n'existe pas."
+        },
+        {
+          "titre": "Lance le jeu avec le profil Forge",
+          "texte": "Au menu principal, Age of Alloys apparaît dans la liste des mods. En jeu, tout est dans l'onglet créatif « Age of Alloys »."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Le jeu plante au démarrage",
+      "reponse": "Vérifie que tu lances bien le profil Forge 1.20.1, avec Java 17."
+    },
+    {
+      "question": "Le mod n'apparaît pas dans la liste",
+      "reponse": "Contrôle que le fichier .jar est directement dans le dossier mods du profil Forge 1.20.1 (pas dans un sous-dossier), puis relance le jeu."
+    },
+    {
+      "question": "Puis-je l'utiliser avec une autre version de Minecraft ou avec Fabric ?",
+      "reponse": "Non : le mod est fait pour Minecraft 1.20.1 avec Forge. Les autres versions et Fabric ne sont pas pris en charge."
+    },
+    {
+      "question": "Je ne trouve pas les minerais",
+      "reponse": "Les nouveaux minerais n'apparaissent que dans les chunks créés avec le mod. Pars sur un nouveau monde, ou explore une zone encore vierge, et descends sous terre."
+    }
+  ],
+  "premiersPas": [
+    {
+      "icone": "/images/demarrer/icone-pioche.png",
+      "titre": "Descends chercher quelque chose de rare",
+      "texte": "Sous terre, de nouveaux minerais se cachent dans la roche. Prends ta pioche, creuse, et vois ce que tu trouves.",
+      "image": "/images/demarrer/bandeau-1.png"
+    },
+    {
+      "icone": "/images/demarrer/icone-flamme.png",
+      "titre": "Allume ta première fonderie",
+      "texte": "Un simple four ne suffit plus. Construis une fonderie, donne-lui de quoi brûler, et regarde la jauge de chaleur monter.",
+      "image": "/images/demarrer/bandeau-2.png"
+    },
+    {
+      "icone": "/images/demarrer/icone-lingot-bronze.png",
+      "titre": "Marie deux métaux",
+      "texte": "Dépose tes lingots, laisse la flamme faire son œuvre, et récupère un métal que ce monde n'avait encore jamais vu. Et ce n'est que le début…",
+      "image": "/images/demarrer/bandeau-3.png"
+    }
+  ]
+}

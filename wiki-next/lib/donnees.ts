@@ -1,12 +1,13 @@
 import alloysJson from "@/data/alloys.json";
 import blocksJson from "@/data/blocks.json";
 import changelogJson from "@/data/changelog.json";
+import demarrerJson from "@/data/demarrer.json";
 import itemsJson from "@/data/items.json";
 import oresJson from "@/data/ores.json";
 import recipesJson from "@/data/recipes.json";
 import vanillaJson from "@/data/vanilla.json";
 import { compareVersions } from "./versions";
-import type { Alloy, BadgeVersion, Block, ChangelogVersion, Item, Ore, Recipe, VanillaItem, VersionRef } from "./types";
+import type { Alloy, BadgeVersion, Block, ChangelogVersion, Demarrer, Item, Ore, Recipe, VanillaItem, VersionRef } from "./types";
 
 // Annotating the constant makes TypeScript check every JSON entry against the type.
 const changelog: ChangelogVersion[] = changelogJson;
@@ -82,4 +83,12 @@ export function getAlloys(version: string): Alloy[] {
 // Minecraft items have no version: they are always available.
 export function getVanillaItems(): VanillaItem[] {
   return vanilla;
+}
+
+// --- Texts of the "Démarrer" pages ------------------------------------------------------
+
+const demarrer: Demarrer = demarrerJson;
+
+export function getDemarrer(): Demarrer {
+  return demarrer;
 }

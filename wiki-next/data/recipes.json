@@ -1,10 +1,10 @@
 [
   {
     "id": "alloy_foundry",
+    "since": "0.2.0",
     "kind": "crafting",
     "result": "alloy_foundry",
     "count": 1,
-    "since": "0.2.0",
     "ingredients": [
       {
         "item": "stone_bricks",
@@ -18,14 +18,1554 @@
         "item": "smooth_stone",
         "count": 3
       }
+    ],
+    "grid": [
+      "stone_bricks",
+      "bucket",
+      "stone_bricks",
+      "stone_bricks",
+      "",
+      "stone_bricks",
+      "smooth_stone",
+      "smooth_stone",
+      "smooth_stone"
+    ]
+  },
+  {
+    "id": "bronze_axe",
+    "since": "0.2.0",
+    "kind": "crafting",
+    "result": "bronze_axe",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "bronze_ingot",
+        "count": 3
+      },
+      {
+        "item": "stick",
+        "count": 2
+      }
+    ],
+    "grid": [
+      "bronze_ingot",
+      "bronze_ingot",
+      "",
+      "bronze_ingot",
+      "stick",
+      "",
+      "",
+      "stick",
+      ""
+    ]
+  },
+  {
+    "id": "bronze_hoe",
+    "since": "0.2.0",
+    "kind": "crafting",
+    "result": "bronze_hoe",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "bronze_ingot",
+        "count": 2
+      },
+      {
+        "item": "stick",
+        "count": 2
+      }
+    ],
+    "grid": [
+      "bronze_ingot",
+      "bronze_ingot",
+      "",
+      "",
+      "stick",
+      "",
+      "",
+      "stick",
+      ""
+    ]
+  },
+  {
+    "id": "bronze_ingot_alloying",
+    "since": "0.2.0",
+    "kind": "foundry",
+    "result": "bronze_ingot",
+    "count": 4,
+    "ingredients": [
+      {
+        "item": "tin_ingot",
+        "count": 1
+      },
+      {
+        "item": "copper_ingot",
+        "count": 3
+      }
+    ],
+    "heat": 1,
+    "time": 200
+  },
+  {
+    "id": "bronze_pickaxe",
+    "since": "0.2.0",
+    "kind": "crafting",
+    "result": "bronze_pickaxe",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "bronze_ingot",
+        "count": 3
+      },
+      {
+        "item": "stick",
+        "count": 2
+      }
+    ],
+    "grid": [
+      "bronze_ingot",
+      "bronze_ingot",
+      "bronze_ingot",
+      "",
+      "stick",
+      "",
+      "",
+      "stick",
+      ""
+    ]
+  },
+  {
+    "id": "bronze_shovel",
+    "since": "0.2.0",
+    "kind": "crafting",
+    "result": "bronze_shovel",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "bronze_ingot",
+        "count": 1
+      },
+      {
+        "item": "stick",
+        "count": 2
+      }
+    ],
+    "grid": [
+      "bronze_ingot",
+      "",
+      "",
+      "stick",
+      "",
+      "",
+      "stick",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "bronze_sword",
+    "since": "0.2.0",
+    "kind": "crafting",
+    "result": "bronze_sword",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "bronze_ingot",
+        "count": 2
+      },
+      {
+        "item": "stick",
+        "count": 1
+      }
+    ],
+    "grid": [
+      "bronze_ingot",
+      "",
+      "",
+      "bronze_ingot",
+      "",
+      "",
+      "stick",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "duralumin_ingot_alloying",
+    "since": "0.2.0",
+    "kind": "foundry",
+    "result": "duralumin_ingot",
+    "count": 8,
+    "ingredients": [
+      {
+        "item": "aluminum_ingot",
+        "count": 5
+      },
+      {
+        "item": "copper_ingot",
+        "count": 1
+      },
+      {
+        "item": "magnesium_ingot",
+        "count": 1
+      },
+      {
+        "item": "manganese_ingot",
+        "count": 1
+      }
+    ],
+    "heat": 2,
+    "time": 200
+  },
+  {
+    "id": "steel_axe",
+    "since": "0.2.0",
+    "kind": "crafting",
+    "result": "steel_axe",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "steel_ingot",
+        "count": 3
+      },
+      {
+        "item": "stick",
+        "count": 2
+      }
+    ],
+    "grid": [
+      "steel_ingot",
+      "steel_ingot",
+      "",
+      "steel_ingot",
+      "stick",
+      "",
+      "",
+      "stick",
+      ""
+    ]
+  },
+  {
+    "id": "steel_hoe",
+    "since": "0.2.0",
+    "kind": "crafting",
+    "result": "steel_hoe",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "steel_ingot",
+        "count": 2
+      },
+      {
+        "item": "stick",
+        "count": 2
+      }
+    ],
+    "grid": [
+      "steel_ingot",
+      "steel_ingot",
+      "",
+      "",
+      "stick",
+      "",
+      "",
+      "stick",
+      ""
+    ]
+  },
+  {
+    "id": "steel_pickaxe",
+    "since": "0.2.0",
+    "kind": "crafting",
+    "result": "steel_pickaxe",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "steel_ingot",
+        "count": 3
+      },
+      {
+        "item": "stick",
+        "count": 2
+      }
+    ],
+    "grid": [
+      "steel_ingot",
+      "steel_ingot",
+      "steel_ingot",
+      "",
+      "stick",
+      "",
+      "",
+      "stick",
+      ""
+    ]
+  },
+  {
+    "id": "steel_shovel",
+    "since": "0.2.0",
+    "kind": "crafting",
+    "result": "steel_shovel",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "steel_ingot",
+        "count": 1
+      },
+      {
+        "item": "stick",
+        "count": 2
+      }
+    ],
+    "grid": [
+      "steel_ingot",
+      "",
+      "",
+      "stick",
+      "",
+      "",
+      "stick",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "steel_sword",
+    "since": "0.2.0",
+    "kind": "crafting",
+    "result": "steel_sword",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "steel_ingot",
+        "count": 2
+      },
+      {
+        "item": "stick",
+        "count": 1
+      }
+    ],
+    "grid": [
+      "steel_ingot",
+      "",
+      "",
+      "steel_ingot",
+      "",
+      "",
+      "stick",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "aluminum_ingot_from_blasting_aluminum_ore",
+    "since": "0.3.0",
+    "kind": "blasting",
+    "result": "aluminum_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "aluminum_ore",
+        "count": 1
+      }
+    ],
+    "time": 100
+  },
+  {
+    "id": "aluminum_ingot_from_blasting_deepslate_aluminum_ore",
+    "since": "0.3.0",
+    "kind": "blasting",
+    "result": "aluminum_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "deepslate_aluminum_ore",
+        "count": 1
+      }
+    ],
+    "time": 100
+  },
+  {
+    "id": "aluminum_ingot_from_blasting_raw_aluminum",
+    "since": "0.3.0",
+    "kind": "blasting",
+    "result": "aluminum_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "raw_aluminum",
+        "count": 1
+      }
+    ],
+    "time": 100
+  },
+  {
+    "id": "aluminum_ingot_from_smelting_aluminum_ore",
+    "since": "0.3.0",
+    "kind": "smelting",
+    "result": "aluminum_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "aluminum_ore",
+        "count": 1
+      }
+    ],
+    "time": 200
+  },
+  {
+    "id": "aluminum_ingot_from_smelting_deepslate_aluminum_ore",
+    "since": "0.3.0",
+    "kind": "smelting",
+    "result": "aluminum_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "deepslate_aluminum_ore",
+        "count": 1
+      }
+    ],
+    "time": 200
+  },
+  {
+    "id": "aluminum_ingot_from_smelting_raw_aluminum",
+    "since": "0.3.0",
+    "kind": "smelting",
+    "result": "aluminum_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "raw_aluminum",
+        "count": 1
+      }
+    ],
+    "time": 200
+  },
+  {
+    "id": "bronze_boots",
+    "since": "0.3.0",
+    "kind": "crafting",
+    "result": "bronze_boots",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "bronze_ingot",
+        "count": 4
+      }
+    ],
+    "grid": [
+      "bronze_ingot",
+      "",
+      "bronze_ingot",
+      "bronze_ingot",
+      "",
+      "bronze_ingot",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "bronze_chestplate",
+    "since": "0.3.0",
+    "kind": "crafting",
+    "result": "bronze_chestplate",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "bronze_ingot",
+        "count": 8
+      }
+    ],
+    "grid": [
+      "bronze_ingot",
+      "",
+      "bronze_ingot",
+      "bronze_ingot",
+      "bronze_ingot",
+      "bronze_ingot",
+      "bronze_ingot",
+      "bronze_ingot",
+      "bronze_ingot"
+    ]
+  },
+  {
+    "id": "bronze_helmet",
+    "since": "0.3.0",
+    "kind": "crafting",
+    "result": "bronze_helmet",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "bronze_ingot",
+        "count": 5
+      }
+    ],
+    "grid": [
+      "bronze_ingot",
+      "bronze_ingot",
+      "bronze_ingot",
+      "bronze_ingot",
+      "",
+      "bronze_ingot",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "bronze_leggings",
+    "since": "0.3.0",
+    "kind": "crafting",
+    "result": "bronze_leggings",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "bronze_ingot",
+        "count": 7
+      }
+    ],
+    "grid": [
+      "bronze_ingot",
+      "bronze_ingot",
+      "bronze_ingot",
+      "bronze_ingot",
+      "",
+      "bronze_ingot",
+      "bronze_ingot",
+      "",
+      "bronze_ingot"
+    ]
+  },
+  {
+    "id": "magnesium_ingot_from_blasting_deepslate_magnesium_ore",
+    "since": "0.3.0",
+    "kind": "blasting",
+    "result": "magnesium_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "deepslate_magnesium_ore",
+        "count": 1
+      }
+    ],
+    "time": 100
+  },
+  {
+    "id": "magnesium_ingot_from_blasting_magnesium_ore",
+    "since": "0.3.0",
+    "kind": "blasting",
+    "result": "magnesium_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "magnesium_ore",
+        "count": 1
+      }
+    ],
+    "time": 100
+  },
+  {
+    "id": "magnesium_ingot_from_blasting_raw_magnesium",
+    "since": "0.3.0",
+    "kind": "blasting",
+    "result": "magnesium_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "raw_magnesium",
+        "count": 1
+      }
+    ],
+    "time": 100
+  },
+  {
+    "id": "magnesium_ingot_from_smelting_deepslate_magnesium_ore",
+    "since": "0.3.0",
+    "kind": "smelting",
+    "result": "magnesium_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "deepslate_magnesium_ore",
+        "count": 1
+      }
+    ],
+    "time": 200
+  },
+  {
+    "id": "magnesium_ingot_from_smelting_magnesium_ore",
+    "since": "0.3.0",
+    "kind": "smelting",
+    "result": "magnesium_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "magnesium_ore",
+        "count": 1
+      }
+    ],
+    "time": 200
+  },
+  {
+    "id": "magnesium_ingot_from_smelting_raw_magnesium",
+    "since": "0.3.0",
+    "kind": "smelting",
+    "result": "magnesium_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "raw_magnesium",
+        "count": 1
+      }
+    ],
+    "time": 200
+  },
+  {
+    "id": "manganese_ingot_from_blasting_deepslate_manganese_ore",
+    "since": "0.3.0",
+    "kind": "blasting",
+    "result": "manganese_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "deepslate_manganese_ore",
+        "count": 1
+      }
+    ],
+    "time": 100
+  },
+  {
+    "id": "manganese_ingot_from_blasting_manganese_ore",
+    "since": "0.3.0",
+    "kind": "blasting",
+    "result": "manganese_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "manganese_ore",
+        "count": 1
+      }
+    ],
+    "time": 100
+  },
+  {
+    "id": "manganese_ingot_from_blasting_raw_manganese",
+    "since": "0.3.0",
+    "kind": "blasting",
+    "result": "manganese_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "raw_manganese",
+        "count": 1
+      }
+    ],
+    "time": 100
+  },
+  {
+    "id": "manganese_ingot_from_smelting_deepslate_manganese_ore",
+    "since": "0.3.0",
+    "kind": "smelting",
+    "result": "manganese_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "deepslate_manganese_ore",
+        "count": 1
+      }
+    ],
+    "time": 200
+  },
+  {
+    "id": "manganese_ingot_from_smelting_manganese_ore",
+    "since": "0.3.0",
+    "kind": "smelting",
+    "result": "manganese_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "manganese_ore",
+        "count": 1
+      }
+    ],
+    "time": 200
+  },
+  {
+    "id": "manganese_ingot_from_smelting_raw_manganese",
+    "since": "0.3.0",
+    "kind": "smelting",
+    "result": "manganese_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "raw_manganese",
+        "count": 1
+      }
+    ],
+    "time": 200
+  },
+  {
+    "id": "steel_boots",
+    "since": "0.3.0",
+    "kind": "crafting",
+    "result": "steel_boots",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "steel_ingot",
+        "count": 4
+      }
+    ],
+    "grid": [
+      "steel_ingot",
+      "",
+      "steel_ingot",
+      "steel_ingot",
+      "",
+      "steel_ingot",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "steel_chestplate",
+    "since": "0.3.0",
+    "kind": "crafting",
+    "result": "steel_chestplate",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "steel_ingot",
+        "count": 8
+      }
+    ],
+    "grid": [
+      "steel_ingot",
+      "",
+      "steel_ingot",
+      "steel_ingot",
+      "steel_ingot",
+      "steel_ingot",
+      "steel_ingot",
+      "steel_ingot",
+      "steel_ingot"
+    ]
+  },
+  {
+    "id": "steel_helmet",
+    "since": "0.3.0",
+    "kind": "crafting",
+    "result": "steel_helmet",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "steel_ingot",
+        "count": 5
+      }
+    ],
+    "grid": [
+      "steel_ingot",
+      "steel_ingot",
+      "steel_ingot",
+      "steel_ingot",
+      "",
+      "steel_ingot",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "steel_leggings",
+    "since": "0.3.0",
+    "kind": "crafting",
+    "result": "steel_leggings",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "steel_ingot",
+        "count": 7
+      }
+    ],
+    "grid": [
+      "steel_ingot",
+      "steel_ingot",
+      "steel_ingot",
+      "steel_ingot",
+      "",
+      "steel_ingot",
+      "steel_ingot",
+      "",
+      "steel_ingot"
+    ]
+  },
+  {
+    "id": "tin_ingot_from_blasting_deepslate_tin_ore",
+    "since": "0.3.0",
+    "kind": "blasting",
+    "result": "tin_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "deepslate_tin_ore",
+        "count": 1
+      }
+    ],
+    "time": 100
+  },
+  {
+    "id": "tin_ingot_from_blasting_raw_tin",
+    "since": "0.3.0",
+    "kind": "blasting",
+    "result": "tin_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "raw_tin",
+        "count": 1
+      }
+    ],
+    "time": 100
+  },
+  {
+    "id": "tin_ingot_from_blasting_tin_ore",
+    "since": "0.3.0",
+    "kind": "blasting",
+    "result": "tin_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "tin_ore",
+        "count": 1
+      }
+    ],
+    "time": 100
+  },
+  {
+    "id": "tin_ingot_from_smelting_deepslate_tin_ore",
+    "since": "0.3.0",
+    "kind": "smelting",
+    "result": "tin_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "deepslate_tin_ore",
+        "count": 1
+      }
+    ],
+    "time": 200
+  },
+  {
+    "id": "tin_ingot_from_smelting_raw_tin",
+    "since": "0.3.0",
+    "kind": "smelting",
+    "result": "tin_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "raw_tin",
+        "count": 1
+      }
+    ],
+    "time": 200
+  },
+  {
+    "id": "tin_ingot_from_smelting_tin_ore",
+    "since": "0.3.0",
+    "kind": "smelting",
+    "result": "tin_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "tin_ore",
+        "count": 1
+      }
+    ],
+    "time": 200
+  },
+  {
+    "id": "aluminum_block",
+    "since": "0.4.0",
+    "kind": "crafting",
+    "result": "aluminum_block",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "aluminum_ingot",
+        "count": 9
+      }
+    ],
+    "grid": [
+      "aluminum_ingot",
+      "aluminum_ingot",
+      "aluminum_ingot",
+      "aluminum_ingot",
+      "aluminum_ingot",
+      "aluminum_ingot",
+      "aluminum_ingot",
+      "aluminum_ingot",
+      "aluminum_ingot"
+    ]
+  },
+  {
+    "id": "aluminum_ingot_from_aluminum_block",
+    "since": "0.4.0",
+    "kind": "crafting",
+    "result": "aluminum_ingot",
+    "count": 9,
+    "ingredients": [
+      {
+        "item": "aluminum_block",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "bronze_block",
+    "since": "0.4.0",
+    "kind": "crafting",
+    "result": "bronze_block",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "bronze_ingot",
+        "count": 9
+      }
+    ],
+    "grid": [
+      "bronze_ingot",
+      "bronze_ingot",
+      "bronze_ingot",
+      "bronze_ingot",
+      "bronze_ingot",
+      "bronze_ingot",
+      "bronze_ingot",
+      "bronze_ingot",
+      "bronze_ingot"
+    ]
+  },
+  {
+    "id": "bronze_ingot_from_bronze_block",
+    "since": "0.4.0",
+    "kind": "crafting",
+    "result": "bronze_ingot",
+    "count": 9,
+    "ingredients": [
+      {
+        "item": "bronze_block",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "duralumin_block",
+    "since": "0.4.0",
+    "kind": "crafting",
+    "result": "duralumin_block",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "duralumin_ingot",
+        "count": 9
+      }
+    ],
+    "grid": [
+      "duralumin_ingot",
+      "duralumin_ingot",
+      "duralumin_ingot",
+      "duralumin_ingot",
+      "duralumin_ingot",
+      "duralumin_ingot",
+      "duralumin_ingot",
+      "duralumin_ingot",
+      "duralumin_ingot"
+    ]
+  },
+  {
+    "id": "duralumin_ingot_from_duralumin_block",
+    "since": "0.4.0",
+    "kind": "crafting",
+    "result": "duralumin_ingot",
+    "count": 9,
+    "ingredients": [
+      {
+        "item": "duralumin_block",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "magnesium_block",
+    "since": "0.4.0",
+    "kind": "crafting",
+    "result": "magnesium_block",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "magnesium_ingot",
+        "count": 9
+      }
+    ],
+    "grid": [
+      "magnesium_ingot",
+      "magnesium_ingot",
+      "magnesium_ingot",
+      "magnesium_ingot",
+      "magnesium_ingot",
+      "magnesium_ingot",
+      "magnesium_ingot",
+      "magnesium_ingot",
+      "magnesium_ingot"
+    ]
+  },
+  {
+    "id": "magnesium_ingot_from_magnesium_block",
+    "since": "0.4.0",
+    "kind": "crafting",
+    "result": "magnesium_ingot",
+    "count": 9,
+    "ingredients": [
+      {
+        "item": "magnesium_block",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "manganese_block",
+    "since": "0.4.0",
+    "kind": "crafting",
+    "result": "manganese_block",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "manganese_ingot",
+        "count": 9
+      }
+    ],
+    "grid": [
+      "manganese_ingot",
+      "manganese_ingot",
+      "manganese_ingot",
+      "manganese_ingot",
+      "manganese_ingot",
+      "manganese_ingot",
+      "manganese_ingot",
+      "manganese_ingot",
+      "manganese_ingot"
+    ]
+  },
+  {
+    "id": "manganese_ingot_from_manganese_block",
+    "since": "0.4.0",
+    "kind": "crafting",
+    "result": "manganese_ingot",
+    "count": 9,
+    "ingredients": [
+      {
+        "item": "manganese_block",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "purified_coal_from_blasting_coal",
+    "since": "0.4.0",
+    "kind": "blasting",
+    "result": "purified_coal",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "coal",
+        "count": 1
+      }
+    ],
+    "time": 200
+  },
+  {
+    "id": "purified_coal_from_smelting_coal",
+    "since": "0.4.0",
+    "kind": "smelting",
+    "result": "purified_coal",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "coal",
+        "count": 1
+      }
+    ],
+    "time": 400
+  },
+  {
+    "id": "raw_aluminum_block",
+    "since": "0.4.0",
+    "kind": "crafting",
+    "result": "raw_aluminum_block",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "raw_aluminum",
+        "count": 9
+      }
+    ],
+    "grid": [
+      "raw_aluminum",
+      "raw_aluminum",
+      "raw_aluminum",
+      "raw_aluminum",
+      "raw_aluminum",
+      "raw_aluminum",
+      "raw_aluminum",
+      "raw_aluminum",
+      "raw_aluminum"
+    ]
+  },
+  {
+    "id": "raw_aluminum_from_raw_aluminum_block",
+    "since": "0.4.0",
+    "kind": "crafting",
+    "result": "raw_aluminum",
+    "count": 9,
+    "ingredients": [
+      {
+        "item": "raw_aluminum_block",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "raw_magnesium_block",
+    "since": "0.4.0",
+    "kind": "crafting",
+    "result": "raw_magnesium_block",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "raw_magnesium",
+        "count": 9
+      }
+    ],
+    "grid": [
+      "raw_magnesium",
+      "raw_magnesium",
+      "raw_magnesium",
+      "raw_magnesium",
+      "raw_magnesium",
+      "raw_magnesium",
+      "raw_magnesium",
+      "raw_magnesium",
+      "raw_magnesium"
+    ]
+  },
+  {
+    "id": "raw_magnesium_from_raw_magnesium_block",
+    "since": "0.4.0",
+    "kind": "crafting",
+    "result": "raw_magnesium",
+    "count": 9,
+    "ingredients": [
+      {
+        "item": "raw_magnesium_block",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "raw_manganese_block",
+    "since": "0.4.0",
+    "kind": "crafting",
+    "result": "raw_manganese_block",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "raw_manganese",
+        "count": 9
+      }
+    ],
+    "grid": [
+      "raw_manganese",
+      "raw_manganese",
+      "raw_manganese",
+      "raw_manganese",
+      "raw_manganese",
+      "raw_manganese",
+      "raw_manganese",
+      "raw_manganese",
+      "raw_manganese"
+    ]
+  },
+  {
+    "id": "raw_manganese_from_raw_manganese_block",
+    "since": "0.4.0",
+    "kind": "crafting",
+    "result": "raw_manganese",
+    "count": 9,
+    "ingredients": [
+      {
+        "item": "raw_manganese_block",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "raw_tin_block",
+    "since": "0.4.0",
+    "kind": "crafting",
+    "result": "raw_tin_block",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "raw_tin",
+        "count": 9
+      }
+    ],
+    "grid": [
+      "raw_tin",
+      "raw_tin",
+      "raw_tin",
+      "raw_tin",
+      "raw_tin",
+      "raw_tin",
+      "raw_tin",
+      "raw_tin",
+      "raw_tin"
+    ]
+  },
+  {
+    "id": "raw_tin_from_raw_tin_block",
+    "since": "0.4.0",
+    "kind": "crafting",
+    "result": "raw_tin",
+    "count": 9,
+    "ingredients": [
+      {
+        "item": "raw_tin_block",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "steel_block",
+    "since": "0.4.0",
+    "kind": "crafting",
+    "result": "steel_block",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "steel_ingot",
+        "count": 9
+      }
+    ],
+    "grid": [
+      "steel_ingot",
+      "steel_ingot",
+      "steel_ingot",
+      "steel_ingot",
+      "steel_ingot",
+      "steel_ingot",
+      "steel_ingot",
+      "steel_ingot",
+      "steel_ingot"
+    ]
+  },
+  {
+    "id": "steel_ingot_alloying",
+    "since": "0.4.0",
+    "kind": "foundry",
+    "result": "steel_ingot",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "iron_ingot",
+        "count": 4
+      },
+      {
+        "item": "purified_coal",
+        "count": 1
+      }
+    ],
+    "heat": 3,
+    "time": 200
+  },
+  {
+    "id": "steel_ingot_from_steel_block",
+    "since": "0.4.0",
+    "kind": "crafting",
+    "result": "steel_ingot",
+    "count": 9,
+    "ingredients": [
+      {
+        "item": "steel_block",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "tin_block",
+    "since": "0.4.0",
+    "kind": "crafting",
+    "result": "tin_block",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "tin_ingot",
+        "count": 9
+      }
+    ],
+    "grid": [
+      "tin_ingot",
+      "tin_ingot",
+      "tin_ingot",
+      "tin_ingot",
+      "tin_ingot",
+      "tin_ingot",
+      "tin_ingot",
+      "tin_ingot",
+      "tin_ingot"
+    ]
+  },
+  {
+    "id": "tin_ingot_from_tin_block",
+    "since": "0.4.0",
+    "kind": "crafting",
+    "result": "tin_ingot",
+    "count": 9,
+    "ingredients": [
+      {
+        "item": "tin_block",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "duralumin_axe_smithing",
+    "since": "0.5.0",
+    "kind": "smithing",
+    "result": "duralumin_axe",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "duralumin_upgrade_smithing_template",
+        "count": 1
+      },
+      {
+        "item": "iron_axe",
+        "count": 1
+      },
+      {
+        "item": "duralumin_ingot",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "duralumin_boots_smithing",
+    "since": "0.5.0",
+    "kind": "smithing",
+    "result": "duralumin_boots",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "duralumin_upgrade_smithing_template",
+        "count": 1
+      },
+      {
+        "item": "iron_boots",
+        "count": 1
+      },
+      {
+        "item": "duralumin_ingot",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "duralumin_chestplate_smithing",
+    "since": "0.5.0",
+    "kind": "smithing",
+    "result": "duralumin_chestplate",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "duralumin_upgrade_smithing_template",
+        "count": 1
+      },
+      {
+        "item": "iron_chestplate",
+        "count": 1
+      },
+      {
+        "item": "duralumin_ingot",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "duralumin_helmet_smithing",
+    "since": "0.5.0",
+    "kind": "smithing",
+    "result": "duralumin_helmet",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "duralumin_upgrade_smithing_template",
+        "count": 1
+      },
+      {
+        "item": "iron_helmet",
+        "count": 1
+      },
+      {
+        "item": "duralumin_ingot",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "duralumin_hoe_smithing",
+    "since": "0.5.0",
+    "kind": "smithing",
+    "result": "duralumin_hoe",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "duralumin_upgrade_smithing_template",
+        "count": 1
+      },
+      {
+        "item": "iron_hoe",
+        "count": 1
+      },
+      {
+        "item": "duralumin_ingot",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "duralumin_leggings_smithing",
+    "since": "0.5.0",
+    "kind": "smithing",
+    "result": "duralumin_leggings",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "duralumin_upgrade_smithing_template",
+        "count": 1
+      },
+      {
+        "item": "iron_leggings",
+        "count": 1
+      },
+      {
+        "item": "duralumin_ingot",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "duralumin_pickaxe_smithing",
+    "since": "0.5.0",
+    "kind": "smithing",
+    "result": "duralumin_pickaxe",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "duralumin_upgrade_smithing_template",
+        "count": 1
+      },
+      {
+        "item": "iron_pickaxe",
+        "count": 1
+      },
+      {
+        "item": "duralumin_ingot",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "duralumin_shovel_smithing",
+    "since": "0.5.0",
+    "kind": "smithing",
+    "result": "duralumin_shovel",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "duralumin_upgrade_smithing_template",
+        "count": 1
+      },
+      {
+        "item": "iron_shovel",
+        "count": 1
+      },
+      {
+        "item": "duralumin_ingot",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "duralumin_sword_smithing",
+    "since": "0.5.0",
+    "kind": "smithing",
+    "result": "duralumin_sword",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "duralumin_upgrade_smithing_template",
+        "count": 1
+      },
+      {
+        "item": "iron_sword",
+        "count": 1
+      },
+      {
+        "item": "duralumin_ingot",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "duralumin_upgrade_smithing_template",
+    "since": "0.5.0",
+    "kind": "crafting",
+    "result": "duralumin_upgrade_smithing_template",
+    "count": 2,
+    "ingredients": [
+      {
+        "item": "bronze_ingot",
+        "count": 7
+      },
+      {
+        "item": "duralumin_upgrade_smithing_template",
+        "count": 1
+      },
+      {
+        "item": "smooth_stone",
+        "count": 1
+      }
+    ],
+    "grid": [
+      "bronze_ingot",
+      "duralumin_upgrade_smithing_template",
+      "bronze_ingot",
+      "bronze_ingot",
+      "smooth_stone",
+      "bronze_ingot",
+      "bronze_ingot",
+      "bronze_ingot",
+      "bronze_ingot"
     ]
   },
   {
     "id": "high_alloy_foundry",
+    "since": "0.5.0",
     "kind": "crafting",
     "result": "high_alloy_foundry",
     "count": 1,
-    "since": "0.5.0",
     "ingredients": [
       {
         "item": "nether_bricks",
@@ -39,6 +1579,17 @@
         "item": "blackstone",
         "count": 3
       }
+    ],
+    "grid": [
+      "nether_bricks",
+      "bucket",
+      "nether_bricks",
+      "nether_bricks",
+      "",
+      "nether_bricks",
+      "blackstone",
+      "blackstone",
+      "blackstone"
     ]
   }
 ]

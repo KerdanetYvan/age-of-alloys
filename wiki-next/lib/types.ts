@@ -22,3 +22,56 @@ export type VersionRef = {
     version: string;
     badges: BadgeVersion[];
 };
+
+export type Skeleton = {
+    id: string;
+    name: string;
+    since: string;
+    until?: string;
+}
+
+export type Item = Skeleton & {
+    image: string; // Chemin de l'image
+}
+
+export type VanillaItem = Omit<Item, "since" | "until">;
+
+export type Block = Skeleton & {
+    image: string;
+}
+
+export type Ingredient = {
+    item: string;
+    count: number;
+}
+
+export type Recipe = Omit<Skeleton, "name"> & {
+    result: string;
+    count: number;
+    kind: "crafting" | "smelting" | "blasting" | "foundry" | "smithing";
+    ingredients: Ingredient[];
+    grid?: string[];
+    heat?: number;
+    time?: number;
+}
+
+export type Ore = Skeleton & {
+    raw: string;
+    ingot: string;
+    alloy: string;
+    height: string;
+    pickaxe: string;
+    note: string;
+    blocks: string[];
+    veins: number;
+    size: number;
+}
+
+export type Alloy = Skeleton & {
+    role: string;
+    ingot: string;
+    block: string;
+    heat: number;
+    batch: number;
+    gear: string[];
+}

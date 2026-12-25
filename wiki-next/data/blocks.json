@@ -2,11 +2,127 @@
   {
     "id": "alloy_foundry",
     "name": "Fonderie d'alliages",
-    "since": "0.2.0"
+    "since": "0.2.0",
+    "image": "/images/items/alloy_foundry.png"
+  },
+  {
+    "id": "aluminum_ore",
+    "name": "Minerai d'aluminium",
+    "since": "0.3.0",
+    "image": "/images/items/aluminum_ore.png"
+  },
+  {
+    "id": "deepslate_aluminum_ore",
+    "name": "Minerai d'aluminium des abîmes",
+    "since": "0.3.0",
+    "image": "/images/items/deepslate_aluminum_ore.png"
+  },
+  {
+    "id": "deepslate_magnesium_ore",
+    "name": "Minerai de magnésium des abîmes",
+    "since": "0.3.0",
+    "image": "/images/items/deepslate_magnesium_ore.png"
+  },
+  {
+    "id": "deepslate_manganese_ore",
+    "name": "Minerai de manganèse des abîmes",
+    "since": "0.3.0",
+    "image": "/images/items/deepslate_manganese_ore.png"
+  },
+  {
+    "id": "deepslate_tin_ore",
+    "name": "Minerai d'étain des abîmes",
+    "since": "0.3.0",
+    "image": "/images/items/deepslate_tin_ore.png"
+  },
+  {
+    "id": "magnesium_ore",
+    "name": "Minerai de magnésium",
+    "since": "0.3.0",
+    "image": "/images/items/magnesium_ore.png"
+  },
+  {
+    "id": "manganese_ore",
+    "name": "Minerai de manganèse",
+    "since": "0.3.0",
+    "image": "/images/items/manganese_ore.png"
+  },
+  {
+    "id": "tin_ore",
+    "name": "Minerai d'étain",
+    "since": "0.3.0",
+    "image": "/images/items/tin_ore.png"
+  },
+  {
+    "id": "aluminum_block",
+    "name": "Bloc d'aluminium",
+    "since": "0.4.0",
+    "image": "/images/items/aluminum_block.png"
+  },
+  {
+    "id": "bronze_block",
+    "name": "Bloc de bronze",
+    "since": "0.4.0",
+    "image": "/images/items/bronze_block.png"
+  },
+  {
+    "id": "duralumin_block",
+    "name": "Bloc de duralumin",
+    "since": "0.4.0",
+    "image": "/images/items/duralumin_block.png"
+  },
+  {
+    "id": "magnesium_block",
+    "name": "Bloc de magnésium",
+    "since": "0.4.0",
+    "image": "/images/items/magnesium_block.png"
+  },
+  {
+    "id": "manganese_block",
+    "name": "Bloc de manganèse",
+    "since": "0.4.0",
+    "image": "/images/items/manganese_block.png"
+  },
+  {
+    "id": "raw_aluminum_block",
+    "name": "Bloc d'aluminium brut",
+    "since": "0.4.0",
+    "image": "/images/items/raw_aluminum_block.png"
+  },
+  {
+    "id": "raw_magnesium_block",
+    "name": "Bloc de magnésium brut",
+    "since": "0.4.0",
+    "image": "/images/items/raw_magnesium_block.png"
+  },
+  {
+    "id": "raw_manganese_block",
+    "name": "Bloc de manganèse brut",
+    "since": "0.4.0",
+    "image": "/images/items/raw_manganese_block.png"
+  },
+  {
+    "id": "raw_tin_block",
+    "name": "Bloc d'étain brut",
+    "since": "0.4.0",
+    "image": "/images/items/raw_tin_block.png"
+  },
+  {
+    "id": "steel_block",
+    "name": "Bloc d'acier",
+    "since": "0.4.0",
+    "image": "/images/items/steel_block.png"
+  },
+  {
+    "id": "tin_block",
+    "name": "Bloc d'étain",
+    "since": "0.4.0",
+    "image": "/images/items/tin_block.png"
   },
   {
     "id": "high_alloy_foundry",
     "name": "Haute fonderie d'alliages",
-    "since": "0.5.0"
+    "since": "0.5.0",
+    "image": "/images/items/high_alloy_foundry.png"
   }
 ]

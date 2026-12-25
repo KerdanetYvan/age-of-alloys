@@ -1,5 +1,12 @@
+import alloysJson from "@/data/alloys.json";
+import blocksJson from "@/data/blocks.json";
 import changelogJson from "@/data/changelog.json";
-import type { BadgeVersion, ChangelogVersion, VersionRef } from "./types";
+import itemsJson from "@/data/items.json";
+import oresJson from "@/data/ores.json";
+import recipesJson from "@/data/recipes.json";
+import vanillaJson from "@/data/vanilla.json";
+import { compareVersions } from "./versions";
+import type { Alloy, BadgeVersion, Block, ChangelogVersion, Item, Ore, Recipe, VanillaItem, VersionRef } from "./types";
 
 // Annotating the constant makes TypeScript check every JSON entry against the type.
 const changelog: ChangelogVersion[] = changelogJson;
@@ -32,4 +39,47 @@ function getBadges(entree: ChangelogVersion): BadgeVersion[] {
 
 export function getVersionList(): VersionRef[] {
   return changelog.map((entree) => ({ version: entree.version, badges: getBadges(entree) }));
+}
+
+// --- Content of a version -------------------------------------------------------------
+
+// Annotating the constants makes TypeScript check every JSON entry against its type.
+const items: Item[] = itemsJson;
+const blocks: Block[] = blocksJson;
+const vanilla: VanillaItem[] = vanillaJson;
+const ores: Ore[] = oresJson;
+const alloys: Alloy[] = alloysJson;
+// A JSON file types its texts as `string`, never as the literals of `kind`: a cast is needed here,
+// so the value of `kind` itself is not checked by TypeScript.
+const recipes = recipesJson as Recipe[];
+
+// An entry exists in a version when it appeared (`since`) and was not removed yet (`until`).
+function existsIn(entry: { since: string; until?: string }, version: string): boolean {
+  if (compareVersions(entry.since, version) > 0) return false;
+  return entry.until === undefined || compareVersions(version, entry.until) <= 0;
+}
+
+export function getItems(version: string): Item[] {
+  return items.filter((entry) => existsIn(entry, version));
+}
+
+export function getBlocks(version: string): Block[] {
+  return blocks.filter((entry) => existsIn(entry, version));
+}
+
+export function getRecipes(version: string): Recipe[] {
+  return recipes.filter((entry) => existsIn(entry, version));
+}
+
+export function getOres(version: string): Ore[] {
+  return ores.filter((entry) => existsIn(entry, version));
+}
+
+export function getAlloys(version: string): Alloy[] {
+  return alloys.filter((entry) => existsIn(entry, version));
+}
+
+// Minecraft items have no version: they are always available.
+export function getVanillaItems(): VanillaItem[] {
+  return vanilla;
 }

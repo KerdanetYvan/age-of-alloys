@@ -1,0 +1,12 @@
+[
+  {
+    "id": "tin_ingot",
+    "name": "Lingot d'étain",
+    "since": "0.1.0"
+  },
+  {
+    "id": "duralumin_upgrade_smithing_template",
+    "name": "Modèle de forge : amélioration en duralumin",
+    "since": "0.5.0"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "alloy_foundry",
+    "name": "Fonderie d'alliages",
+    "since": "0.2.0"
+  },
+  {
+    "id": "high_alloy_foundry",
+    "name": "Haute fonderie d'alliages",
+    "since": "0.5.0"
+  }
+]

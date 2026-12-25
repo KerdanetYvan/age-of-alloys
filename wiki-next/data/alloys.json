@@ -1,0 +1,16 @@
+[
+  {
+    "id": "bronze",
+    "name": "Bronze",
+    "since": "0.2.0",
+    "ingot": "bronze_ingot",
+    "heat": 1
+  },
+  {
+    "id": "steel",
+    "name": "Acier",
+    "since": "0.2.0",
+    "ingot": "steel_ingot",
+    "heat": 3
+  }
+]

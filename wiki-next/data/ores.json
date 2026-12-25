@@ -1,0 +1,12 @@
+[
+  {
+    "id": "tin",
+    "name": "Étain",
+    "since": "0.3.0",
+    "raw": "raw_tin",
+    "blocks": [
+      "tin_ore",
+      "deepslate_tin_ore"
+    ]
+  }
+]

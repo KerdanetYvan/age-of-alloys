@@ -65,3 +65,9 @@
 - Statut : Vu
 - Mis à jour : 2026-12-25
 - Indice : expliqué (un JSON type ses textes en `string`, d'où le cast pour `kind`), pas encore pratiqué seul
+
+### Type d'accès indexé `T["champ"]` (TypeScript)
+- Domaine : spécifique
+- Statut : Vu
+- Mis à jour : 2026-12-25
+- Indice : expliqué pour dériver `Onglet` de `SectionNav["id"]` ; les types ont finalement été écrits par Claude à la demande de l'utilisateur (il recopiait sans réfléchir)

@@ -75,3 +75,24 @@ export type Alloy = Skeleton & {
     batch: number;
     gear: string[];
 }
+
+// --- Navigation of the header ------------------------------------------------------------
+
+export type LienMenu = {
+    label: string;
+    href: string;
+}
+
+// A tab of the header. A tab with `liens` opens a dropdown menu; without, it is a simple link.
+export type SectionNav = {
+    id: "accueil" | "demarrer" | "contenu" | "recettes" | "ressources";
+    label: string;
+    href: string;
+    liens?: LienMenu[];
+}
+
+// The tab of the current page ("none" for a page that has no tab).
+export type Onglet = SectionNav["id"] | "none";
+
+// The one menu of the header that is open right now, or null when all are closed.
+export type MenuOuvert = "demarrer" | "contenu" | "ressources" | "version" | "reglages" | "mobile" | null;

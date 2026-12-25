@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 import FondMagma from "./FondMagma";
 import Logo from "./Logo";
 import Navigation from "./Navigation";
-import type { VersionRef } from "@/lib/types";
+import type { Onglet, VersionRef } from "@/lib/types";
 
 const HAUTEUR_BANNIERE = 512;
 const HAUTEUR_MENU = 76;
@@ -85,7 +85,7 @@ function calculer(defilement: number): Record<string, string> {
   };
 }
 
-export default function EnTete({ courant, version, versions }: { courant: "accueil" | "demarrer" | "contenu" | "recettes" | "ressources" | "none", version: string, versions: VersionRef[] }) {
+export default function EnTete({ courant, version, versions }: { courant: Onglet, version: string, versions: VersionRef[] }) {
   const racineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -152,7 +152,7 @@ export default function EnTete({ courant, version, versions }: { courant: "accue
                 part still hidden by the logo is cut off. */}
             <span
               aria-hidden="true"
-              className="absolute whitespace-nowrap font-titre text-[28px] font-semibold leading-8 text-texte"
+              className="absolute whitespace-nowrap font-titre text-[28px] max-sm:hidden font-semibold leading-8 text-texte"
               style={{
                 left: "var(--titre-x)",
                 top: "var(--titre-y)",

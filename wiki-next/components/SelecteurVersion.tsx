@@ -1,31 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 import type { VersionRef } from "@/lib/types";
 import BadgeDeVersion from "./BadgeDeVersion";
 
-export default function SelecteurVersion({ version, versions }: { version: string, versions: VersionRef[] }) {
-  const [ouvert, setOuvert] = useState(false);
-  const racineRef = useRef<HTMLDivElement>(null);
+// Open or closed is decided by the header (only one menu can be open at a time).
+export default function SelecteurVersion({ version, versions, ouvert, surChangement }: { version: string, versions: VersionRef[], ouvert: boolean, surChangement: (ouvert: boolean) => void }) {
   const listeRef = useRef<HTMLUListElement>(null);
-
-  // Close on a click outside or on Escape.
-  useEffect(() => {
-    if (!ouvert) return;
-    const surClic = (e: MouseEvent) => {
-      if (!racineRef.current?.contains(e.target as Node)) setOuvert(false);
-    };
-    const surTouche = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOuvert(false);
-    };
-    document.addEventListener("mousedown", surClic);
-    document.addEventListener("keydown", surTouche);
-    return () => {
-      document.removeEventListener("mousedown", surClic);
-      document.removeEventListener("keydown", surTouche);
-    };
-  }, [ouvert]);
 
   // Opening animation: the list first unrolls downward showing only the versions,
   // then unrolls to the left to reveal the badges (its right edge stays under the button).
@@ -59,15 +41,15 @@ export default function SelecteurVersion({ version, versions }: { version: strin
   }, [ouvert]);
 
   return (
-    <div ref={racineRef} className="relative">
+    <div className="relative">
       <button
         type="button"
         aria-haspopup="listbox"
         aria-expanded={ouvert}
-        onClick={() => setOuvert(!ouvert)}
+        onClick={() => surChangement(!ouvert)}
         className="flex items-center gap-2.5 rounded-[10px] border-2 border-contour bg-surface py-2 pl-3.5 pr-3 shadow-autocollant-petit"
       >
-        <span className="font-rustre text-[14px] font-bold leading-4 tracking-[0.06em] text-texte-attenue">
+        <span className="font-rustre text-[14px] font-bold leading-4 tracking-[0.06em] text-texte-attenue max-sm:hidden">
           VERSION
         </span>
         <span className="text-[17px] font-semibold leading-[27px] text-texte">
@@ -92,7 +74,7 @@ export default function SelecteurVersion({ version, versions }: { version: strin
                 {/* The latest published version lives at "/", the others at "/v<version>". */}
                 <Link
                   href={v.badges.includes("latest") ? "/" : `/v${v.version}`}
-                  onClick={() => setOuvert(false)}
+                  onClick={() => surChangement(false)}
                   className="flex items-center gap-2.5 whitespace-nowrap px-3.5 py-1.5 hover:bg-fond"
                 >
                   <span className={`h-1.25 w-2.5 shrink-0 ${courante ? "bg-chaleur-3" : ""}`} aria-hidden="true" />

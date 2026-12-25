@@ -7,6 +7,10 @@ export function generateStaticParams() {
   return getChangelog().map((entree) => ({ version: `v${entree.version}` }));
 }
 
+// The whole page depends on the version (header badges and content), so there is no part of it to
+// share between links: the route is allowed to block. It stays static: every version is generated at build.
+export const instant = false;
+
 export default async function Page({ params }: PageProps<"/[version]">) {
   const { version: segment } = await params;
   // Not a known version (the page is rendered at request time for those): 404.

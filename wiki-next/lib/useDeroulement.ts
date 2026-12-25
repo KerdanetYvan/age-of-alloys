@@ -28,10 +28,16 @@ export function useDeroulement(
       { duration: 500, easing: "ease-out" },
     );
     // Overflow is visible again afterwards so that tooltips are not clipped.
-    animation.onfinish = animation.oncancel = () => {
+    animation.onfinish = () => {
       liste.style.overflow = "";
     };
-    return () => animation.cancel();
+    return () => {
+      // Done by hand and not in an `oncancel` handler: that event arrives late, and when React
+      // runs the effect twice (development) it would remove the clipping of the second run.
+      animation.onfinish = null;
+      animation.cancel();
+      liste.style.overflow = "";
+    };
     // `largeurDepart` is a new function at every render and must not restart the animation.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ref, actif]);

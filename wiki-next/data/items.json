@@ -1,12 +1,242 @@
 [
   {
+    "id": "aluminum_ingot",
+    "name": "Lingot d'aluminium",
+    "since": "0.1.0",
+    "image": "/images/items/aluminum_ingot.png"
+  },
+  {
+    "id": "bronze_axe",
+    "name": "Hache en bronze",
+    "since": "0.1.0",
+    "image": "/images/items/bronze_axe.png"
+  },
+  {
+    "id": "bronze_hoe",
+    "name": "Houe en bronze",
+    "since": "0.1.0",
+    "image": "/images/items/bronze_hoe.png"
+  },
+  {
+    "id": "bronze_ingot",
+    "name": "Lingot de bronze",
+    "since": "0.1.0",
+    "image": "/images/items/bronze_ingot.png"
+  },
+  {
+    "id": "bronze_pickaxe",
+    "name": "Pioche en bronze",
+    "since": "0.1.0",
+    "image": "/images/items/bronze_pickaxe.png"
+  },
+  {
+    "id": "bronze_shovel",
+    "name": "Pelle en bronze",
+    "since": "0.1.0",
+    "image": "/images/items/bronze_shovel.png"
+  },
+  {
+    "id": "bronze_sword",
+    "name": "Épée en bronze",
+    "since": "0.1.0",
+    "image": "/images/items/bronze_sword.png"
+  },
+  {
+    "id": "duralumin_axe",
+    "name": "Hache en duralumin",
+    "since": "0.1.0",
+    "image": "/images/items/duralumin_axe.png"
+  },
+  {
+    "id": "duralumin_hoe",
+    "name": "Houe en duralumin",
+    "since": "0.1.0",
+    "image": "/images/items/duralumin_hoe.png"
+  },
+  {
+    "id": "duralumin_ingot",
+    "name": "Lingot de duralumin",
+    "since": "0.1.0",
+    "image": "/images/items/duralumin_ingot.png"
+  },
+  {
+    "id": "duralumin_pickaxe",
+    "name": "Pioche en duralumin",
+    "since": "0.1.0",
+    "image": "/images/items/duralumin_pickaxe.png"
+  },
+  {
+    "id": "duralumin_shovel",
+    "name": "Pelle en duralumin",
+    "since": "0.1.0",
+    "image": "/images/items/duralumin_shovel.png"
+  },
+  {
+    "id": "duralumin_sword",
+    "name": "Épée en duralumin",
+    "since": "0.1.0",
+    "image": "/images/items/duralumin_sword.png"
+  },
+  {
+    "id": "magnesium_ingot",
+    "name": "Lingot de magnésium",
+    "since": "0.1.0",
+    "image": "/images/items/magnesium_ingot.png"
+  },
+  {
+    "id": "manganese_ingot",
+    "name": "Lingot de manganèse",
+    "since": "0.1.0",
+    "image": "/images/items/manganese_ingot.png"
+  },
+  {
+    "id": "steel_axe",
+    "name": "Hache en acier",
+    "since": "0.1.0",
+    "image": "/images/items/steel_axe.png"
+  },
+  {
+    "id": "steel_hoe",
+    "name": "Houe en acier",
+    "since": "0.1.0",
+    "image": "/images/items/steel_hoe.png"
+  },
+  {
+    "id": "steel_ingot",
+    "name": "Lingot d'acier",
+    "since": "0.1.0",
+    "image": "/images/items/steel_ingot.png"
+  },
+  {
+    "id": "steel_pickaxe",
+    "name": "Pioche en acier",
+    "since": "0.1.0",
+    "image": "/images/items/steel_pickaxe.png"
+  },
+  {
+    "id": "steel_shovel",
+    "name": "Pelle en acier",
+    "since": "0.1.0",
+    "image": "/images/items/steel_shovel.png"
+  },
+  {
+    "id": "steel_sword",
+    "name": "Épée en acier",
+    "since": "0.1.0",
+    "image": "/images/items/steel_sword.png"
+  },
+  {
     "id": "tin_ingot",
     "name": "Lingot d'étain",
-    "since": "0.1.0"
+    "since": "0.1.0",
+    "image": "/images/items/tin_ingot.png"
+  },
+  {
+    "id": "bronze_boots",
+    "name": "Bottes en bronze",
+    "since": "0.3.0",
+    "image": "/images/items/bronze_boots.png"
+  },
+  {
+    "id": "bronze_chestplate",
+    "name": "Plastron en bronze",
+    "since": "0.3.0",
+    "image": "/images/items/bronze_chestplate.png"
+  },
+  {
+    "id": "bronze_helmet",
+    "name": "Casque en bronze",
+    "since": "0.3.0",
+    "image": "/images/items/bronze_helmet.png"
+  },
+  {
+    "id": "bronze_leggings",
+    "name": "Jambières en bronze",
+    "since": "0.3.0",
+    "image": "/images/items/bronze_leggings.png"
+  },
+  {
+    "id": "duralumin_boots",
+    "name": "Bottes en duralumin",
+    "since": "0.3.0",
+    "image": "/images/items/duralumin_boots.png"
+  },
+  {
+    "id": "duralumin_chestplate",
+    "name": "Plastron en duralumin",
+    "since": "0.3.0",
+    "image": "/images/items/duralumin_chestplate.png"
+  },
+  {
+    "id": "duralumin_helmet",
+    "name": "Casque en duralumin",
+    "since": "0.3.0",
+    "image": "/images/items/duralumin_helmet.png"
+  },
+  {
+    "id": "duralumin_leggings",
+    "name": "Jambières en duralumin",
+    "since": "0.3.0",
+    "image": "/images/items/duralumin_leggings.png"
+  },
+  {
+    "id": "raw_aluminum",
+    "name": "Aluminium brut",
+    "since": "0.3.0",
+    "image": "/images/items/raw_aluminum.png"
+  },
+  {
+    "id": "raw_magnesium",
+    "name": "Magnésium brut",
+    "since": "0.3.0",
+    "image": "/images/items/raw_magnesium.png"
+  },
+  {
+    "id": "raw_manganese",
+    "name": "Manganèse brut",
+    "since": "0.3.0",
+    "image": "/images/items/raw_manganese.png"
+  },
+  {
+    "id": "raw_tin",
+    "name": "Étain brut",
+    "since": "0.3.0",
+    "image": "/images/items/raw_tin.png"
+  },
+  {
+    "id": "steel_boots",
+    "name": "Bottes en acier",
+    "since": "0.3.0",
+    "image": "/images/items/steel_boots.png"
+  },
+  {
+    "id": "steel_chestplate",
+    "name": "Plastron en acier",
+    "since": "0.3.0",
+    "image": "/images/items/steel_chestplate.png"
+  },
+  {
+    "id": "steel_helmet",
+    "name": "Casque en acier",
+    "since": "0.3.0",
+    "image": "/images/items/steel_helmet.png"
+  },
+  {
+    "id": "steel_leggings",
+    "name": "Jambières en acier",
+    "since": "0.3.0",
+    "image": "/images/items/steel_leggings.png"
+  },
+  {
+    "id": "purified_coal",
+    "name": "Charbon purifié",
+    "since": "0.4.0",
+    "image": "/images/items/purified_coal.png"
   },
   {
     "id": "duralumin_upgrade_smithing_template",
     "name": "Modèle de forge : amélioration en duralumin",
-    "since": "0.5.0"
+    "since": "0.5.0",
+    "image": "/images/items/duralumin_upgrade_smithing_template.png"
   }
 ]

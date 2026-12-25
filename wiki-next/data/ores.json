@@ -4,9 +4,67 @@
     "name": "Étain",
     "since": "0.3.0",
     "raw": "raw_tin",
+    "ingot": "tin_ingot",
     "blocks": [
       "tin_ore",
       "deepslate_tin_ore"
-    ]
+    ],
+    "height": "-24 à 80",
+    "veins": 16,
+    "size": 9,
+    "pickaxe": "pierre",
+    "alloy": "bronze",
+    "note": "Presque aussi fréquent que le cuivre."
+  },
+  {
+    "id": "aluminum",
+    "name": "Aluminium",
+    "since": "0.3.0",
+    "raw": "raw_aluminum",
+    "ingot": "aluminum_ingot",
+    "blocks": [
+      "aluminum_ore",
+      "deepslate_aluminum_ore"
+    ],
+    "height": "0 à 128",
+    "veins": 14,
+    "size": 9,
+    "pickaxe": "pierre",
+    "alloy": "duralumin",
+    "note": "Le plus courant, de la surface aux grottes. Ses veines sombres se repèrent bien."
+  },
+  {
+    "id": "magnesium",
+    "name": "Magnésium",
+    "since": "0.3.0",
+    "raw": "raw_magnesium",
+    "ingot": "magnesium_ingot",
+    "blocks": [
+      "magnesium_ore",
+      "deepslate_magnesium_ore"
+    ],
+    "height": "-48 à 48",
+    "veins": 4,
+    "size": 6,
+    "pickaxe": "fer",
+    "alloy": "duralumin",
+    "note": "Rare, autour de Y = 0."
+  },
+  {
+    "id": "manganese",
+    "name": "Manganèse",
+    "since": "0.3.0",
+    "raw": "raw_manganese",
+    "ingot": "manganese_ingot",
+    "blocks": [
+      "manganese_ore",
+      "deepslate_manganese_ore"
+    ],
+    "height": "-64 à 16",
+    "veins": 6,
+    "size": 6,
+    "pickaxe": "fer",
+    "alloy": "duralumin",
+    "note": "Rare et profond, surtout sous Y = 0."
   }
 ]

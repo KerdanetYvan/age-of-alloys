@@ -85,12 +85,13 @@ function calculer(defilement: number): Record<string, string> {
   };
 }
 
-export default function EnTete({ courant, version, versions }: { courant: Onglet, version: string, versions: VersionRef[] }) {
+// `compact`: the header of the inner pages, without the big banner (the menu and the small brand only).
+export default function EnTete({ courant, version, versions, compact = false }: { courant: Onglet, version: string, versions: VersionRef[], compact?: boolean }) {
   const racineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const racine = racineRef.current;
-    if (!racine) return;
+    if (!racine || compact) return;
 
     const appliquer = () => {
       for (const [nom, valeur] of Object.entries(calculer(window.scrollY))) {
@@ -101,16 +102,17 @@ export default function EnTete({ courant, version, versions }: { courant: Onglet
     appliquer();
     window.addEventListener("scroll", appliquer, { passive: true });
     return () => window.removeEventListener("scroll", appliquer);
-  }, []);
+  }, [compact]);
 
   return (
     // Keeps the room the banner + menu take at the top of the page, so the content
     // below starts at the right place while the real header is fixed.
-    <div style={{ height: HAUTEUR_BANNIERE + HAUTEUR_MENU }}>
+    <div style={{ height: (compact ? 0 : HAUTEUR_BANNIERE) + HAUTEUR_MENU }}>
       <div
         ref={racineRef}
         className="fixed inset-x-0 top-0 z-50"
-        style={calculer(0) as CSSProperties}
+        // A compact header is the scrolled state of the home page: no banner, logo already in the menu.
+        style={calculer(compact ? HAUTEUR_BANNIERE : 0) as CSSProperties}
       >
         <div
           className="relative overflow-hidden bg-surface"
@@ -128,6 +130,7 @@ export default function EnTete({ courant, version, versions }: { courant: Onglet
         <div className="pointer-events-none absolute inset-0">
           <div className="relative mx-auto h-full max-w-7xl">
             {/* Banner texts: they stay in place and simply fade out. */}
+            {!compact && (<>
             <h1
               className="absolute left-20 top-37 font-titre text-[104px] font-bold leading-24 tracking-[0.01em] text-fond"
               style={{ opacity: "var(--texte-opacite)" }}
@@ -147,6 +150,7 @@ export default function EnTete({ courant, version, versions }: { courant: Onglet
               Quatre nouveaux métaux, une fonderie et des alliages qui changent ta
               façon de miner, de te battre et de t&apos;équiper.
             </p>
+            </>)}
 
             {/* Small title of the menu: it comes out from behind the logo, the
                 part still hidden by the logo is cut off. */}

@@ -26,6 +26,10 @@
   --color-etat-stable: #4f9963;
   --color-etat-beta: #3d3490;
   --color-etat-beta-texte: #f1efff;
+  --color-encart-beta-fond: #e3e6ec;
+  --color-badge-beta: #2e2870;
+  --color-badge-beta-texte: #eeebff;
+  --color-encart-info-fond: #f0e0cb;
 
   --shadow-autocollant: 6px 6px 0 0 var(--color-contour);
   --shadow-autocollant-petit: 3px 3px 0 0 var(--color-contour);

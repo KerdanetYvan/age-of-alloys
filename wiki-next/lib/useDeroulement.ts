@@ -25,7 +25,7 @@ export function useDeroulement(
         { width: `${largeur}px`, height: `${hauteurPleine}px`, offset: 0.5 },
         { width: `${largeurPleine}px`, height: `${hauteurPleine}px` },
       ],
-      { duration: 500, easing: "ease-out" },
+      { duration: 250, easing: "ease-out" },
     );
     // Overflow is visible again afterwards so that tooltips are not clipped.
     animation.onfinish = () => {

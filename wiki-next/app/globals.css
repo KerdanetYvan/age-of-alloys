@@ -22,6 +22,11 @@
   --color-chaleur-6: #fff0cc;
   --color-chaleur-bleu: #7db6ea;
 
+  --color-cuivre-clair: #c8803c;
+  --color-etat-stable: #4f9963;
+  --color-etat-beta: #3d3490;
+  --color-etat-beta-texte: #f1efff;
+
   --shadow-autocollant: 6px 6px 0 0 var(--color-contour);
   --shadow-autocollant-petit: 3px 3px 0 0 var(--color-contour);
 

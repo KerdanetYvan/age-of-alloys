@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import FondMagma from "./FondMagma";
 import Logo from "./Logo";
 import Navigation from "./Navigation";
+import type { VersionRef } from "@/lib/types";
 
 const HAUTEUR_BANNIERE = 512;
 const HAUTEUR_MENU = 76;
@@ -84,7 +85,7 @@ function calculer(defilement: number): Record<string, string> {
   };
 }
 
-export default function EnTete({ courant }: { courant: "accueil" | "demarrer" | "contenu" | "recettes" | "ressources" | "none" }) {
+export default function EnTete({ courant, version, versions }: { courant: "accueil" | "demarrer" | "contenu" | "recettes" | "ressources" | "none", version: string, versions: VersionRef[] }) {
   const racineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -122,7 +123,7 @@ export default function EnTete({ courant }: { courant: "accueil" | "demarrer" | 
           </div>
         </div>
 
-        <Navigation courant={courant} />
+        <Navigation courant={courant} version={version} versions={versions} />
 
         <div className="pointer-events-none absolute inset-0">
           <div className="relative mx-auto h-full max-w-7xl">

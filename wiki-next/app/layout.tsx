@@ -17,7 +17,7 @@ const ibmPlexSans = IBM_Plex_Sans({
 const rokkitt = Rokkitt({
   variable: "--font-rokkitt",
   subsets: ["latin"],
-  weight: ["700"],
+  weight: ["500", "700"],
 });
 
 export const metadata: Metadata = {

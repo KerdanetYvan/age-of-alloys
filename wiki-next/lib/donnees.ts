@@ -92,3 +92,10 @@ const demarrer: Demarrer = demarrerJson;
 export function getDemarrer(): Demarrer {
   return demarrer;
 }
+
+// --- Lookup by id ---------------------------------------------------------------------
+
+// Name and image of an item, a block or a Minecraft item, whatever its version.
+export function getObjet(id: string): { name: string; image: string } | undefined {
+  return [...items, ...blocks, ...vanilla].find((entry) => entry.id === id);
+}

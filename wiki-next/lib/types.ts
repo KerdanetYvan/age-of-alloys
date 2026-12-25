@@ -59,7 +59,9 @@ export type Ore = Skeleton & {
     raw: string;
     ingot: string;
     alloy: string;
-    height: string;
+    height: string; // text shown to the reader ("-24 à 80")
+    yMin: number; // the same range as numbers, to draw the depth chart
+    yMax: number;
     pickaxe: string;
     note: string;
     blocks: string[];

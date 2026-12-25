@@ -10,6 +10,8 @@
       "deepslate_tin_ore"
     ],
     "height": "-24 à 80",
+    "yMin": -24,
+    "yMax": 80,
     "veins": 16,
     "size": 9,
     "pickaxe": "pierre",
@@ -27,6 +29,8 @@
       "deepslate_aluminum_ore"
     ],
     "height": "0 à 128",
+    "yMin": 0,
+    "yMax": 128,
     "veins": 14,
     "size": 9,
     "pickaxe": "pierre",
@@ -44,6 +48,8 @@
       "deepslate_magnesium_ore"
     ],
     "height": "-48 à 48",
+    "yMin": -48,
+    "yMax": 48,
     "veins": 4,
     "size": 6,
     "pickaxe": "fer",
@@ -61,6 +67,8 @@
       "deepslate_manganese_ore"
     ],
     "height": "-64 à 16",
+    "yMin": -64,
+    "yMax": 16,
     "veins": 6,
     "size": 6,
     "pickaxe": "fer",

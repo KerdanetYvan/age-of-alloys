@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { VersionRef } from "@/lib/types";
+import SelecteurVersion from "./SelecteurVersion";
 
 const liens = [
   { id: "accueil", label: "ACCUEIL", href: "/" },
@@ -9,7 +11,7 @@ const liens = [
   { id: "ressources", label: "RESSOURCES ▾", href: "/ressources" },
 ];
 
-export default function Navigation({ courant }: { courant: "accueil" | "demarrer" | "contenu" | "recettes" | "ressources" | "none" }) {
+export default function Navigation({ courant, version, versions }: { courant: "accueil" | "demarrer" | "contenu" | "recettes" | "ressources" | "none", version: string, versions: VersionRef[] }) {
   return (
     <nav className="h-19 border-b-3 border-contour bg-surface">
       <div className="mx-auto flex h-full max-w-7xl items-center gap-0.5 pl-(--nav-gauche,80px) pr-(--nav-droite,80px)">
@@ -31,18 +33,7 @@ export default function Navigation({ courant }: { courant: "accueil" | "demarrer
 
       <div className="flex-1" />
 
-      <button
-        type="button"
-        className="flex items-center gap-2.5 rounded-[10px] border-2 border-contour bg-surface py-2 pl-3.5 pr-3 shadow-autocollant-petit"
-      >
-        <span className="font-rustre text-[14px] font-bold leading-4 tracking-[0.06em] text-texte-attenue">
-          VERSION
-        </span>
-        <span className="text-[17px] font-semibold leading-[27px] text-texte">
-          v0.5.0
-        </span>
-        <span className="text-[14px] leading-[22px] text-cuivre">▾</span>
-      </button>
+      <SelecteurVersion version={version} versions={versions} />
 
       <div className="w-3" />
 

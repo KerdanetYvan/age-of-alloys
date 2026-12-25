@@ -1,0 +1,44 @@
+[
+  {
+    "id": "alloy_foundry",
+    "kind": "crafting",
+    "result": "alloy_foundry",
+    "count": 1,
+    "since": "0.2.0",
+    "ingredients": [
+      {
+        "item": "stone_bricks",
+        "count": 4
+      },
+      {
+        "item": "bucket",
+        "count": 1
+      },
+      {
+        "item": "smooth_stone",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": "high_alloy_foundry",
+    "kind": "crafting",
+    "result": "high_alloy_foundry",
+    "count": 1,
+    "since": "0.5.0",
+    "ingredients": [
+      {
+        "item": "nether_bricks",
+        "count": 4
+      },
+      {
+        "item": "bucket",
+        "count": 1
+      },
+      {
+        "item": "blackstone",
+        "count": 3
+      }
+    ]
+  }
+]

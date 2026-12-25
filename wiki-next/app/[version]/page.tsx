@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 import Accueil from "@/components/Accueil";
-import { getChangelog, getVersion } from "@/lib/donnees";
+import { getVersion, getVersionParams } from "@/lib/donnees";
 
 // One static page per version, at /v0.4.0 for example.
 export function generateStaticParams() {
-  return getChangelog().map((entree) => ({ version: `v${entree.version}` }));
+  return getVersionParams();
 }
 
 // The whole page depends on the version (header badges and content), so there is no part of it to

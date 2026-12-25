@@ -24,6 +24,16 @@ export function getLatestPublished(): ChangelogVersion {
   return publiee;
 }
 
+// The values of the [version] segment for generateStaticParams: one per version, "v0.4.0" style.
+export function getVersionParams(): { version: string }[] {
+  return changelog.map((entree) => ({ version: `v${entree.version}` }));
+}
+
+// The version named by a [version] segment ("v0.4.0"), or undefined if it does not exist.
+export function lireVersion(segment: string): string | undefined {
+  return getVersion(segment.replace(/^v/, ""))?.version;
+}
+
 export function getVersion(id: string): ChangelogVersion | undefined {
   return changelog.find((entree) => entree.version === id);
 }

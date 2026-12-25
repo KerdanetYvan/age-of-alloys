@@ -1,4 +1,4 @@
-import Link from "next/link";
+import LienVersion from "./LienVersion";
 import Logo from "./Logo";
 
 const colonnes = [
@@ -81,9 +81,9 @@ export default function PiedDePage() {
                   {colonne.titre}
                 </span>
                 {colonne.liens.filter((lien) => lien.href !== "").map((lien) => (
-                  <Link key={lien.label} href={lien.href}>
+                  <LienVersion key={lien.label} href={lien.href}>
                     {lien.label}
-                  </Link>
+                  </LienVersion>
                 ))}
               </div>
             ))}

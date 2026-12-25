@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import LienVersion from "./LienVersion";
 import { useRef } from "react";
 import { useDeroulement } from "@/lib/useDeroulement";
 import type { LienMenu } from "@/lib/types";
@@ -18,13 +18,13 @@ export default function MenuDeroulant({ liens, surChoix }: { liens: LienMenu[], 
       <ul className="flex w-68.5 flex-col gap-1 px-3 py-3.5">
         {liens.map((lien) => (
           <li key={lien.href}>
-            <Link
+            <LienVersion
               href={lien.href}
               onClick={surChoix}
               className="block whitespace-nowrap rounded-lg px-3 py-2.25 text-[17px] font-semibold leading-[27px] text-texte hover:bg-chaleur-5 hover:text-contour focus-visible:bg-chaleur-5 focus-visible:text-contour"
             >
               {lien.label}
-            </Link>
+            </LienVersion>
           </li>
         ))}
       </ul>

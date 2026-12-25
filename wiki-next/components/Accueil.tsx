@@ -8,7 +8,8 @@ import TeaserDeveloppeurs from "@/components/TeaserDeveloppeurs";
 import TitreDeSection from "@/components/TitreDeSection";
 import Tuile from "@/components/Tuile";
 import type { ChangelogVersion } from "@/lib/types";
-import { getVersionList } from "@/lib/donnees";
+import { getLatestPublished, getVersionList } from "@/lib/donnees";
+import { FournisseurVersion } from "./LienVersion";
 
 // Home page of one version of the mod: the content comes from that version's data.
 export default function Accueil({ version }: { version: ChangelogVersion }) {
@@ -19,6 +20,7 @@ export default function Accueil({ version }: { version: ChangelogVersion }) {
   ].filter((groupe) => groupe.puces.length > 0);
 
   return (
+    <FournisseurVersion version={version.version} derniere={version.version === getLatestPublished().version}>
     <div className="bg-fond">
       <EnTete courant="accueil" version={version.version} versions={getVersionList()} />
 
@@ -121,5 +123,6 @@ export default function Accueil({ version }: { version: ChangelogVersion }) {
 
       <PiedDePage />
     </div>
+    </FournisseurVersion>
   );
 }

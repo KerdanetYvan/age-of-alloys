@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import LienVersion from "./LienVersion";
 import { useCallback, useRef, useState } from "react";
 import { sections } from "@/lib/navigation";
 import type { MenuOuvert, Onglet, VersionRef } from "@/lib/types";
@@ -42,10 +42,10 @@ export default function Navigation({ courant, version, versions }: { courant: On
 
           if (!liens) {
             return (
-              <Link key={section.id} href={section.href} className="flex flex-col items-center gap-1 px-3 pb-0.5 pt-2 max-lg:hidden">
+              <LienVersion key={section.id} href={section.href} className="flex flex-col items-center gap-1 px-3 pb-0.5 pt-2 max-lg:hidden">
                 <span className={classeEtiquette}>{section.label}</span>
                 <Marqueur visible={marqueur} />
-              </Link>
+              </LienVersion>
             );
           }
 
@@ -125,18 +125,18 @@ export default function Navigation({ courant, version, versions }: { courant: On
         <div className="absolute inset-x-0 top-full z-10 max-h-[70dvh] overflow-y-auto border-b-3 border-contour bg-surface px-4 py-3 lg:hidden">
           {sections.map((section) => (
             <div key={section.id} className="py-1.5">
-              <Link href={section.href} onClick={fermer} className={`block px-3 py-1.5 ${classeEtiquette}`}>
+              <LienVersion href={section.href} onClick={fermer} className={`block px-3 py-1.5 ${classeEtiquette}`}>
                 {section.label}
-              </Link>
+              </LienVersion>
               {section.liens?.map((lien) => (
-                <Link
+                <LienVersion
                   key={lien.href}
                   href={lien.href}
                   onClick={fermer}
                   className="block rounded-lg px-6 py-2 text-[17px] font-semibold leading-[27px] text-texte hover:bg-chaleur-5"
                 >
                   {lien.label}
-                </Link>
+                </LienVersion>
               ))}
             </div>
           ))}

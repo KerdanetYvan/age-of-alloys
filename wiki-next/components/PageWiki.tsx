@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
-import { getVersionList } from "@/lib/donnees";
+import { getLatestPublished, getVersionList } from "@/lib/donnees";
 import type { Onglet } from "@/lib/types";
 import EnTete from "./EnTete";
+import { FournisseurVersion } from "./LienVersion";
 import PiedDePage from "./PiedDePage";
 
 // Shell of an inner page: compact header, centered content, footer.
@@ -12,6 +13,7 @@ export default function PageWiki({ courant, version, espace = "normal", children
   children: ReactNode,
 }) {
   return (
+    <FournisseurVersion version={version} derniere={version === getLatestPublished().version}>
     <div className="bg-fond">
       <EnTete compact courant={courant} version={version} versions={getVersionList()} />
       <main
@@ -23,5 +25,6 @@ export default function PageWiki({ courant, version, espace = "normal", children
       </main>
       <PiedDePage />
     </div>
+    </FournisseurVersion>
   );
 }

@@ -1,9 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
+import LienVersion from "./LienVersion";
 
 export default function Tuile({ titre, description, icone, href }: { titre: string, description: string, icone: string, href: string }) {
   return (
-    <Link
+    <LienVersion
       href={href}
       className="flex flex-1 items-center gap-4 rounded-[14px] border-2 border-contour bg-surface py-4 pl-4 pr-4.5 shadow-autocollant-petit"
     >
@@ -18,6 +18,6 @@ export default function Tuile({ titre, description, icone, href }: { titre: stri
           {description}
         </span>
       </div>
-    </Link>
+    </LienVersion>
   );
 }

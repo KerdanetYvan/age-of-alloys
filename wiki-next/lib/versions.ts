@@ -1,3 +1,16 @@
+// Link to a page of the wiki as seen in one version. The latest published version keeps the plain
+// addresses ("/contenu/minerais"), the others get a prefix ("/v0.3.0/contenu/minerais").
+// Addresses that leave the site ("https://...") or stay on the page ("#...") are not touched.
+export function lienVersion(href: string, version: string, derniere: boolean): string {
+  if (derniere || !href.startsWith("/")) return href;
+  return href === "/" ? `/v${version}` : `/v${version}${href}`;
+}
+
+// The opposite: the address of a page without its version prefix ("/v0.3.0/contenu" -> "/contenu").
+export function sansVersion(chemin: string): string {
+  return chemin.replace(/^\/v\d+(\.\d+)*(?=\/|$)/, "") || "/";
+}
+
 // Compare two version numbers like "0.10.0" and "0.9.0", part by part as numbers.
 // Comparing them as text would put "0.10.0" before "0.9.0".
 // Returns a negative number if a < b, 0 if they are equal, a positive number if a > b.

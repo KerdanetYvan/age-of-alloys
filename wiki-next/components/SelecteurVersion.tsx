@@ -1,14 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useRef } from "react";
 import { useDeroulement } from "@/lib/useDeroulement";
+import { lienVersion, sansVersion } from "@/lib/versions";
 import type { VersionRef } from "@/lib/types";
 import BadgeDeVersion from "./BadgeDeVersion";
 
 // Open or closed is decided by the header (only one menu can be open at a time).
 export default function SelecteurVersion({ version, versions, ouvert, surChangement }: { version: string, versions: VersionRef[], ouvert: boolean, surChangement: (ouvert: boolean) => void }) {
   const listeRef = useRef<HTMLUListElement>(null);
+  // The page we are on, without its version: the selector goes to the same page in the chosen version.
+  const page = sansVersion(usePathname());
 
   // Opening animation: the list unrolls downward showing only the versions, then to the left
   // to reveal the badges (its right edge stays under the button).
@@ -49,9 +53,8 @@ export default function SelecteurVersion({ version, versions, ouvert, surChangem
             const courante = v.version === version;
             return (
               <li key={v.version} role="option" aria-selected={courante}>
-                {/* The latest published version lives at "/", the others at "/v<version>". */}
                 <Link
-                  href={v.badges.includes("latest") ? "/" : `/v${v.version}`}
+                  href={lienVersion(page, v.version, v.badges.includes("latest"))}
                   onClick={() => surChangement(false)}
                   className="flex items-center gap-2.5 whitespace-nowrap px-3.5 py-1.5 hover:bg-fond"
                 >

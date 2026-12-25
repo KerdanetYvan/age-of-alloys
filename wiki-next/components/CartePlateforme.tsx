@@ -1,10 +1,11 @@
 import Image from "next/image";
+import { getLatestPublished } from "@/lib/donnees";
 
-const plateformes = {
+const plateformes = (version: string) => ({
   curseforge: {
     surtitre: "TÉLÉCHARGER",
     nom: "CurseForge",
-    detail: "Forge 1.20.1 · v0.5.0",
+    detail: `Forge 1.20.1 · v${version}`,
     logo: "/images/accueil/logo-curseforge.svg",
     logoFond: "/images/accueil/logo-curseforge-fond.svg",
     fond: "linear-gradient(90deg, #f16436 0%, #f1643640 100%), #261a14",
@@ -17,10 +18,11 @@ const plateformes = {
     logoFond: "/images/accueil/logo-github-fond.svg",
     fond: "linear-gradient(90deg, #4d5763 0%, #4d576340 100%), #1a1c21",
   },
-};
+});
 
+// The CurseForge card shows the version that can be downloaded: the latest published one.
 export default function CartePlateforme({ plateforme, href }: { plateforme: "github" | "curseforge", href: string}) {
-  const p = plateformes[plateforme];
+  const p = plateformes(getLatestPublished().version)[plateforme];
 
   return (
     <a

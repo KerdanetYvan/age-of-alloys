@@ -41,3 +41,27 @@
 - Statut : Confirmé
 - Mis à jour : 2026-12-22
 - Indice : a trouvé `ReactNode` et `ReactElement` dans la doc React, a écrit `import type { ReactNode }` dans `Nouveautes.tsx`
+
+### Intersection de types `&` (TypeScript)
+- Domaine : spécifique
+- Statut : Confirmé
+- Mis à jour : 2026-12-25
+- Indice : a choisi `&` seul pour partager `Skeleton` entre `Item`, `Block`, `Ore` et `Alloy`, et l'a compris par analogie avec l'héritage
+
+### Types utilitaires `Omit` (TypeScript)
+- Domaine : spécifique
+- Statut : Confirmé
+- Mis à jour : 2026-12-25
+- Indice : après une explication, a écrit seul `VanillaItem = Omit<Item, ...>` puis `Recipe = Omit<Skeleton, "name"> & {...}`
+
+### Types d'objets imbriqués et champs facultatifs (TypeScript)
+- Domaine : spécifique
+- Statut : Confirmé
+- Mis à jour : 2026-12-25
+- Indice : a écrit `Ingredient[]` dans `Recipe` et le bon jeu de champs de `Ore` et `Alloy` ; avait d'abord rendu `heat` et `time` obligatoires, corrigé après le contre-exemple des recettes d'établi
+
+### Types des fichiers JSON importés (TypeScript)
+- Domaine : spécifique
+- Statut : Vu
+- Mis à jour : 2026-12-25
+- Indice : expliqué (un JSON type ses textes en `string`, d'où le cast pour `kind`), pas encore pratiqué seul

@@ -19,7 +19,8 @@
             "href": "https://www.curseforge.com/download/app",
             "icone": "/images/demarrer/bouton-curseforge.svg",
             "iconeDroite": "/images/demarrer/lien-externe-blanc.svg",
-            "principal": true
+            "principal": true,
+            "telechargement": false
           }
         },
         {
@@ -50,7 +51,8 @@
             "href": "https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html",
             "icone": "/images/demarrer/bouton-forge.svg",
             "iconeDroite": "/images/demarrer/fleche-droite.svg",
-            "principal": false
+            "principal": false,
+            "telechargement": false
           }
         },
         {
@@ -58,10 +60,11 @@
           "texte": "Utilise le bouton à droite : tu récupères le fichier ageofalloys-{version}.jar.",
           "bouton": {
             "label": "Télécharger le mod",
-            "href": "https://github.com/KerdanetYvan/age-of-alloys/releases",
+            "href": "https://github.com/KerdanetYvan/age-of-alloys/releases/download/v{version}/ageofalloys-{version}.jar",
             "icone": "/images/demarrer/bouton-java.svg",
             "iconeDroite": "/images/demarrer/fleche-droite-blanche.svg",
-            "principal": true
+            "principal": true,
+            "telechargement": true
           }
         },
         {

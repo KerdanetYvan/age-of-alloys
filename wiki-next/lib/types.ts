@@ -102,10 +102,11 @@ export type MenuOuvert = "demarrer" | "contenu" | "ressources" | "version" | "re
 // A button on a step of the installation. `principal` is the colored one, the other is neutral.
 export type BoutonEtape = {
     label: string;
-    href: string;
+    href: string; // "{version}" is replaced by the displayed version
     icone: string;
     iconeDroite: string;
     principal: boolean;
+    telechargement: boolean; // direct download of a file: same tab, no new tab
 }
 
 export type EtapeInstallation = {

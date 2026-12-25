@@ -12,14 +12,13 @@ export default function EtapeInstallation({ numero, etape, version }: { numero: 
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="font-rustre text-[22px] font-bold leading-7">{etape.titre}</p>
-          <p className="text-[14px] leading-[22px] text-texte-attenue">{etape.texte.replace("{version}", version)}</p>
+          <p className="text-[14px] leading-[22px] text-texte-attenue">{etape.texte.replaceAll("{version}", version)}</p>
         </div>
       </div>
       {bouton && (
         <a
-          href={bouton.href}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={bouton.href.replaceAll("{version}", version)}
+          {...(bouton.telechargement ? { download: true } : { target: "_blank", rel: "noopener noreferrer" })}
           className={`flex shrink-0 items-center justify-center gap-2.5 self-start rounded-[10px] px-4 py-2.75 font-rustre text-[14px] font-bold leading-4 tracking-[0.06em] max-sm:ml-14 sm:self-auto ${
             bouton.principal ? "bg-braise text-blanc" : "bg-trait text-texte"
           }`}

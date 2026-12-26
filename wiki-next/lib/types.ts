@@ -92,6 +92,22 @@ export type StatsArmure = {
     enchant: number;
 };
 
+// A group of fuels shown on one row of the burn time table. The durations are in ticks (20 per second)
+// and change with the version: each period of versions has its own.
+export type FuelData = Skeleton & {
+    heat: number;
+    icons: string[]; // ids of the items drawn on the row
+    durations: { since: string; until?: string; foundry: number; high?: number }[];
+}
+
+// The same fuel for one version: `high` only exists from the version that has the high foundry.
+export type Fuel = Omit<FuelData, "durations"> & { foundry: number; high?: number };
+
+// One of the short texts of "how to use it" and one of the three heat levels, as they are written on the page.
+export type TexteFonderie = { id: string; since: string; title: string; text: string };
+export type NiveauChaleur = { level: number; condition: string; examples: string[]; text: string };
+export type Fonderie = { howto: TexteFonderie[]; levels: NiveauChaleur[] };
+
 export type Alloy = Skeleton & {
     role: string;
     ingot: string;

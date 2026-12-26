@@ -1,0 +1,57 @@
+{
+  "howto": [
+    {
+      "id": "place",
+      "since": "0.2.0",
+      "title": "La poser",
+      "text": "Elle se pose face au joueur et se mine à la pioche (pierre ou mieux) ; elle lâche son contenu quand on la casse."
+    },
+    {
+      "id": "interface",
+      "since": "0.2.0",
+      "title": "L'interface",
+      "text": "Un clic droit ouvre son interface : 4 emplacements d'entrée, 1 combustible (il n'accepte que ce qui brûle) et 1 sortie. Maj + clic déplace rapidement les objets, et les entonnoirs peuvent la remplir et la vider."
+    },
+    {
+      "id": "melt",
+      "since": "0.2.0",
+      "title": "La fonte",
+      "text": "Elle ne brûle du combustible que quand elle a quelque chose à fondre. Elle s'allume et éclaire. La flèche montre la progression de la fonte, la flamme ce qu'il reste de combustible."
+    },
+    {
+      "id": "intruders",
+      "since": "0.4.0",
+      "title": "Attention aux intrus",
+      "text": "Elle ne fond que ce que la recette demande. Un objet qui n'en fait pas partie, posé dans les entrées, bloque la fonte : du minerai de fer posé avec l'étain et le cuivre empêche le bronze."
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "condition": "N'importe quel combustible",
+      "examples": [
+        "stick"
+      ],
+      "text": "Planches, bâtons, bûches…"
+    },
+    {
+      "level": 2,
+      "condition": "Un combustible qui brûle au moins 1 600 ticks",
+      "examples": [
+        "coal",
+        "charcoal",
+        "blaze_rod"
+      ],
+      "text": "Charbon, charbon de bois, bâton de blaze"
+    },
+    {
+      "level": 3,
+      "condition": "Un combustible qui brûle au moins 10 000 ticks",
+      "examples": [
+        "coal_block",
+        "lava_bucket"
+      ],
+      "text": "Bloc de charbon, seau de lave"
+    }
+  ]
+}

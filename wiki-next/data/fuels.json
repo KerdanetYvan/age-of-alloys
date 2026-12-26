@@ -1,0 +1,133 @@
+[
+  {
+    "id": "stick",
+    "name": "Bâtons et planches",
+    "since": "0.2.0",
+    "heat": 1,
+    "icons": [
+      "stick"
+    ],
+    "durations": [
+      {
+        "since": "0.2.0",
+        "until": "0.3.0",
+        "foundry": 100
+      },
+      {
+        "since": "0.4.0",
+        "until": "0.4.0",
+        "foundry": 100
+      },
+      {
+        "since": "0.5.0",
+        "foundry": 100,
+        "high": 100
+      }
+    ]
+  },
+  {
+    "id": "coal",
+    "name": "Charbon et charbon de bois",
+    "since": "0.2.0",
+    "heat": 2,
+    "icons": [
+      "coal",
+      "charcoal"
+    ],
+    "durations": [
+      {
+        "since": "0.2.0",
+        "until": "0.3.0",
+        "foundry": 1600
+      },
+      {
+        "since": "0.4.0",
+        "until": "0.4.0",
+        "foundry": 800
+      },
+      {
+        "since": "0.5.0",
+        "foundry": 100,
+        "high": 100
+      }
+    ]
+  },
+  {
+    "id": "blaze_rod",
+    "name": "Bâton de blaze",
+    "since": "0.2.0",
+    "heat": 2,
+    "icons": [
+      "blaze_rod"
+    ],
+    "durations": [
+      {
+        "since": "0.2.0",
+        "until": "0.3.0",
+        "foundry": 2400
+      },
+      {
+        "since": "0.4.0",
+        "until": "0.4.0",
+        "foundry": 1200
+      },
+      {
+        "since": "0.5.0",
+        "foundry": 400,
+        "high": 400
+      }
+    ]
+  },
+  {
+    "id": "coal_block",
+    "name": "Bloc de charbon",
+    "since": "0.2.0",
+    "heat": 3,
+    "icons": [
+      "coal_block"
+    ],
+    "durations": [
+      {
+        "since": "0.2.0",
+        "until": "0.3.0",
+        "foundry": 16000
+      },
+      {
+        "since": "0.4.0",
+        "until": "0.4.0",
+        "foundry": 5333
+      },
+      {
+        "since": "0.5.0",
+        "foundry": 2400,
+        "high": 400
+      }
+    ]
+  },
+  {
+    "id": "lava_bucket",
+    "name": "Seau de lave",
+    "since": "0.2.0",
+    "heat": 3,
+    "icons": [
+      "lava_bucket"
+    ],
+    "durations": [
+      {
+        "since": "0.2.0",
+        "until": "0.3.0",
+        "foundry": 20000
+      },
+      {
+        "since": "0.4.0",
+        "until": "0.4.0",
+        "foundry": 6667
+      },
+      {
+        "since": "0.5.0",
+        "foundry": 4800,
+        "high": 1600
+      }
+    ]
+  }
+]

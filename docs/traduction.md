@@ -1,6 +1,6 @@
 # Traduction automatique du wiki-next
 
-Le wiki est écrit en français. Les autres langues (anglais, espagnol, allemand) sont traduites automatiquement, à la volée, par le service **DeepL**. Ce document décrit la route de traduction du site et la façon dont les pages l'utilisent. La politique de confidentialité sera mise à jour dans le ticket #297.
+Le wiki est écrit en français. Les autres langues (anglais, espagnol, allemand) sont traduites automatiquement, à la volée, par le service **DeepL**. Ce document décrit la route de traduction du site et la façon dont les pages l'utilisent. La politique de confidentialité décrit ce service (voir `data/confidentialite.json`, où la dernière version de la liste est celle qui s'affiche) : si la façon de traduire change, ajoute une nouvelle version datée à la fin de la liste.
 
 ## Pourquoi DeepL API Free
 

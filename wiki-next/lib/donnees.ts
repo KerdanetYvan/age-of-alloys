@@ -191,10 +191,11 @@ export function getMentions(): PageLegale {
   return mentions;
 }
 
-// The privacy policy page, built from its most recent dated version: to update the policy, add a version
-// with a newer date in data/confidentialite.json; the page and its "last update" date follow.
+// The privacy policy page, built from its most recent dated version: to update the policy, add a version at the
+// end of the list in data/confidentialite.json; the page and its "last update" date follow. When two versions
+// have the same date, the last one of the list wins.
 export function getConfidentialite(): PageLegale {
-  const recente = politique.versions.reduce((a, b) => (b.date > a.date ? b : a));
+  const recente = politique.versions.reduce((a, b) => (b.date >= a.date ? b : a));
   const date = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
     .format(new Date(`${recente.date}T00:00:00Z`));
   return {

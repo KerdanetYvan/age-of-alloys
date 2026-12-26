@@ -122,6 +122,133 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "sections": [
+        {
+          "titre": "Responsable du traitement",
+          "texte": [
+            {
+              "texte": "Yvan Kerdanet, joignable à "
+            },
+            {
+              "texte": "kerdanety@gmail.com",
+              "href": "mailto:kerdanety@gmail.com"
+            },
+            {
+              "texte": "."
+            }
+          ]
+        },
+        {
+          "titre": "Données concernées",
+          "lignes": [
+            [
+              {
+                "texte": "Tes préférences d'affichage (langue, thème, version du mod), conservées uniquement dans ton navigateur."
+              }
+            ],
+            [
+              {
+                "texte": "Des données techniques de connexion (adresse IP, navigateur, pages consultées), présentes dans les journaux de l'hébergeur."
+              }
+            ],
+            [
+              {
+                "texte": "Le texte des pages, envoyé au service de traduction quand tu choisis une autre langue que le français (aucune donnée te concernant)."
+              }
+            ],
+            [
+              {
+                "texte": "Mesure d'audience : aucune."
+              }
+            ]
+          ]
+        },
+        {
+          "titre": "Cookies et stockage local",
+          "texte": [
+            {
+              "texte": "Le wiki ne dépose aucun cookie. Tes préférences sont enregistrées dans le stockage local de ton navigateur, que tu peux vider à tout moment."
+            }
+          ]
+        },
+        {
+          "titre": "Traduction automatique",
+          "texte": [
+            {
+              "texte": "Les langues autres que le français sont traduites automatiquement par DeepL (DeepL SE, Allemagne). Seul le texte public des pages du wiki est envoyé à ce service, par le serveur du wiki : ni ton adresse IP ni aucune donnée te concernant ne lui sont transmises, et ce que tu tapes dans les champs de recherche n'est pas envoyé. Les traductions sont mises en cache sur le serveur et ne sont pas relues par un humain. DeepL traite ces textes selon "
+            },
+            {
+              "texte": "sa propre politique de confidentialité",
+              "href": "https://www.deepl.com/privacy"
+            },
+            {
+              "texte": "."
+            }
+          ]
+        },
+        {
+          "titre": "Finalités et base légale",
+          "texte": [
+            {
+              "texte": "Ces données servent à faire fonctionner le site, à le sécuriser et à le proposer en plusieurs langues. Base légale : l'intérêt légitime de l'éditeur à assurer le fonctionnement et la sécurité du site. Les préférences locales sont nécessaires à l'affichage que tu as choisi et ne demandent pas de consentement."
+            }
+          ]
+        },
+        {
+          "titre": "Durée de conservation",
+          "lignes": [
+            [
+              {
+                "texte": "Journaux de l'hébergeur : durée fixée par l'hébergeur selon son offre, sans conservation de notre part."
+              }
+            ],
+            [
+              {
+                "texte": "Textes traduits en cache : conservés par le serveur du wiki, sans donnée personnelle."
+              }
+            ],
+            [
+              {
+                "texte": "Préférences locales : jusqu'à ce que tu les supprimes."
+              }
+            ]
+          ]
+        },
+        {
+          "titre": "Destinataires",
+          "texte": [
+            {
+              "texte": "Tes données ne sont ni vendues ni cédées. Elles ne sont accessibles qu'à l'hébergeur (Vercel). Le service de traduction (DeepL) ne reçoit que le texte des pages, sans donnée te concernant."
+            }
+          ]
+        },
+        {
+          "titre": "Tes droits",
+          "texte": [
+            {
+              "texte": "Tu peux demander l'accès, la rectification, l'effacement, la limitation ou la portabilité de tes données, et t'opposer à leur traitement, en écrivant à "
+            },
+            {
+              "texte": "kerdanety@gmail.com",
+              "href": "mailto:kerdanety@gmail.com"
+            },
+            {
+              "texte": ". Tu peux aussi saisir la CNIL (cnil.fr)."
+            }
+          ]
+        },
+        {
+          "titre": "Liens externes",
+          "texte": [
+            {
+              "texte": "Le wiki renvoie vers CurseForge et GitHub. Ces sites ont leur propre politique de confidentialité, sur laquelle nous n'avons aucun contrôle."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

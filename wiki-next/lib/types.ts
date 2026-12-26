@@ -306,3 +306,36 @@ export type Demarrer = {
     faq: QuestionFaq[];
     premiersPas: PremierPas[];
 }
+
+// A piece of a legal text. "aTrouver" marks a piece that the editor still has to fill in (shown in copper);
+// "href" makes it a link.
+export type SegmentLegal = {
+    texte: string;
+    href?: string;
+    aTrouver?: boolean;
+}
+
+// A section of a legal page: a title, then a paragraph, a bullet list, or both (the paragraph comes first).
+export type SectionLegale = {
+    titre: string;
+    texte?: SegmentLegal[];
+    lignes?: SegmentLegal[][];
+}
+
+// One dated text of the privacy policy. "date" is ISO (YYYY-MM-DD); the page shows the most recent one.
+export type VersionPolitique = {
+    date: string;
+    sections: SectionLegale[];
+}
+
+export type Politique = {
+    titre: string;
+    intro: string;
+    versions: VersionPolitique[];
+}
+
+export type PageLegale = {
+    titre: string;
+    intro: SegmentLegal[];
+    sections: SectionLegale[];
+}

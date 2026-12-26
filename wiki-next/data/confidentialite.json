@@ -1,0 +1,127 @@
+{
+  "titre": "Politique de confidentialité",
+  "intro": "Quelles données ce wiki utilise, pourquoi, et comment exercer tes droits.",
+  "versions": [
+    {
+      "date": "2026-12-26",
+      "sections": [
+        {
+          "titre": "Responsable du traitement",
+          "texte": [
+            {
+              "texte": "Yvan Kerdanet, joignable à "
+            },
+            {
+              "texte": "kerdanety@gmail.com",
+              "href": "mailto:kerdanety@gmail.com"
+            },
+            {
+              "texte": "."
+            }
+          ]
+        },
+        {
+          "titre": "Données concernées",
+          "lignes": [
+            [
+              {
+                "texte": "Tes préférences d'affichage (langue, thème, version du mod), conservées uniquement dans ton navigateur."
+              }
+            ],
+            [
+              {
+                "texte": "Des données techniques de connexion (adresse IP, navigateur, pages consultées), présentes dans les journaux de l'hébergeur."
+              }
+            ],
+            [
+              {
+                "texte": "Mesure d'audience : aucune."
+              }
+            ]
+          ]
+        },
+        {
+          "titre": "Cookies et stockage local",
+          "texte": [
+            {
+              "texte": "Le wiki ne dépose aucun cookie. Tes préférences sont enregistrées dans le stockage local de ton navigateur, que tu peux vider à tout moment."
+            }
+          ]
+        },
+        {
+          "titre": "Traduction automatique",
+          "texte": [
+            {
+              "texte": "Les langues autres que le français sont traduites automatiquement par "
+            },
+            {
+              "texte": "[service de traduction]",
+              "aTrouver": true
+            },
+            {
+              "texte": ". Seul le texte des pages est envoyé à ce service, aucune donnée te concernant. "
+            },
+            {
+              "texte": "[À confirmer à l'intégration.]",
+              "aTrouver": true
+            }
+          ]
+        },
+        {
+          "titre": "Finalités et base légale",
+          "texte": [
+            {
+              "texte": "Ces données servent à faire fonctionner le site et à le sécuriser. Base légale : l'intérêt légitime de l'éditeur à assurer le fonctionnement et la sécurité du site. Les préférences locales sont nécessaires à l'affichage que tu as choisi et ne demandent pas de consentement."
+            }
+          ]
+        },
+        {
+          "titre": "Durée de conservation",
+          "lignes": [
+            [
+              {
+                "texte": "Journaux de l'hébergeur : durée fixée par l'hébergeur selon son offre, sans conservation de notre part."
+              }
+            ],
+            [
+              {
+                "texte": "Préférences locales : jusqu'à ce que tu les supprimes."
+              }
+            ]
+          ]
+        },
+        {
+          "titre": "Destinataires",
+          "texte": [
+            {
+              "texte": "Tes données ne sont ni vendues ni cédées. Elles ne sont accessibles qu'à l'hébergeur (Vercel)."
+            }
+          ]
+        },
+        {
+          "titre": "Tes droits",
+          "texte": [
+            {
+              "texte": "Tu peux demander l'accès, la rectification, l'effacement, la limitation ou la portabilité de tes données, et t'opposer à leur traitement, en écrivant à "
+            },
+            {
+              "texte": "kerdanety@gmail.com",
+              "href": "mailto:kerdanety@gmail.com"
+            },
+            {
+              "texte": ". Tu peux aussi saisir la CNIL (cnil.fr)."
+            }
+          ]
+        },
+        {
+          "titre": "Liens externes",
+          "texte": [
+            {
+              "texte": "Le wiki renvoie vers CurseForge et GitHub. Ces sites ont leur propre politique de confidentialité, sur laquelle nous n'avons aucun contrôle."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

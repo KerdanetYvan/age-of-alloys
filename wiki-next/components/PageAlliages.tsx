@@ -92,7 +92,7 @@ export default function PageAlliages({ version }: { version: string }) {
                     : { nom: "FONDU DANS", valeur: "Fonderie", detail: `Chaleur maximale ${hauteFonderie ? 2 : 3}` },
                 ]}
                 real={alliage.real}
-                mod={hauteFonderie ? alliage.mod : alliage.modOld ?? alliage.mod}
+                mod={alliage.mod}
                 recetteAGauche={index % 2 === 1}
                 recette={recette && (
                   <RecetteFonderie
@@ -116,7 +116,7 @@ export default function PageAlliages({ version }: { version: string }) {
               colonnes={["Alliage", "Chaleur", "Lingots par fonte", "Durabilité outils", "Vitesse de minage", "Protection armure"]}
               lignes={alliages.map((a) => ({
                 nom: a.name,
-                valeurs: [String(a.heat), String(a.batch), milliers(a.tools.durability), a.tools.speed, String(a.armor.total.protection)],
+                valeurs: [String(a.heat), String(a.batch), milliers(a.tools.durability), a.tools.speed, a.armor ? String(a.armor.total.protection) : "—"],
               }))}
             />
           </section>

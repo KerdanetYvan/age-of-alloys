@@ -108,6 +108,36 @@ export type TexteFonderie = { id: string; since: string; title: string; text: st
 export type NiveauChaleur = { level: number; condition: string; examples: string[]; text: string };
 export type Fonderie = { howto: TexteFonderie[]; levels: NiveauChaleur[] };
 
+// A value that holds for a range of versions. A list of them says how it changed (`until` is included).
+export type Versionne<T> = { since: string; until?: string; value: T };
+
+// The same range for a group of numbers: the fields sit next to `since`, not under `value`.
+export type Periode<T> = T & { since: string; until?: string };
+
+// What alloys.json holds: the texts, the stats and the traits that change with the version are lists.
+export type AlloyData = Skeleton & Omit<Alloy, "role" | "mod" | "traits" | "tools" | "armor"> & {
+    role: Versionne<string>[];
+    mod: Versionne<string>[];
+    traits: Periode<Trait>[];
+    tools: Periode<StatsOutils>[];
+    armor: Periode<StatsArmure>[];
+}
+
+// Iron and diamond, the Minecraft values the alloys are compared to. `icons` says which item draws each family.
+export type Reference = {
+    id: string;
+    name: string;
+    icons: { tools?: string; weapons?: string; armor?: string };
+    tools?: StatsOutils;
+    armor?: StatsArmure;
+}
+
+// The one sentence of each row of the Objets page, by alloy and by family of gear.
+export type PhrasesObjets = Record<string, Record<"tools" | "weapons" | "armor", Versionne<string>[]>>;
+
+// A group of the "Materials and blocks" section: its items only show where they exist in the version.
+export type GroupeMateriaux = { id: string; title: string; text: string; items: string[] };
+
 export type Alloy = Skeleton & {
     role: string;
     ingot: string;
@@ -119,10 +149,9 @@ export type Alloy = Skeleton & {
     fuelItem: string; // id of the item shown as the fuel in the recipe picture
     real: string; // "In real life" text
     mod: string; // "In the mod" text
-    modOld?: string; // the same text for the versions before the high foundry (v0.5.0), when it differs
     traits: Trait[];
     tools: StatsOutils;
-    armor: StatsArmure;
+    armor?: StatsArmure; // armor arrives in v0.3.0
 }
 
 // --- Navigation of the header ------------------------------------------------------------

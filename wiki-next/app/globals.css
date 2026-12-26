@@ -36,6 +36,10 @@
   --color-magnesium: #e9e4d8;
   --color-manganese: #8a5a8f;
 
+  --color-bronze: #b5793a;
+  --color-duralumin: #6f8fb3;
+  --color-acier: #948a83;
+
   --shadow-autocollant: 6px 6px 0 0 var(--color-contour);
   --shadow-autocollant-petit: 3px 3px 0 0 var(--color-contour);
 

@@ -1,0 +1,102 @@
+{
+  "bronze": {
+    "tools": [
+      {
+        "since": "0.1.0",
+        "value": "Pas de bonus d'outil : sa durabilité, plus de deux fois celle du fer, est son atout."
+      }
+    ],
+    "weapons": [
+      {
+        "since": "0.1.0",
+        "value": "Pas de bonus d'arme."
+      }
+    ],
+    "armor": [
+      {
+        "since": "0.3.0",
+        "until": "0.3.0",
+        "value": "Protège comme l'armure de fer, mais dure plus longtemps."
+      },
+      {
+        "since": "0.4.0",
+        "value": "Ensemble qui se répare : avec les quatre pièces, chaque pièce regagne 1 point de durabilité toutes les 3 minutes."
+      }
+    ]
+  },
+  "duralumin": {
+    "tools": [
+      {
+        "since": "0.1.0",
+        "until": "0.3.0",
+        "value": "Plus rapides que le fer et bien enchantables, mais ils s'usent vite."
+      },
+      {
+        "since": "0.4.0",
+        "value": "Mineur pressé : minent la roche et tous les minerais deux fois plus vite."
+      }
+    ],
+    "weapons": [
+      {
+        "since": "0.1.0",
+        "until": "0.3.0",
+        "value": "Pas de bonus d'arme."
+      },
+      {
+        "since": "0.4.0",
+        "value": "Longue portée : l'épée et la hache portent un demi-bloc plus loin (3,5 blocs au lieu de 3)."
+      }
+    ],
+    "armor": [
+      {
+        "since": "0.3.0",
+        "until": "0.3.0",
+        "value": "Légère et facile à enchanter, mais elle s'use vite."
+      },
+      {
+        "since": "0.4.0",
+        "until": "0.4.0",
+        "value": "Pas léger (+3 % de vitesse par pièce) et ensemble léger (dégâts de chute −30 %)."
+      },
+      {
+        "since": "0.5.0",
+        "value": "Pas léger (+20 % de vitesse avec le jeu complet, surtout aux bottes) et ensemble léger (dégâts de chute −30 %)."
+      }
+    ]
+  },
+  "steel": {
+    "tools": [
+      {
+        "since": "0.1.0",
+        "until": "0.3.0",
+        "value": "Pas de bonus d'outil : sa durabilité, plus de trois fois celle du fer, est son atout."
+      },
+      {
+        "since": "0.4.0",
+        "value": "Tailleur de pierre : minent la pierre et l'ardoise des abîmes 25 % plus vite."
+      }
+    ],
+    "weapons": [
+      {
+        "since": "0.1.0",
+        "until": "0.3.0",
+        "value": "Pas de bonus d'arme."
+      },
+      {
+        "since": "0.4.0",
+        "value": "Coup étourdissant : repousse plus fort, et 15 % de chance de ralentir la cible."
+      }
+    ],
+    "armor": [
+      {
+        "since": "0.3.0",
+        "until": "0.3.0",
+        "value": "Protège presque comme le diamant, avec 1 de robustesse par pièce."
+      },
+      {
+        "since": "0.4.0",
+        "value": "Pas lourd (résiste au recul, −1 % de vitesse par pièce) et ensemble forgé (dégâts de feu divisés par deux)."
+      }
+    ]
+  }
+}

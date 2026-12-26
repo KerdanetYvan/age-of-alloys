@@ -40,7 +40,7 @@ jobs:
             : > changed.txt
           fi
           echo "Changed files:"; cat changed.txt
-          .github/scripts/detect-changes.sh < changed.txt | tee -a "$GITHUB_OUTPUT"
+          bash .github/scripts/detect-changes.sh < changed.txt | tee -a "$GITHUB_OUTPUT"
 
   build:
     name: Build mod

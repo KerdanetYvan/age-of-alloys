@@ -10,6 +10,14 @@ const plateformes = (version: string) => ({
     logoFond: "/images/accueil/logo-curseforge-fond.svg",
     fond: "linear-gradient(90deg, #f16436 0%, #f1643640 100%), #261a14",
   },
+  ticket: {
+    surtitre: "OUVRIR UN TICKET",
+    nom: "GitHub",
+    detail: "Une question, un bug ?",
+    logo: "/images/accueil/logo-github.svg",
+    logoFond: "/images/accueil/logo-github-fond.svg",
+    fond: "linear-gradient(90deg, #4d5763 0%, #4d576340 100%), #1a1c21",
+  },
   github: {
     surtitre: "VOIR LE CODE",
     nom: "GitHub",
@@ -21,7 +29,7 @@ const plateformes = (version: string) => ({
 });
 
 // The CurseForge card shows the version that can be downloaded: the latest published one.
-export default function CartePlateforme({ plateforme, href }: { plateforme: "github" | "curseforge", href: string}) {
+export default function CartePlateforme({ plateforme, href }: { plateforme: "github" | "curseforge" | "ticket", href: string}) {
   const p = plateformes(getLatestPublished().version)[plateforme];
 
   return (

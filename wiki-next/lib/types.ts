@@ -248,6 +248,45 @@ export type Specification = {
     detail: string;
 }
 
+// A link at the end of an answer or of a text: "href" starting with "/" stays inside the wiki.
+export type LienTexte = {
+    texte: string;
+    href: string;
+}
+
+// A question of the FAQ page, with an optional link under its answer.
+export type QuestionRessource = {
+    question: string;
+    reponse: string;
+    lien?: LienTexte;
+}
+
+export type SectionFaq = {
+    titre: string;
+    questions: QuestionRessource[];
+}
+
+export type Faq = {
+    intro: string;
+    sections: SectionFaq[];
+}
+
+// A piece of a paragraph: plain text, or a link when "href" is there.
+export type Segment = {
+    texte: string;
+    href?: string;
+}
+
+export type Credits = {
+    intro: string;
+    mod: Segment[];
+    licence: string;
+    permis: string[];
+    interdit: string[];
+    lienLicence: LienTexte;
+    mojang: string;
+}
+
 export type QuestionFaq = {
     question: string;
     reponse: string;

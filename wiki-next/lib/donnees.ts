@@ -1,7 +1,9 @@
 import alloysJson from "@/data/alloys.json";
 import blocksJson from "@/data/blocks.json";
 import changelogJson from "@/data/changelog.json";
+import creditsJson from "@/data/credits.json";
 import demarrerJson from "@/data/demarrer.json";
+import faqJson from "@/data/faq.json";
 import itemsJson from "@/data/items.json";
 import oresJson from "@/data/ores.json";
 import recipesJson from "@/data/recipes.json";
@@ -12,7 +14,7 @@ import materiauxJson from "@/data/materiaux.json";
 import objetsJson from "@/data/objets.json";
 import referencesJson from "@/data/references.json";
 import { compareVersions } from "./versions";
-import type { Alloy, AlloyData, BadgeVersion, Block, ChangelogVersion, Demarrer, Fonderie, Fuel, FuelData, GroupeMateriaux, Item, Ore, PhrasesObjets, Recipe, Reference, VanillaItem, Versionne, VersionRef } from "./types";
+import type { Alloy, AlloyData, BadgeVersion, Block, ChangelogVersion, Credits, Demarrer, Faq, Fonderie, Fuel, FuelData, GroupeMateriaux, Item, Ore, PhrasesObjets, Recipe, Reference, VanillaItem, Versionne, VersionRef } from "./types";
 
 // Annotating the constant makes TypeScript check every JSON entry against the type.
 const changelog: ChangelogVersion[] = changelogJson;
@@ -169,7 +171,17 @@ export function getVanillaItems(): VanillaItem[] {
 
 // --- Texts of the "Démarrer" pages ------------------------------------------------------
 
+const faq: Faq = faqJson;
+const credits: Credits = creditsJson;
 const demarrer: Demarrer = demarrerJson;
+
+export function getFaq(): Faq {
+  return faq;
+}
+
+export function getCredits(): Credits {
+  return credits;
+}
 
 export function getDemarrer(): Demarrer {
   return demarrer;

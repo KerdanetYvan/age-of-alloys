@@ -24,6 +24,10 @@
 
   --color-cuivre-clair: #c8803c;
   --color-etat-stable: #4f9963;
+  --color-autorise: #2e7042;
+  --color-autorise-fond: #e4efe6;
+  --color-interdit: #a8342a;
+  --color-interdit-fond: #f4dfdb;
   --color-etat-beta: #3d3490;
   --color-etat-beta-texte: #f1efff;
   --color-encart-beta-fond: #e3e6ec;

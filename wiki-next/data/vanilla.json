@@ -93,5 +93,20 @@
     "id": "coal_block",
     "name": "Bloc de charbon",
     "image": "/images/items/coal_block.png"
+  },
+  {
+    "id": "charcoal",
+    "name": "Charbon de bois",
+    "image": "/images/items/charcoal.png"
+  },
+  {
+    "id": "blaze_rod",
+    "name": "Bâton de blaze",
+    "image": "/images/items/blaze_rod.png"
+  },
+  {
+    "id": "lava_bucket",
+    "name": "Seau de lave",
+    "image": "/images/items/lava_bucket.png"
   }
 ]

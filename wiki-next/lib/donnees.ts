@@ -6,8 +6,10 @@ import itemsJson from "@/data/items.json";
 import oresJson from "@/data/ores.json";
 import recipesJson from "@/data/recipes.json";
 import vanillaJson from "@/data/vanilla.json";
+import fuelsJson from "@/data/fuels.json";
+import fonderieJson from "@/data/fonderie.json";
 import { compareVersions } from "./versions";
-import type { Alloy, BadgeVersion, Block, ChangelogVersion, Demarrer, Item, Ore, Recipe, VanillaItem, VersionRef } from "./types";
+import type { Alloy, BadgeVersion, Block, ChangelogVersion, Demarrer, Fonderie, Fuel, FuelData, Item, Ore, Recipe, VanillaItem, VersionRef } from "./types";
 
 // Annotating the constant makes TypeScript check every JSON entry against the type.
 const changelog: ChangelogVersion[] = changelogJson;
@@ -60,6 +62,8 @@ const blocks: Block[] = blocksJson;
 const vanilla: VanillaItem[] = vanillaJson;
 const ores: Ore[] = oresJson;
 const alloys: Alloy[] = alloysJson;
+const fuels: FuelData[] = fuelsJson;
+const fonderie: Fonderie = fonderieJson;
 // A JSON file types its texts as `string`, never as the literals of `kind`: a cast is needed here,
 // so the value of `kind` itself is not checked by TypeScript.
 const recipes = recipesJson as Recipe[];
@@ -88,6 +92,19 @@ export function getOres(version: string): Ore[] {
 
 export function getAlloys(version: string): Alloy[] {
   return alloys.filter((entry) => existsIn(entry, version));
+}
+
+// The fuels of the burn time table, with the durations of the given version.
+export function getFuels(version: string): Fuel[] {
+  return fuels.filter((entry) => existsIn(entry, version)).flatMap(({ durations, ...fuel }) => {
+    const duree = durations.find((d) => existsIn(d, version));
+    return duree ? [{ ...fuel, foundry: duree.foundry, high: duree.high }] : [];
+  });
+}
+
+// The texts of the Fonderie page: the "how to use it" ones that exist in the version, and the heat levels.
+export function getFonderie(version: string): Fonderie {
+  return { howto: fonderie.howto.filter((texte) => compareVersions(texte.since, version) <= 0), levels: fonderie.levels };
 }
 
 // Minecraft items have no version: they are always available.

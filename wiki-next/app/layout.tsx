@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, IBM_Plex_Sans, Rokkitt } from "next/font/google";
+import GestionnaireTheme from "@/components/GestionnaireTheme";
 import TraducteurPage from "@/components/TraducteurPage";
+import { SCRIPT_THEME } from "@/lib/scriptTheme";
 import "./globals.css";
 
 const barlowCondensed = Barlow_Condensed({
@@ -30,10 +32,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="fr"
+      // The script of the <head> may set data-theme before React takes over the page.
+      suppressHydrationWarning
       className={`${barlowCondensed.variable} ${ibmPlexSans.variable} ${rokkitt.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_THEME }} />
+      </head>
       <body className="min-h-full flex flex-col">
         {children}
+        <GestionnaireTheme />
         <TraducteurPage />
       </body>
     </html>

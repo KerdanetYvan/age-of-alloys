@@ -1,4 +1,4 @@
-import Image from "next/image";
+import IconeMasque from "./IconeMasque";
 
 // The numbers to show: the first and the last page, the current one and its neighbours, "…" for the gaps.
 function numeros(page: number, total: number): (number | "…")[] {
@@ -12,7 +12,7 @@ export default function Pagination({ page, total, onChange }: { page: number, to
   return (
     <nav aria-label="Pagination" className="flex items-center justify-center gap-3">
       <button type="button" aria-label="Page précédente" disabled={page === 1} onClick={() => onChange(page - 1)} className={chevron}>
-        <Image src="/images/icones/page-precedente.svg" alt="" width={16} height={16} unoptimized />
+        <IconeMasque src="/images/icones/page-precedente.svg" taille={16} />
       </button>
       {numeros(page, total).map((n, i) =>
         n === "…" ? (
@@ -32,7 +32,7 @@ export default function Pagination({ page, total, onChange }: { page: number, to
         ),
       )}
       <button type="button" aria-label="Page suivante" disabled={page === total} onClick={() => onChange(page + 1)} className={chevron}>
-        <Image src="/images/icones/page-suivante.svg" alt="" width={16} height={16} unoptimized />
+        <IconeMasque src="/images/icones/page-suivante.svg" taille={16} />
       </button>
     </nav>
   );

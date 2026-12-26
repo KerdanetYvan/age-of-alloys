@@ -22,7 +22,7 @@ export default function LigneObjet({ alliage, badge, icone, nom, texte, stats }:
           <p className="text-[17px] font-semibold leading-[27px]">{nom}</p>
           <span
             className={`rounded-lg px-3 py-1 font-rustre text-[14px] font-bold uppercase leading-4 tracking-[0.06em] ${
-              alliage ? `${fonds[alliage] ?? "bg-trait"} text-contour` : "border-2 border-texte-attenue text-texte-attenue"
+              alliage ? `${fonds[alliage] ?? "bg-trait"} text-encre` : "border-2 border-texte-attenue text-texte-attenue"
             }`}
           >
             {badge}

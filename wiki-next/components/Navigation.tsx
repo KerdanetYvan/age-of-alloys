@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import LienVersion from "./LienVersion";
 import { useCallback, useRef, useState } from "react";
 import { sections } from "@/lib/navigation";
@@ -9,6 +8,7 @@ import { useFermerAuClicExterieur } from "@/lib/useFermerAuClicExterieur";
 import MenuDeroulant from "./MenuDeroulant";
 import ReglagesPanneau from "./ReglagesPanneau";
 import SelecteurVersion from "./SelecteurVersion";
+import IconeMasque from "./IconeMasque";
 
 const classeEtiquette = "font-rustre text-[14px] font-bold leading-4 tracking-[0.06em] text-texte";
 
@@ -97,7 +97,7 @@ export default function Navigation({ courant, versions }: { courant: Onglet, ver
             onClick={() => basculer("reglages")}
             className="flex size-11 items-center justify-center rounded-[10px] border-2 border-contour bg-surface shadow-autocollant-petit"
           >
-            <Image src="/images/accueil/engrenage.svg" alt="" width={24} height={24} />
+            <IconeMasque src="/images/accueil/engrenage.svg" taille={24} />
           </button>
           {menuOuvert === "reglages" && (
             <div className="absolute right-0 top-full z-10 mt-2">
@@ -114,9 +114,9 @@ export default function Navigation({ courant, versions }: { courant: Onglet, ver
           onClick={() => basculer("mobile")}
           className="ml-3 flex size-11 flex-col items-center justify-center gap-1.25 rounded-[10px] border-2 border-contour bg-surface shadow-autocollant-petit lg:hidden"
         >
-          <span className="h-0.5 w-5 bg-contour" />
-          <span className="h-0.5 w-5 bg-contour" />
-          <span className="h-0.5 w-5 bg-contour" />
+          <span className="h-0.5 w-5 bg-texte" />
+          <span className="h-0.5 w-5 bg-texte" />
+          <span className="h-0.5 w-5 bg-texte" />
         </button>
       </div>
 

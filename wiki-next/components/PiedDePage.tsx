@@ -48,7 +48,7 @@ const colonnes = [
 
 export default function PiedDePage() {
   return (
-    <footer className="bg-contour text-fond">
+    <footer className="bg-encre text-papier">
       <div className="flex h-2" aria-hidden="true">
         <div className="flex-1 bg-chaleur-1" />
         <div className="flex-1 bg-chaleur-2" />

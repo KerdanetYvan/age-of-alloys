@@ -4,7 +4,7 @@ import type { PremierPas } from "@/lib/types";
 // A dark banner: picture on the right fading into a veil, text on the left.
 export default function BandeauEtape({ numero, pas }: { numero: number, pas: PremierPas }) {
   return (
-    <div className="relative flex min-h-70 items-center overflow-hidden rounded-[14px] border-3 border-contour bg-contour px-6 py-8 shadow-autocollant sm:px-14">
+    <div className="relative flex min-h-70 items-center overflow-hidden rounded-[14px] border-3 border-contour bg-encre px-6 py-8 shadow-autocollant sm:px-14">
       <Image src={pas.image} alt="" fill sizes="(min-width: 1280px) 1120px, 100vw" className="object-cover" />
       <div className="absolute inset-0 bg-linear-to-r from-[#170f0ded] via-[#170f0dbf] via-50% to-[#170f0d00] to-85%" />
       <div className="relative flex w-full max-w-130 flex-col gap-3">

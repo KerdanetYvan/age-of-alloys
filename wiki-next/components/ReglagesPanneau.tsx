@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { LANGUES_CHOISIES, memoriserLangue, useEtatTraduction, useLangueChoisie, type LangueChoisie } from "@/lib/langueChoisie";
+import { memoriserTheme, THEMES_CHOISIS, useThemeChoisi, type ThemeChoisi } from "@/lib/themeChoisi";
 import { useDeroulement } from "@/lib/useDeroulement";
 
-const themes = ["Clair", "Sombre", "Auto"];
+const themes = THEMES_CHOISIS.map((t) => t[0].toUpperCase() + t.slice(1));
 
 // The names of the languages are never translated.
 function Options({ options, choisie, surChoix, traduire = true }: { options: string[], choisie: string, surChoix: (option: string) => void, traduire?: boolean }) {
@@ -17,7 +18,7 @@ function Options({ options, choisie, surChoix, traduire = true }: { options: str
           aria-pressed={option === choisie}
           onClick={() => surChoix(option)}
           className={`rounded-lg border-2 px-3.5 py-2 text-[17px] font-semibold leading-[27px] ${
-            option === choisie ? "border-contour bg-chaleur-5 text-contour" : "border-trait bg-fond text-texte"
+            option === choisie ? "border-contour bg-chaleur-5 text-encre" : "border-trait bg-fond text-texte"
           }`}
         >
           {option}
@@ -27,12 +28,12 @@ function Options({ options, choisie, surChoix, traduire = true }: { options: str
   );
 }
 
-// The language is kept in the browser and translates the pages (see TraducteurPage). The theme only changes the
-// selection for now: the dark theme is #266.
+// The language and the theme are kept in the browser: the language translates the pages (see TraducteurPage), the
+// theme sets the colors (see themeChoisi).
 export default function ReglagesPanneau() {
   const langue = useLangueChoisie();
   const etat = useEtatTraduction();
-  const [theme, setTheme] = useState("Clair");
+  const theme = useThemeChoisi();
   const panneauRef = useRef<HTMLDivElement>(null);
   // Same opening as the version selector; the panel hangs from the right (the right edge stays under the gear).
   useDeroulement(panneauRef, true, (panneau) => panneau.offsetWidth * 0.55);
@@ -63,7 +64,11 @@ export default function ReglagesPanneau() {
 
         <div className="flex flex-col gap-2">
           <p className="font-rustre text-[14px] font-bold leading-4 tracking-[0.06em] text-texte-attenue">THÈME</p>
-          <Options options={themes} choisie={theme} surChoix={setTheme} />
+          <Options
+            options={themes}
+            choisie={theme[0].toUpperCase() + theme.slice(1)}
+            surChoix={(option) => memoriserTheme(option.toLowerCase() as ThemeChoisi)}
+          />
         </div>
       </div>
     </div>

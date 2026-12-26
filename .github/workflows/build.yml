@@ -13,8 +13,39 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Decides which builds are needed. The builds below are skipped with a job-level `if`, not with
+  # `paths:` on the workflow: a skipped job counts as passed for the required `Build mod` check,
+  # while a workflow that never starts would leave it "pending" forever.
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    outputs:
+      mod: ${{ steps.detect.outputs.mod }}
+      wiki: ${{ steps.detect.outputs.wiki }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect what changed
+        id: detect
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          # An unknown base (first push, forced push) gives an empty list: everything is built.
+          if git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            git diff --name-only "$BASE...$HEAD" > changed.txt || : > changed.txt
+          else
+            : > changed.txt
+          fi
+          echo "Changed files:"; cat changed.txt
+          .github/scripts/detect-changes.sh < changed.txt | tee -a "$GITHUB_OUTPUT"
+
   build:
     name: Build mod
+    needs: changes
+    if: needs.changes.outputs.mod == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -37,3 +68,36 @@ jobs:
           name: ageofalloys-jar
           path: build/libs/*.jar
           if-no-files-found: error
+
+  wiki-next:
+    name: Build wiki-next
+    needs: changes
+    if: needs.changes.outputs.wiki == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: wiki-next
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: wiki-next/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npx next build
+
+      # After the build, so that the generated route types are there.
+      - name: Check types
+        run: npx tsc --noEmit

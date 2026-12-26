@@ -21,6 +21,15 @@ Format : `type(portée): description à l'impératif`
 
 Exemple : `feat(items): add bronze pickaxe`
 
+## Intégration continue
+
+Chaque PR passe par `.github/workflows/build.yml`. Un premier job (`Detect changes`) regarde les fichiers modifiés et ne lance que les builds utiles :
+
+- `Build mod` (Gradle) : sauf si la PR ne touche que `wiki-next/`, `wiki/`, `docs/`, `.claude/` ou des fichiers Markdown ;
+- `Build wiki-next` (lint, build, types) : seulement si `wiki-next/` change.
+
+Un build sauté compte comme réussi : `Build mod` reste le check obligatoire pour fusionner. En cas de doute, tout est lancé. La règle de détection est dans `.github/scripts/detect-changes.sh`.
+
 ## Versionnement
 
 [SemVer](https://semver.org/lang/fr/) : `MAJOR.MINOR.PATCH`.

@@ -1,181 +1,175 @@
 {
   "titre": "Politique de confidentialité",
-  "intro": [
+  "intro": "Quelles données ce wiki utilise, pourquoi, et comment exercer tes droits.",
+  "versions": [
     {
-      "texte": "Quelles données ce wiki utilise, pourquoi, et comment exercer tes droits. Dernière mise à jour : "
-    },
-    {
-      "texte": "[date de mise à jour]",
-      "aTrouver": true
-    },
-    {
-      "texte": "."
-    }
-  ],
-  "sections": [
-    {
-      "titre": "Responsable du traitement",
-      "texte": [
+      "date": "2026-12-26",
+      "sections": [
         {
-          "texte": "Yvan Kerdanet, joignable à "
+          "titre": "Responsable du traitement",
+          "texte": [
+            {
+              "texte": "Yvan Kerdanet, joignable à "
+            },
+            {
+              "texte": "kerdanety@gmail.com",
+              "href": "mailto:kerdanety@gmail.com"
+            },
+            {
+              "texte": "."
+            }
+          ]
         },
         {
-          "texte": "kerdanety@gmail.com",
-          "href": "mailto:kerdanety@gmail.com"
+          "titre": "Données concernées",
+          "lignes": [
+            [
+              {
+                "texte": "Tes préférences d'affichage (langue, thème, version du mod), conservées uniquement dans ton navigateur."
+              }
+            ],
+            [
+              {
+                "texte": "Des données techniques de connexion (adresse IP, navigateur, pages consultées), présentes dans les journaux de l'hébergeur."
+              }
+            ],
+            [
+              {
+                "texte": "Mesure d'audience : "
+              },
+              {
+                "texte": "[outil utilisé, ou « aucune »]",
+                "aTrouver": true
+              },
+              {
+                "texte": "."
+              }
+            ]
+          ]
         },
         {
-          "texte": "."
-        }
-      ]
-    },
-    {
-      "titre": "Données concernées",
-      "lignes": [
-        [
-          {
-            "texte": "Tes préférences d'affichage (langue, thème, version du mod), conservées uniquement dans ton navigateur."
-          }
-        ],
-        [
-          {
-            "texte": "Des données techniques de connexion (adresse IP, navigateur, pages consultées), présentes dans les journaux de l'hébergeur."
-          }
-        ],
-        [
-          {
-            "texte": "Mesure d'audience : "
-          },
-          {
-            "texte": "[outil utilisé, ou « aucune »]",
-            "aTrouver": true
-          },
-          {
-            "texte": "."
-          }
-        ]
-      ]
-    },
-    {
-      "titre": "Cookies et stockage local",
-      "texte": [
-        {
-          "texte": "Le wiki ne dépose aucun cookie publicitaire. Tes préférences sont enregistrées dans le stockage local de ton navigateur, que tu peux vider à tout moment. "
+          "titre": "Cookies et stockage local",
+          "texte": [
+            {
+              "texte": "Le wiki ne dépose aucun cookie publicitaire. Tes préférences sont enregistrées dans le stockage local de ton navigateur, que tu peux vider à tout moment. "
+            },
+            {
+              "texte": "[Cookies éventuels de l'outil de mesure d'audience, à confirmer.]",
+              "aTrouver": true
+            }
+          ]
         },
         {
-          "texte": "[Cookies éventuels de l'outil de mesure d'audience, à confirmer.]",
-          "aTrouver": true
-        }
-      ]
-    },
-    {
-      "titre": "Traduction automatique",
-      "texte": [
-        {
-          "texte": "Les langues autres que le français sont traduites automatiquement par "
+          "titre": "Traduction automatique",
+          "texte": [
+            {
+              "texte": "Les langues autres que le français sont traduites automatiquement par "
+            },
+            {
+              "texte": "[service de traduction]",
+              "aTrouver": true
+            },
+            {
+              "texte": ". Seul le texte des pages est envoyé à ce service, aucune donnée te concernant. "
+            },
+            {
+              "texte": "[À confirmer à l'intégration.]",
+              "aTrouver": true
+            }
+          ]
         },
         {
-          "texte": "[service de traduction]",
-          "aTrouver": true
+          "titre": "Finalités et base légale",
+          "texte": [
+            {
+              "texte": "Ces données servent à faire fonctionner le site, à le sécuriser et à mesurer sa fréquentation. Base légale : "
+            },
+            {
+              "texte": "[intérêt légitime ou consentement]",
+              "aTrouver": true
+            },
+            {
+              "texte": "."
+            }
+          ]
         },
         {
-          "texte": ". Seul le texte des pages est envoyé à ce service, aucune donnée te concernant. "
+          "titre": "Durée de conservation",
+          "lignes": [
+            [
+              {
+                "texte": "Journaux de l'hébergeur : "
+              },
+              {
+                "texte": "[durée]",
+                "aTrouver": true
+              },
+              {
+                "texte": "."
+              }
+            ],
+            [
+              {
+                "texte": "Mesure d'audience : "
+              },
+              {
+                "texte": "[durée]",
+                "aTrouver": true
+              },
+              {
+                "texte": "."
+              }
+            ],
+            [
+              {
+                "texte": "Préférences locales : jusqu'à ce que tu les supprimes."
+              }
+            ]
+          ]
         },
         {
-          "texte": "[À confirmer à l'intégration.]",
-          "aTrouver": true
-        }
-      ]
-    },
-    {
-      "titre": "Finalités et base légale",
-      "texte": [
-        {
-          "texte": "Ces données servent à faire fonctionner le site, à le sécuriser et à mesurer sa fréquentation. Base légale : "
+          "titre": "Destinataires",
+          "texte": [
+            {
+              "texte": "Tes données ne sont ni vendues ni cédées. Elles sont accessibles à l'hébergeur ("
+            },
+            {
+              "texte": "Vercel"
+            },
+            {
+              "texte": ") et à "
+            },
+            {
+              "texte": "[autres sous-traitants éventuels]",
+              "aTrouver": true
+            },
+            {
+              "texte": "."
+            }
+          ]
         },
         {
-          "texte": "[intérêt légitime ou consentement]",
-          "aTrouver": true
+          "titre": "Tes droits",
+          "texte": [
+            {
+              "texte": "Tu peux demander l'accès, la rectification, l'effacement, la limitation ou la portabilité de tes données, et t'opposer à leur traitement, en écrivant à "
+            },
+            {
+              "texte": "kerdanety@gmail.com",
+              "href": "mailto:kerdanety@gmail.com"
+            },
+            {
+              "texte": ". Tu peux aussi saisir la CNIL (cnil.fr)."
+            }
+          ]
         },
         {
-          "texte": "."
-        }
-      ]
-    },
-    {
-      "titre": "Durée de conservation",
-      "lignes": [
-        [
-          {
-            "texte": "Journaux de l'hébergeur : "
-          },
-          {
-            "texte": "[durée]",
-            "aTrouver": true
-          },
-          {
-            "texte": "."
-          }
-        ],
-        [
-          {
-            "texte": "Mesure d'audience : "
-          },
-          {
-            "texte": "[durée]",
-            "aTrouver": true
-          },
-          {
-            "texte": "."
-          }
-        ],
-        [
-          {
-            "texte": "Préférences locales : jusqu'à ce que tu les supprimes."
-          }
-        ]
-      ]
-    },
-    {
-      "titre": "Destinataires",
-      "texte": [
-        {
-          "texte": "Tes données ne sont ni vendues ni cédées. Elles sont accessibles à l'hébergeur ("
-        },
-        {
-          "texte": "Vercel"
-        },
-        {
-          "texte": ") et à "
-        },
-        {
-          "texte": "[autres sous-traitants éventuels]",
-          "aTrouver": true
-        },
-        {
-          "texte": "."
-        }
-      ]
-    },
-    {
-      "titre": "Tes droits",
-      "texte": [
-        {
-          "texte": "Tu peux demander l'accès, la rectification, l'effacement, la limitation ou la portabilité de tes données, et t'opposer à leur traitement, en écrivant à "
-        },
-        {
-          "texte": "kerdanety@gmail.com",
-          "href": "mailto:kerdanety@gmail.com"
-        },
-        {
-          "texte": ". Tu peux aussi saisir la CNIL (cnil.fr)."
-        }
-      ]
-    },
-    {
-      "titre": "Liens externes",
-      "texte": [
-        {
-          "texte": "Le wiki renvoie vers CurseForge et GitHub. Ces sites ont leur propre politique de confidentialité, sur laquelle nous n'avons aucun contrôle."
+          "titre": "Liens externes",
+          "texte": [
+            {
+              "texte": "Le wiki renvoie vers CurseForge et GitHub. Ces sites ont leur propre politique de confidentialité, sur laquelle nous n'avons aucun contrôle."
+            }
+          ]
         }
       ]
     }

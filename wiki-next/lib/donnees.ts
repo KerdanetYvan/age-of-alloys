@@ -16,7 +16,7 @@ import materiauxJson from "@/data/materiaux.json";
 import objetsJson from "@/data/objets.json";
 import referencesJson from "@/data/references.json";
 import { compareVersions } from "./versions";
-import type { Alloy, AlloyData, BadgeVersion, Block, ChangelogVersion, Credits, Demarrer, Faq, Fonderie, Fuel, FuelData, GroupeMateriaux, Item, Ore, PageLegale, PhrasesObjets, Recipe, Reference, VanillaItem, Versionne, VersionRef } from "./types";
+import type { Alloy, AlloyData, BadgeVersion, Block, ChangelogVersion, Credits, Demarrer, Faq, Fonderie, Fuel, FuelData, GroupeMateriaux, Item, Ore, PageLegale, PhrasesObjets, Politique, Recipe, Reference, VanillaItem, Versionne, VersionRef } from "./types";
 
 // Annotating the constant makes TypeScript check every JSON entry against the type.
 const changelog: ChangelogVersion[] = changelogJson;
@@ -176,7 +176,7 @@ export function getVanillaItems(): VanillaItem[] {
 const faq: Faq = faqJson;
 const credits: Credits = creditsJson;
 const mentions: PageLegale = mentionsJson;
-const confidentialite: PageLegale = confidentialiteJson;
+const politique: Politique = confidentialiteJson;
 const demarrer: Demarrer = demarrerJson;
 
 export function getFaq(): Faq {
@@ -191,8 +191,17 @@ export function getMentions(): PageLegale {
   return mentions;
 }
 
+// The privacy policy page, built from its most recent dated version: to update the policy, add a version
+// with a newer date in data/confidentialite.json; the page and its "last update" date follow.
 export function getConfidentialite(): PageLegale {
-  return confidentialite;
+  const recente = politique.versions.reduce((a, b) => (b.date > a.date ? b : a));
+  const date = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+    .format(new Date(`${recente.date}T00:00:00Z`));
+  return {
+    titre: politique.titre,
+    intro: [{ texte: `${politique.intro} Dernière mise à jour : ${date}.` }],
+    sections: recente.sections,
+  };
 }
 
 export function getDemarrer(): Demarrer {

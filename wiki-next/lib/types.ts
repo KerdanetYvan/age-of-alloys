@@ -322,6 +322,18 @@ export type SectionLegale = {
     lignes?: SegmentLegal[][];
 }
 
+// One dated text of the privacy policy. "date" is ISO (YYYY-MM-DD); the page shows the most recent one.
+export type VersionPolitique = {
+    date: string;
+    sections: SectionLegale[];
+}
+
+export type Politique = {
+    titre: string;
+    intro: string;
+    versions: VersionPolitique[];
+}
+
 export type PageLegale = {
     titre: string;
     intro: SegmentLegal[];

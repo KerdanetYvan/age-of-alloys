@@ -3,6 +3,8 @@ import { Barlow_Condensed, IBM_Plex_Sans, Rokkitt } from "next/font/google";
 import GestionnaireTheme from "@/components/GestionnaireTheme";
 import TraducteurPage from "@/components/TraducteurPage";
 import { SCRIPT_THEME } from "@/lib/scriptTheme";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 const barlowCondensed = Barlow_Condensed({
@@ -43,6 +45,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <GestionnaireTheme />
         <TraducteurPage />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

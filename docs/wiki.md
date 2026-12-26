@@ -86,3 +86,8 @@ Limites :
 - **Quatre jetons ne suivent pas le sens habituel**, parce qu'une couleur ne peut pas servir à la fois d'encre et de contour : `contour` (contour des autocollants, clair en sombre), `ombre` (leur ombre portée), `encre` (texte foncé sur fond jaune ou orange, et fonds foncés, identique dans les deux thèmes) et `papier` (texte clair sur fond foncé, identique dans les deux thèmes).
 - **Les icônes d'une seule couleur** passent par `components/IconeMasque.tsx` (le fichier SVG donne la forme, un jeton donne la couleur). Les illustrations en couleurs restent des images.
 - **Le choix du lecteur** (`clair`, `sombre`, `auto`, par défaut `auto` : le thème du système) est dans `localStorage` (`aoa-theme`, `lib/themeChoisi.ts`). Le thème affiché est l'attribut `data-theme="sombre"` de `<html>`, posé avant le premier affichage par le script du `<head>` de `app/layout.tsx` (`lib/scriptTheme.ts`) pour éviter un flash.
+
+## La mesure d'audience et de performance (wiki-next)
+
+- `app/layout.tsx` charge `<Analytics />` (`@vercel/analytics`) et `<SpeedInsights />` (`@vercel/speed-insights`). Les deux s'activent dans le tableau de bord du projet Vercel (onglets Analytics et Speed Insights) ; sans cette activation, les scripts ne se chargent pas. En local, la console du navigateur le signale : c'est normal.
+- **La politique de confidentialité doit rester vraie** : `data/confidentialite.json` décrit cette mesure (données relevées, absence de cookie, empreinte supprimée après 24 heures). Si on ajoute ou retire un outil de mesure, on ajoute une **nouvelle version datée** du texte (la page montre la plus récente) au lieu de modifier l'ancienne.

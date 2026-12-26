@@ -69,6 +69,29 @@ export type Ore = Skeleton & {
     size: number;
 }
 
+// One trait of an alloy: the item that illustrates it, a title and a text.
+export type Trait = { icon: string; title: string; text: string };
+
+// Protection points and durability of one armor piece, or of a whole set.
+export type PieceArmure = { protection: number; durability: number };
+
+// Numbers of the tools and weapons of an alloy. Decimals are texts ("7,5") so that they keep their comma.
+export type StatsOutils = {
+    durability: number;
+    speed: string;
+    special?: { value: string; label: string }; // faster mining on some blocks
+    enchant: number;
+    damage: string;
+    attack: string;
+};
+
+export type StatsArmure = {
+    pieces: Record<"helmet" | "chestplate" | "leggings" | "boots", PieceArmure>;
+    total: PieceArmure;
+    toughness: number;
+    enchant: number;
+};
+
 export type Alloy = Skeleton & {
     role: string;
     ingot: string;
@@ -76,6 +99,14 @@ export type Alloy = Skeleton & {
     heat: number;
     batch: number;
     gear: string[];
+    fuel: string; // the fuel the heat asks for, as a sentence
+    fuelItem: string; // id of the item shown as the fuel in the recipe picture
+    real: string; // "In real life" text
+    mod: string; // "In the mod" text
+    modOld?: string; // the same text for the versions before the high foundry (v0.5.0), when it differs
+    traits: Trait[];
+    tools: StatsOutils;
+    armor: StatsArmure;
 }
 
 // --- Navigation of the header ------------------------------------------------------------

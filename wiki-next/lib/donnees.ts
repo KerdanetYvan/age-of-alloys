@@ -64,8 +64,15 @@ export function getVersionList(): VersionRef[] {
 // --- Content of a version -------------------------------------------------------------
 
 // Annotating the constants makes TypeScript check every JSON entry against its type.
-const items: Item[] = itemsJson;
-const blocks: Block[] = blocksJson;
+// The secrets of the mod are declared in the data (field `secret`, so that the checks of the identifiers know them),
+// but they are dropped here, as soon as the data is loaded: nothing else in the site can ever see them.
+const visible = <T extends { secret?: boolean }>(entrees: T[]) => entrees.filter((entree) => !entree.secret);
+
+const toutItems: Item[] = itemsJson;
+const toutBlocks: Block[] = blocksJson;
+const secretIds = new Set([...toutItems, ...toutBlocks].filter((entree) => entree.secret).map((entree) => entree.id));
+const items = visible(toutItems);
+const blocks = visible(toutBlocks);
 const vanilla: VanillaItem[] = vanillaJson;
 const ores: Ore[] = oresJson;
 const alloys: AlloyData[] = alloysJson;
@@ -76,7 +83,9 @@ const fuels: FuelData[] = fuelsJson;
 const fonderie: Fonderie = fonderieJson;
 // A JSON file types its texts as `string`, never as the literals of `kind`: a cast is needed here,
 // so the value of `kind` itself is not checked by TypeScript.
-const recipes = recipesJson as Recipe[];
+const recipes = visible(recipesJson as Recipe[]).filter(
+  (recette) => !secretIds.has(recette.result) && !recette.ingredients.some((ingredient) => secretIds.has(ingredient.item)),
+);
 
 // An entry exists in a version when it appeared (`since`) and was not removed yet (`until`).
 function existsIn(entry: { since: string; until?: string }, version: string): boolean {

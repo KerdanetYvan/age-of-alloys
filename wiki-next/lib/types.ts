@@ -28,6 +28,8 @@ export type Skeleton = {
     name: string;
     since: string;
     until?: string;
+    // An entry of the mod that the wiki must never show (declared so that the checks know it exists).
+    secret?: boolean;
 }
 
 export type Item = Skeleton & {

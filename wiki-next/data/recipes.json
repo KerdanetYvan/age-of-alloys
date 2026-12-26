@@ -1611,5 +1611,105 @@
       "blackstone",
       "blackstone"
     ]
+  },
+  {
+    "id": "tinfoil_helmet",
+    "since": "0.5.0",
+    "kind": "crafting",
+    "result": "tinfoil_helmet",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "aluminum_ingot",
+        "count": 5
+      }
+    ],
+    "grid": [
+      "aluminum_ingot",
+      "aluminum_ingot",
+      "aluminum_ingot",
+      "aluminum_ingot",
+      "",
+      "aluminum_ingot",
+      "",
+      "",
+      ""
+    ],
+    "secret": true
+  },
+  {
+    "id": "tinfoil_chestplate",
+    "since": "0.5.0",
+    "kind": "crafting",
+    "result": "tinfoil_chestplate",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "aluminum_ingot",
+        "count": 8
+      }
+    ],
+    "grid": [
+      "aluminum_ingot",
+      "",
+      "aluminum_ingot",
+      "aluminum_ingot",
+      "aluminum_ingot",
+      "aluminum_ingot",
+      "aluminum_ingot",
+      "aluminum_ingot",
+      "aluminum_ingot"
+    ],
+    "secret": true
+  },
+  {
+    "id": "tinfoil_leggings",
+    "since": "0.5.0",
+    "kind": "crafting",
+    "result": "tinfoil_leggings",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "aluminum_ingot",
+        "count": 7
+      }
+    ],
+    "grid": [
+      "aluminum_ingot",
+      "aluminum_ingot",
+      "aluminum_ingot",
+      "aluminum_ingot",
+      "",
+      "aluminum_ingot",
+      "aluminum_ingot",
+      "",
+      "aluminum_ingot"
+    ],
+    "secret": true
+  },
+  {
+    "id": "tinfoil_boots",
+    "since": "0.5.0",
+    "kind": "crafting",
+    "result": "tinfoil_boots",
+    "count": 1,
+    "ingredients": [
+      {
+        "item": "aluminum_ingot",
+        "count": 4
+      }
+    ],
+    "grid": [
+      "",
+      "",
+      "",
+      "aluminum_ingot",
+      "",
+      "aluminum_ingot",
+      "aluminum_ingot",
+      "",
+      "aluminum_ingot"
+    ],
+    "secret": true
   }
 ]

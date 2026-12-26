@@ -36,6 +36,7 @@ export async function POST(request: Request) {
   if (!serviceConfigure()) return erreur(503, "Service de traduction non configuré.");
 
   try {
+    // Each text has its own cache entry; the ones that are not cached are asked to the service together.
     const traduits = await Promise.all(
       (textes as string[]).map((texte) => (texte.trim() === "" ? texte : traduireTexte(texte, langue as LangueCible))),
     );

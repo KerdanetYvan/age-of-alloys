@@ -1,8 +1,15 @@
+// The pages that do not depend on a version (resources, legal): they only exist at their plain address.
+const PAGES_SANS_VERSION = ["/ressources", "/legal"];
+
+export function estSansVersion(chemin: string): boolean {
+  return PAGES_SANS_VERSION.some((racine) => chemin === racine || chemin.startsWith(`${racine}/`));
+}
+
 // Link to a page of the wiki as seen in one version. The latest published version keeps the plain
 // addresses ("/contenu/minerais"), the others get a prefix ("/v0.3.0/contenu/minerais").
 // Addresses that leave the site ("https://...") or stay on the page ("#...") are not touched.
 export function lienVersion(href: string, version: string, derniere: boolean): string {
-  if (derniere || !href.startsWith("/")) return href;
+  if (derniere || !href.startsWith("/") || estSansVersion(href)) return href;
   return href === "/" ? `/v${version}` : `/v${version}${href}`;
 }
 

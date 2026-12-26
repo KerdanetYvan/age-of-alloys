@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
 import { useDeroulement } from "@/lib/useDeroulement";
-import { lienVersion, sansVersion } from "@/lib/versions";
+import { estSansVersion, lienVersion, sansVersion } from "@/lib/versions";
 import type { VersionRef } from "@/lib/types";
 import BadgeDeVersion from "./BadgeDeVersion";
 
@@ -12,7 +12,9 @@ import BadgeDeVersion from "./BadgeDeVersion";
 export default function SelecteurVersion({ version, versions, ouvert, surChangement }: { version: string, versions: VersionRef[], ouvert: boolean, surChangement: (ouvert: boolean) => void }) {
   const listeRef = useRef<HTMLUListElement>(null);
   // The page we are on, without its version: the selector goes to the same page in the chosen version.
-  const page = sansVersion(usePathname());
+  // A page that does not depend on a version has no other version to go to: the selector leads to the home page of the chosen one.
+  const chemin = sansVersion(usePathname());
+  const page = estSansVersion(chemin) ? "/" : chemin;
 
   // Opening animation: the list unrolls downward showing only the versions, then to the left
   // to reveal the badges (its right edge stays under the button).

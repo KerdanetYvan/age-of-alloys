@@ -11,14 +11,31 @@ import LienVersion from "./LienVersion";
 export default function ModaleRecette({ carte, onFermer }: { carte: CarteRecette, onFermer: () => void }) {
   const dialogue = useRef<HTMLDialogElement>(null);
 
+  // Set when the code closes the dialog itself (page hidden by the cache): that close is not the reader's.
+  const fermetureInterne = useRef(false);
+
+  // The cache of the pages hides a page without unmounting it, then runs the effects again when it comes back:
+  // the dialog is closed when the page is hidden and opened again when it is shown.
   useEffect(() => {
-    dialogue.current?.showModal();
+    const d = dialogue.current;
+    if (!d) return;
+    if (d.open) {
+      fermetureInterne.current = true;
+      d.close();
+    }
+    d.showModal();
+    return () => {
+      if (d.open) {
+        fermetureInterne.current = true;
+        d.close();
+      }
+    };
   }, []);
 
   return (
     <dialog
       ref={dialogue}
-      onClose={onFermer}
+      onClose={() => { if (fermetureInterne.current) fermetureInterne.current = false; else onFermer(); }}
       onClick={(e) => { if (e.target === dialogue.current) dialogue.current?.close(); }}
       aria-labelledby="titre-modale"
       className="m-auto max-h-[calc(100dvh-2rem)] w-200 max-w-[calc(100vw-2rem)] overflow-auto rounded-2xl border-3 border-contour bg-surface p-0 text-texte shadow-autocollant backdrop:bg-contour/50"

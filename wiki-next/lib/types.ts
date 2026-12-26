@@ -307,9 +307,11 @@ export type Demarrer = {
     premiersPas: PremierPas[];
 }
 
-// A piece of a legal text. "aTrouver" marks a piece that the editor still has to fill in (shown in copper).
+// A piece of a legal text. "aTrouver" marks a piece that the editor still has to fill in (shown in copper);
+// "href" makes it a link.
 export type SegmentLegal = {
     texte: string;
+    href?: string;
     aTrouver?: boolean;
 }
 

@@ -3,10 +3,12 @@ import TitreDeSection from "./TitreDeSection";
 import TitrePage from "./TitrePage";
 import type { PageLegale as DonneesPageLegale, SegmentLegal } from "@/lib/types";
 
-// A text made of pieces: the ones still to fill in are shown in copper, like in the mockup.
+// A text made of pieces: links and the ones still to fill in are shown in copper, like in the mockup.
 function Texte({ segments }: { segments: SegmentLegal[] }) {
   return segments.map((segment, index) =>
-    segment.aTrouver ? (
+    segment.href ? (
+      <a key={index} href={segment.href} className="text-cuivre underline">{segment.texte}</a>
+    ) : segment.aTrouver ? (
       <span key={index} className="text-cuivre">{segment.texte}</span>
     ) : (
       segment.texte

@@ -19,8 +19,7 @@
             "texte": "Statut : "
           },
           {
-            "texte": "[particulier ou entreprise]",
-            "aTrouver": true
+            "texte": "particulier"
           }
         ],
         [
@@ -28,8 +27,7 @@
             "texte": "Adresse : "
           },
           {
-            "texte": "[adresse postale de l'éditeur]",
-            "aTrouver": true
+            "texte": "92140 Clamart"
           }
         ],
         [
@@ -37,8 +35,8 @@
             "texte": "E-mail : "
           },
           {
-            "texte": "[adresse e-mail de contact]",
-            "aTrouver": true
+            "texte": "kerdanety@gmail.com",
+            "href": "mailto:kerdanety@gmail.com"
           }
         ]
       ]
@@ -59,8 +57,7 @@
             "texte": "Hébergeur : "
           },
           {
-            "texte": "[nom de l'hébergeur]",
-            "aTrouver": true
+            "texte": "Vercel"
           }
         ],
         [
@@ -68,8 +65,7 @@
             "texte": "Adresse : "
           },
           {
-            "texte": "[adresse de l'hébergeur]",
-            "aTrouver": true
+            "texte": "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis"
           }
         ],
         [
@@ -77,8 +73,8 @@
             "texte": "Site : "
           },
           {
-            "texte": "[URL de l'hébergeur]",
-            "aTrouver": true
+            "texte": "vercel.com",
+            "href": "https://vercel.com"
           }
         ]
       ]
@@ -106,8 +102,8 @@
           "texte": "Pour signaler une erreur, un contenu ou une demande de retrait, écris à "
         },
         {
-          "texte": "[adresse e-mail de contact]",
-          "aTrouver": true
+          "texte": "kerdanety@gmail.com",
+          "href": "mailto:kerdanety@gmail.com"
         },
         {
           "texte": " ou ouvre un ticket sur le dépôt GitHub."
@@ -121,8 +117,7 @@
           "texte": "Ce site est soumis au droit français. En cas de litige, les tribunaux de "
         },
         {
-          "texte": "[ville du tribunal compétent]",
-          "aTrouver": true
+          "texte": "Nanterre"
         },
         {
           "texte": " sont compétents, sauf disposition légale contraire."

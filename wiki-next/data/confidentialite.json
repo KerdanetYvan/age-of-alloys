@@ -20,8 +20,8 @@
           "texte": "Yvan Kerdanet, joignable à "
         },
         {
-          "texte": "[adresse e-mail de contact]",
-          "aTrouver": true
+          "texte": "kerdanety@gmail.com",
+          "href": "mailto:kerdanety@gmail.com"
         },
         {
           "texte": "."
@@ -142,8 +142,7 @@
           "texte": "Tes données ne sont ni vendues ni cédées. Elles sont accessibles à l'hébergeur ("
         },
         {
-          "texte": "[nom de l'hébergeur]",
-          "aTrouver": true
+          "texte": "Vercel"
         },
         {
           "texte": ") et à "
@@ -164,8 +163,8 @@
           "texte": "Tu peux demander l'accès, la rectification, l'effacement, la limitation ou la portabilité de tes données, et t'opposer à leur traitement, en écrivant à "
         },
         {
-          "texte": "[adresse e-mail de contact]",
-          "aTrouver": true
+          "texte": "kerdanety@gmail.com",
+          "href": "mailto:kerdanety@gmail.com"
         },
         {
           "texte": ". Tu peux aussi saisir la CNIL (cnil.fr)."

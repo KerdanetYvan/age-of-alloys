@@ -35,14 +35,7 @@
             ],
             [
               {
-                "texte": "Mesure d'audience : "
-              },
-              {
-                "texte": "[outil utilisé, ou « aucune »]",
-                "aTrouver": true
-              },
-              {
-                "texte": "."
+                "texte": "Mesure d'audience : aucune."
               }
             ]
           ]
@@ -51,11 +44,7 @@
           "titre": "Cookies et stockage local",
           "texte": [
             {
-              "texte": "Le wiki ne dépose aucun cookie publicitaire. Tes préférences sont enregistrées dans le stockage local de ton navigateur, que tu peux vider à tout moment. "
-            },
-            {
-              "texte": "[Cookies éventuels de l'outil de mesure d'audience, à confirmer.]",
-              "aTrouver": true
+              "texte": "Le wiki ne dépose aucun cookie. Tes préférences sont enregistrées dans le stockage local de ton navigateur, que tu peux vider à tout moment."
             }
           ]
         },
@@ -82,14 +71,7 @@
           "titre": "Finalités et base légale",
           "texte": [
             {
-              "texte": "Ces données servent à faire fonctionner le site, à le sécuriser et à mesurer sa fréquentation. Base légale : "
-            },
-            {
-              "texte": "[intérêt légitime ou consentement]",
-              "aTrouver": true
-            },
-            {
-              "texte": "."
+              "texte": "Ces données servent à faire fonctionner le site et à le sécuriser. Base légale : l'intérêt légitime de l'éditeur à assurer le fonctionnement et la sécurité du site. Les préférences locales sont nécessaires à l'affichage que tu as choisi et ne demandent pas de consentement."
             }
           ]
         },
@@ -98,26 +80,7 @@
           "lignes": [
             [
               {
-                "texte": "Journaux de l'hébergeur : "
-              },
-              {
-                "texte": "[durée]",
-                "aTrouver": true
-              },
-              {
-                "texte": "."
-              }
-            ],
-            [
-              {
-                "texte": "Mesure d'audience : "
-              },
-              {
-                "texte": "[durée]",
-                "aTrouver": true
-              },
-              {
-                "texte": "."
+                "texte": "Journaux de l'hébergeur : durée fixée par l'hébergeur selon son offre, sans conservation de notre part."
               }
             ],
             [
@@ -131,20 +94,7 @@
           "titre": "Destinataires",
           "texte": [
             {
-              "texte": "Tes données ne sont ni vendues ni cédées. Elles sont accessibles à l'hébergeur ("
-            },
-            {
-              "texte": "Vercel"
-            },
-            {
-              "texte": ") et à "
-            },
-            {
-              "texte": "[autres sous-traitants éventuels]",
-              "aTrouver": true
-            },
-            {
-              "texte": "."
+              "texte": "Tes données ne sont ni vendues ni cédées. Elles ne sont accessibles qu'à l'hébergeur (Vercel)."
             }
           ]
         },

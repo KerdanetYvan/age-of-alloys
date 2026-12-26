@@ -21,7 +21,7 @@ export default function MenuDeroulant({ liens, surChoix }: { liens: LienMenu[], 
             <LienVersion
               href={lien.href}
               onClick={surChoix}
-              className="block whitespace-nowrap rounded-lg px-3 py-2.25 text-[17px] font-semibold leading-[27px] text-texte hover:bg-chaleur-5 hover:text-contour focus-visible:bg-chaleur-5 focus-visible:text-contour"
+              className="block whitespace-nowrap rounded-lg px-3 py-2.25 text-[17px] font-semibold leading-[27px] text-texte hover:bg-chaleur-5 hover:text-encre focus-visible:bg-chaleur-5 focus-visible:text-encre"
             >
               {lien.label}
             </LienVersion>

@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import type { SectionFaq } from "@/lib/types";
 import QuestionRessource from "./QuestionRessource";
 import TitreDeSection from "./TitreDeSection";
+import IconeMasque from "./IconeMasque";
 
 // "Où" and "ou" must find each other: no accents, no case.
 const simplifier = (texte: string) => texte.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -24,7 +24,7 @@ export default function ListeFaq({ sections }: { sections: SectionFaq[] }) {
   return (
     <>
       <label className="flex h-11.25 w-full max-w-130 items-center gap-2.5 rounded-[10px] border-[1.5px] border-contour bg-surface py-2.5 pl-4 pr-3.5">
-        <Image src="/images/icones/loupe.svg" alt="" width={18} height={18} unoptimized />
+        <IconeMasque src="/images/icones/loupe.svg" taille={18} couleur="bg-texte-attenue" />
         <input
           type="search"
           value={recherche}

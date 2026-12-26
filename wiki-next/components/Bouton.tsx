@@ -7,7 +7,7 @@ export default function Bouton({ kind = "primary", label }: { kind?: "primary" |
       className={`flex items-center justify-center rounded-[2px] px-[22px] py-3 text-[17px] font-semibold leading-[27px] ${
         isSecondary
           ? "border border-cuivre text-cuivre"
-          : "bg-braise text-contour"
+          : "bg-braise text-encre"
       }`}
     >
       {label}

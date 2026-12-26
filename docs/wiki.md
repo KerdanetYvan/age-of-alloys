@@ -98,3 +98,10 @@ Limites :
 - on compare des identifiants, pas leur contenu (noms, valeurs, versions) ;
 - les succès ne sont pas dans les données du wiki, donc pas comparés ;
 - aucune de ces commandes ne tourne dans la CI pour l'instant : la tâche du wiki ne démarre que si `wiki-next/` change, donc elle ne verrait pas un objet ajouté seulement côté mod.
+
+## Les thèmes clair et sombre (wiki-next)
+
+- **Les couleurs sont des jetons** déclarés une seule fois dans `wiki-next/app/globals.css` (`@theme`, valeurs du thème clair). Le thème sombre redéfinit les valeurs de ces mêmes jetons dans le bloc `:root[data-theme="sombre"]` : les composants n'écrivent donc jamais de couleur en dur et ne connaissent pas le thème. Pour ajouter une couleur, on ajoute un jeton aux deux endroits.
+- **Quatre jetons ne suivent pas le sens habituel**, parce qu'une couleur ne peut pas servir à la fois d'encre et de contour : `contour` (contour des autocollants, clair en sombre), `ombre` (leur ombre portée), `encre` (texte foncé sur fond jaune ou orange, et fonds foncés, identique dans les deux thèmes) et `papier` (texte clair sur fond foncé, identique dans les deux thèmes).
+- **Les icônes d'une seule couleur** passent par `components/IconeMasque.tsx` (le fichier SVG donne la forme, un jeton donne la couleur). Les illustrations en couleurs restent des images.
+- **Le choix du lecteur** (`clair`, `sombre`, `auto`, par défaut `auto` : le thème du système) est dans `localStorage` (`aoa-theme`, `lib/themeChoisi.ts`). Le thème affiché est l'attribut `data-theme="sombre"` de `<html>`, posé avant le premier affichage par le script du `<head>` de `app/layout.tsx` (`lib/scriptTheme.ts`) pour éviter un flash.

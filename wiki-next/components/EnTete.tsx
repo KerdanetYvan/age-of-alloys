@@ -132,19 +132,19 @@ export default function EnTete({ courant, versions, compact = false }: { courant
             {/* Banner texts: they stay in place and simply fade out. */}
             {!compact && (<>
             <h1
-              className="absolute left-20 top-37 font-titre text-[104px] font-bold leading-24 tracking-[0.01em] text-fond"
+              className="absolute left-20 top-37 font-titre text-[104px] font-bold leading-24 tracking-[0.01em] text-papier"
               style={{ opacity: "var(--texte-opacite)" }}
             >
               AGE OF ALLOYS
             </h1>
             <p
-              className="absolute left-20 top-65.5 font-titre text-[28px] font-semibold leading-8 text-fond"
+              className="absolute left-20 top-65.5 font-titre text-[28px] font-semibold leading-8 text-papier"
               style={{ opacity: "var(--texte-opacite)" }}
             >
               The best of <span className="text-chaleur-5">every metal</span>
             </p>
             <p
-              className="absolute left-20 top-78 w-188 text-fond"
+              className="absolute left-20 top-78 w-188 text-papier"
               style={{ opacity: "var(--texte-opacite)" }}
             >
               Quatre nouveaux métaux, une fonderie et des alliages qui changent ta

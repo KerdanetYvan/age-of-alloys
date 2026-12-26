@@ -7,7 +7,7 @@ function Slot({ image, nombre }: CaseRecette) {
     <div className="relative flex size-10 shrink-0 items-center justify-center border border-trait bg-fond">
       {image && <Image src={image} alt="" width={32} height={32} unoptimized className="size-8 [image-rendering:pixelated]" />}
       {nombre !== undefined && nombre > 1 && (
-        <span className="absolute bottom-0 right-0.5 text-[14px] leading-[22px] [text-shadow:1px_1px_0_#fffaf2]">{nombre}</span>
+        <span className="absolute bottom-0 right-0.5 text-[14px] leading-[22px] [text-shadow:1px_1px_0_var(--color-surface)]">{nombre}</span>
       )}
     </div>
   );

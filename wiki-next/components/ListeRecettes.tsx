@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { typesRecettes } from "@/lib/typesRecettes";
 import type { GroupeRecette as Carte } from "@/lib/types";
@@ -8,6 +7,7 @@ import CarteRecette from "./CarteRecette";
 import FiltreTypes from "./FiltreTypes";
 import ModaleRecette from "./ModaleRecette";
 import Pagination from "./Pagination";
+import IconeMasque from "./IconeMasque";
 
 const PAR_PAGE = 12;
 
@@ -43,7 +43,7 @@ export default function ListeRecettes({ cartes }: { cartes: Carte[] }) {
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
           <label className="flex h-11.5 min-w-0 flex-1 items-center gap-2.5 rounded-[10px] border-[1.5px] border-contour bg-surface py-2.5 pl-4 pr-3.5">
-            <Image src="/images/icones/loupe.svg" alt="" width={18} height={18} unoptimized />
+            <IconeMasque src="/images/icones/loupe.svg" taille={18} couleur="bg-texte-attenue" />
             <input
               type="search"
               value={recherche}

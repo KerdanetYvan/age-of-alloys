@@ -11,7 +11,10 @@
   --color-cuivre: #9a5a1f;
   --color-braise: #b8430b;
 
-  --color-contour: #2b2625;
+  --color-contour: #2b2625; /* outline of the stickers: light in the dark theme */
+  --color-ombre: #2b2625; /* shadow of the stickers */
+  --color-encre: #2b2625; /* dark ink and dark fills: the same in both themes */
+  --color-papier: #f5efe6; /* light text on a dark fill: the same in both themes */
   --color-blanc: #ffffff;
 
   --color-chaleur-1: #948a83;
@@ -44,12 +47,38 @@
   --color-duralumin: #6f8fb3;
   --color-acier: #948a83;
 
-  --shadow-autocollant: 6px 6px 0 0 var(--color-contour);
-  --shadow-autocollant-petit: 3px 3px 0 0 var(--color-contour);
+  --shadow-autocollant: 6px 6px 0 0 var(--color-ombre);
+  --shadow-autocollant-petit: 3px 3px 0 0 var(--color-ombre);
 
   --font-titre: var(--font-barlow-condensed), sans-serif;
   --font-corps: var(--font-ibm-plex-sans), sans-serif;
   --font-rustre: var(--font-rokkitt), serif;
+}
+
+/* Dark theme. The values of the tokens change; the names stay, so the components do not know the theme.
+   The base colors come from the dark frames of the Figma file; the others (state colors and notes) are derived from
+   them. The attribute is set before the first paint (see layout.tsx) and by lib/themeChoisi.ts. */
+:root[data-theme="sombre"] {
+  color-scheme: dark;
+
+  --color-fond: #1c1a19;
+  --color-surface: #262321;
+  --color-texte: #e8e1d8;
+  --color-texte-attenue: #a39a90;
+  --color-trait: #3a3532;
+
+  --color-cuivre: #c8803c;
+  --color-braise: #e8631f;
+
+  --color-contour: #f5efe6;
+  --color-ombre: #0d0c0b;
+
+  --color-autorise: #6dbb85;
+  --color-autorise-fond: #1f3326;
+  --color-interdit: #ec7f74;
+  --color-interdit-fond: #3b201d;
+  --color-encart-beta-fond: #272a36;
+  --color-encart-info-fond: #30251b;
 }
 
 body {

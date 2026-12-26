@@ -36,7 +36,7 @@ function Case({ image, nombre, x, y }: CaseRecette & { x: number, y: number }) {
     <div className="absolute size-8" style={{ left: x, top: y }}>
       <Image src={image} alt="" width={32} height={32} unoptimized className="size-8 [image-rendering:pixelated]" />
       {nombre !== undefined && (
-        <span className="absolute left-0 top-4.75 w-8 text-right text-[14px] leading-[22px] [text-shadow:1px_1px_0_#fffaf2]">{nombre}</span>
+        <span className="absolute left-0 top-4.75 w-8 text-right text-[14px] leading-[22px] [text-shadow:1px_1px_0_var(--color-surface)]">{nombre}</span>
       )}
     </div>
   );

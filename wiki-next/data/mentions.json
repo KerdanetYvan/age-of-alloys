@@ -1,0 +1,133 @@
+{
+  "titre": "Mentions légales",
+  "intro": [
+    {
+      "texte": "Qui édite ce wiki, qui l'héberge, et à qui s'adresser."
+    }
+  ],
+  "sections": [
+    {
+      "titre": "Éditeur du site",
+      "texte": [
+        {
+          "texte": "Le wiki d'Age of Alloys est édité par Yvan Kerdanet."
+        }
+      ],
+      "lignes": [
+        [
+          {
+            "texte": "Statut : "
+          },
+          {
+            "texte": "[particulier ou entreprise]",
+            "aTrouver": true
+          }
+        ],
+        [
+          {
+            "texte": "Adresse : "
+          },
+          {
+            "texte": "[adresse postale de l'éditeur]",
+            "aTrouver": true
+          }
+        ],
+        [
+          {
+            "texte": "E-mail : "
+          },
+          {
+            "texte": "[adresse e-mail de contact]",
+            "aTrouver": true
+          }
+        ]
+      ]
+    },
+    {
+      "titre": "Directeur de la publication",
+      "texte": [
+        {
+          "texte": "Yvan Kerdanet."
+        }
+      ]
+    },
+    {
+      "titre": "Hébergement",
+      "lignes": [
+        [
+          {
+            "texte": "Hébergeur : "
+          },
+          {
+            "texte": "[nom de l'hébergeur]",
+            "aTrouver": true
+          }
+        ],
+        [
+          {
+            "texte": "Adresse : "
+          },
+          {
+            "texte": "[adresse de l'hébergeur]",
+            "aTrouver": true
+          }
+        ],
+        [
+          {
+            "texte": "Site : "
+          },
+          {
+            "texte": "[URL de l'hébergeur]",
+            "aTrouver": true
+          }
+        ]
+      ]
+    },
+    {
+      "titre": "Propriété intellectuelle",
+      "texte": [
+        {
+          "texte": "Le mod Age of Alloys, ses textures originales et ce wiki sont protégés par la licence décrite sur la page Crédits et licence. Toute réutilisation en dehors de ce cadre demande l'accord de l'auteur."
+        }
+      ]
+    },
+    {
+      "titre": "Minecraft et Mojang",
+      "texte": [
+        {
+          "texte": "Certaines textures dérivent de celles de Minecraft, propriété de Mojang et Microsoft, et les recettes du wiki montrent des textures du jeu. Age of Alloys est un produit non officiel : il n'est ni approuvé par Mojang ou Microsoft, ni associé à eux."
+        }
+      ]
+    },
+    {
+      "titre": "Signalement et contact",
+      "texte": [
+        {
+          "texte": "Pour signaler une erreur, un contenu ou une demande de retrait, écris à "
+        },
+        {
+          "texte": "[adresse e-mail de contact]",
+          "aTrouver": true
+        },
+        {
+          "texte": " ou ouvre un ticket sur le dépôt GitHub."
+        }
+      ]
+    },
+    {
+      "titre": "Droit applicable",
+      "texte": [
+        {
+          "texte": "Ce site est soumis au droit français. En cas de litige, les tribunaux de "
+        },
+        {
+          "texte": "[ville du tribunal compétent]",
+          "aTrouver": true
+        },
+        {
+          "texte": " sont compétents, sauf disposition légale contraire."
+        }
+      ]
+    }
+  ]
+}

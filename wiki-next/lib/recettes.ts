@@ -46,12 +46,9 @@ function lien(r: Recipe): CarteRecette["lien"] {
   return { texte: "Objets et armures", href: "/contenu/objets" };
 }
 
-// Items the wiki does not show on its own (a secret of the mod): their recipes are left out.
-const secrets = ["purified_coal"];
-
 // Every recipe of the version as a card, with what its modal shows.
 function getCartesRecettes(version: string): CarteRecette[] {
-  return getRecipes(version).filter((r) => !secrets.includes(r.result)).map((r) => {
+  return getRecipes(version).map((r) => {
     const nomType = typesRecettes.find((t) => t.id === r.kind)?.nom ?? r.kind;
     const resume = r.kind === "foundry" ? `Chaleur ${r.heat} · ${secondes(r.time ?? 0)}`
       : r.kind === "smelting" || r.kind === "blasting" ? `Cuisson · ${secondes(r.time ?? 0)}`

@@ -1,0 +1,61 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef } from "react";
+import type { CarteRecette } from "@/lib/types";
+import BadgeType from "./BadgeType";
+import FenetreRecette from "./FenetreRecette";
+import LienVersion from "./LienVersion";
+
+// The detail of a recipe in a native <dialog>: Escape, the cross and a click on the veil close it.
+export default function ModaleRecette({ carte, onFermer }: { carte: CarteRecette, onFermer: () => void }) {
+  const dialogue = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    dialogue.current?.showModal();
+  }, []);
+
+  return (
+    <dialog
+      ref={dialogue}
+      onClose={onFermer}
+      onClick={(e) => { if (e.target === dialogue.current) dialogue.current?.close(); }}
+      aria-labelledby="titre-modale"
+      className="m-auto max-h-[calc(100dvh-2rem)] w-200 max-w-[calc(100vw-2rem)] overflow-auto rounded-2xl border-3 border-contour bg-surface p-0 text-texte shadow-autocollant backdrop:bg-contour/50"
+    >
+      <div className="flex items-center gap-4 py-5 pl-5 pr-4 sm:pl-7 sm:pr-6">
+        <Image src={carte.image} alt="" width={56} height={56} unoptimized className="size-14 shrink-0 [image-rendering:pixelated]" />
+        <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
+          <h2 id="titre-modale" className="font-titre text-[28px] font-semibold leading-8">{carte.nom}</h2>
+          <BadgeType kind={carte.kind} nom={carte.nomType} />
+        </div>
+        <button
+          type="button"
+          aria-label="Fermer"
+          onClick={() => dialogue.current?.close()}
+          className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-[10px] border-2 border-contour text-[17px] font-semibold hover:bg-fond"
+        >
+          ✕
+        </button>
+      </div>
+      <div className="h-0.5 bg-trait" />
+      <div className="flex flex-col gap-8 p-5 sm:p-7 md:flex-row md:items-start">
+        <FenetreRecette carte={carte} />
+        <div className="flex min-w-0 flex-1 flex-col gap-3.5">
+          {carte.details.map((detail) => (
+            <div key={detail.nom} className="flex items-center gap-4 border-b border-trait pb-2.5">
+              <p className="w-32.5 shrink-0 text-[14px] leading-[22px] text-texte-attenue">{detail.nom}</p>
+              <p className="min-w-0 flex-1 text-[17px] font-semibold leading-[27px]">{detail.valeur}</p>
+            </div>
+          ))}
+          {carte.note && <p className="text-[14px] leading-[22px] text-texte-attenue">{carte.note}</p>}
+          {carte.lien && (
+            <LienVersion href={carte.lien.href} className="w-full text-right text-[17px] font-semibold leading-[27px] text-cuivre hover:underline">
+              {carte.lien.texte} →
+            </LienVersion>
+          )}
+        </div>
+      </div>
+    </dialog>
+  );
+}

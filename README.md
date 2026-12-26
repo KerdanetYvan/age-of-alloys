@@ -84,7 +84,7 @@ A port to NeoForge and newer Minecraft versions is planned for later.
 
 ## Documentation
 
-- [Wiki](https://kerdanetyvan.github.io/age-of-alloys/en/) (recipes, ores, alloys)
+- [Wiki](https://age-of-alloys.soblitow.com/) (recipes, ores, alloys)
 - [Roadmap](ROADMAP.md) (French)
 - [Changelog](CHANGELOG.md)
 - [Contributing](CONTRIBUTING.md) (French)

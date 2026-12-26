@@ -84,7 +84,7 @@ Un portage vers NeoForge et des versions plus récentes est envisagé plus tard.
 
 ## Documentation
 
-- [Wiki](https://kerdanetyvan.github.io/age-of-alloys/) (recettes, minerais, alliages)
+- [Wiki](https://age-of-alloys.soblitow.com/) (recettes, minerais, alliages)
 - [Roadmap](ROADMAP.md)
 - [Changelog](CHANGELOG.md)
 - [Contribuer](CONTRIBUTING.md)

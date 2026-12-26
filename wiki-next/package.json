@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "glossaire": "node scripts/generer-glossaire.mjs"
+    "glossaire": "node scripts/generer-glossaire.mjs",
+    "identifiants": "node scripts/verifier-identifiants.mjs",
+    "fuite": "node scripts/verifier-fuite.mjs"
   },
   "dependencies": {
     "next": "16.5.2",

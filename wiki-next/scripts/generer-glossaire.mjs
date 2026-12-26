@@ -11,7 +11,8 @@ const existant = JSON.parse(readFileSync(sortie, "utf-8"));
 
 const noms = new Map();
 for (const [fichier, prefixe] of [["items", "item"], ["blocks", "block"]]) {
-  for (const { id, name } of lire(`../data/${fichier}.json`)) {
+  for (const { id, name, secret } of lire(`../data/${fichier}.json`)) {
+    if (secret) continue; // a secret never leaves the site, so it is not sent to the translation service
     const en = enUs[`${prefixe}.ageofalloys.${id}`];
     if (!en) throw new Error(`Nom anglais introuvable pour ${prefixe} ${id}`);
     if (noms.has(name) && noms.get(name) !== en) throw new Error(`Deux noms anglais pour "${name}"`);

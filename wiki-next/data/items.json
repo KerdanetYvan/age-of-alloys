@@ -238,5 +238,33 @@
     "name": "Modèle de forge : amélioration en duralumin",
     "since": "0.5.0",
     "image": "/images/items/duralumin_upgrade_smithing_template.png"
+  },
+  {
+    "id": "tinfoil_helmet",
+    "name": "Chapeau en papier alu",
+    "since": "0.5.0",
+    "image": "",
+    "secret": true
+  },
+  {
+    "id": "tinfoil_chestplate",
+    "name": "Plastron en papier alu",
+    "since": "0.5.0",
+    "image": "",
+    "secret": true
+  },
+  {
+    "id": "tinfoil_leggings",
+    "name": "Jambières en papier alu",
+    "since": "0.5.0",
+    "image": "",
+    "secret": true
+  },
+  {
+    "id": "tinfoil_boots",
+    "name": "Bottes en papier alu",
+    "since": "0.5.0",
+    "image": "",
+    "secret": true
   }
 ]

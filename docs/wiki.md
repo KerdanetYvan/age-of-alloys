@@ -70,3 +70,31 @@ La page Recettes montre les interfaces du jeu (grille de l'établi, écran de la
 - Les blocs (briques de pierre, pierre lisse, bloc de charbon, fonderie, minerais) sont affichés en cube comme dans l'inventaire : `java wiki/_tools/BlockIcons.java <client-extra.jar> src/main/resources/assets/ageofalloys/textures wiki/assets/items` les redessine à partir des textures de leurs faces (à relancer si une texture change).
 - `wiki/assets/gui/` : les images d'interface (écran de la fonderie du mod, établi de Minecraft), découpées et agrandies en CSS.
 - Origine des images : les textures du mod viennent de `src/main/resources/assets/ageofalloys/textures/` ; celles de Minecraft (bâton, lingots de cuivre et de fer, charbon, seau, briques de pierre, établi, etc.) sont extraites du jeu (`client-extra.jar`) et appartiennent à Mojang/Microsoft. Le pied de page précise que le site n'est pas officiel.
+
+## Vérifier les identifiants et les secrets (wiki-next)
+
+Deux commandes, à lancer dans `wiki-next/`, protègent les données du nouveau wiki. Le ticket #253 réécrira le reste de cette page pour `wiki-next` ; cette section est volontairement autonome.
+
+**`npm run identifiants`** compare les `id` des JSON de `wiki-next/data/` avec ceux du mod et signale, par sujet, ce qui manque dans le wiki, ce qui est en trop, et les identifiants en double. Elle sort avec le code 1 s'il y a un écart.
+
+| Sujet | Source côté mod | Fichier du wiki |
+|---|---|---|
+| Objets | clés `item.ageofalloys.<id>` de `en_us.json` | `items.json` |
+| Blocs | clés `block.ageofalloys.<id>` de `en_us.json` | `blocks.json` |
+| Recettes | fichiers générés de `src/generated/resources/data/ageofalloys/recipes/` (`alloying/x` devient `x_alloying`) | `recipes.json` |
+| Minerais | `worldgen/placed_feature/ore_<id>` généré | `ores.json` |
+| Alliages | entrées `ALLOY` de `Metal.java` | `alloys.json` |
+
+Un même identifiant peut apparaître plusieurs fois **si les versions ne se chevauchent pas** (une recette qui change entre deux versions : `since` et `until`). Les données générées doivent être à jour (`./gradlew runData`) avant de lancer la commande.
+
+**Les secrets du mod** (les armures `tinfoil_*`) sont déclarés dans les JSON avec `"secret": true`, sans image : la commande sait ainsi qu'ils existent, et `lib/donnees.ts` les retire dès le chargement, donc aucune page ne peut les afficher (une recette qui en cite un est retirée aussi). Le générateur de glossaire les ignore pour qu'ils ne partent pas chez le service de traduction.
+
+**`npm run fuite`**, à lancer **après `npm run build`**, cherche les identifiants et les noms des entrées secrètes dans les pages construites (`.next/server/app`), les scripts envoyés au navigateur (`.next/static`) et `public/`, noms de fichiers compris. Elle sort avec le code 1 si elle en trouve un. Le code serveur (`.next/server/chunks`) n'est pas inspecté : les fichiers de données y sont embarqués, secrets compris, mais ce code ne sort jamais du serveur.
+
+Quand les lancer : avant une PR qui ajoute ou renomme du contenu, et avant une release.
+
+Limites :
+- pour les objets et les blocs, la source est `en_us.json`, écrit à la main : un objet enregistré sans entrée de texte échapperait au contrôle ;
+- on compare des identifiants, pas leur contenu (noms, valeurs, versions) ;
+- les succès ne sont pas dans les données du wiki, donc pas comparés ;
+- aucune de ces commandes ne tourne dans la CI pour l'instant : la tâche du wiki ne démarre que si `wiki-next/` change, donc elle ne verrait pas un objet ajouté seulement côté mod.

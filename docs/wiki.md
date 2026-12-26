@@ -1,79 +1,60 @@
 # Le wiki : organisation et nouvelle version
 
-Le wiki (GitHub Pages) est dans `wiki/` et se construit avec Jekyll (`.github/workflows/pages.yml`). Il est organisé **par version du mod** : un jeu de pages par version, en français et en anglais.
+Le wiki est dans `wiki-next/` (Next.js, déployé sur Vercel). Ses contenus sont des **données JSON** dans `wiki-next/data/`, lues par `lib/donnees.ts`. Il n'y a plus un jeu de pages par version : une seule page affiche, pour la version choisie, les entrées qui existent à ce moment-là.
 
-| | Français | Anglais |
-|---|---|---|
-| Accueil du site | `/` | `/en/` |
-| Une version | `/v0.3.0/...` | `/en/v0.3.0/...` |
-| Historique (toutes les versions) | `/historique/` | `/en/history/` |
+## Les données
 
-`/` et `/en/` redirigent vers la version marquée `latest`.
+| Fichier | Contenu |
+|---|---|
+| `items.json`, `blocks.json`, `ores.json`, `alloys.json` | Les objets, blocs, minerais et alliages du mod. L'`id` est celui du mod. |
+| `recipes.json` | Les recettes (établi, fonte, fonderie, forge). |
+| `changelog.json` | Les versions, de la plus récente à la plus ancienne, avec leurs nouveautés (`added`, `changed`, `fixed`, `removed`). |
+| `fonderie.json`, `fuels.json`, `materiaux.json`, `objets.json`, `vanilla.json`, `references.json` | Les valeurs et textes des pages de contenu. |
+| `demarrer.json`, `faq.json`, `credits.json`, `mentions.json`, `confidentialite.json` | Les pages de démarrage, de ressources et légales (sans version). |
+| `glossaire.json` | Le glossaire du service de traduction, **généré** (`npm run glossaire`), à ne pas éditer à la main. Voir `docs/traduction.md`. |
 
-## Les pages d'une version
+Les types sont dans `wiki-next/lib/types.ts`. Les textes sont en français (la traduction est faite dans le navigateur). Les images sont dans `wiki-next/public/images/` : le site ne peut pas lire le reste du dépôt.
 
-Menu : Accueil, Comment jouer, Minerais, Fonderie, Objets, Recettes, Historique.
+## Les versions : `since` et `until`
 
-| `key` | FR | EN | Contenu |
-|---|---|---|---|
-| `home` | `index.md` | `index.md` | Introduction, état du mod, **news de la version**, installation, plan du wiki |
-| `howto` | `comment-jouer.md` | `how-to-play.md` | Premiers pas en survie |
-| `ores` | `minerais.md` | `ores.md` | Où creuser |
-| `foundry` | `fonderie.md` | `foundry.md` | Fonctionnement et chaleur |
-| `items` | `objets.md` | `items.md` | Catalogue et tableaux comparatifs |
-| `recipes` | `recettes.md` | `recipes.md` | Toutes les recettes |
-| `bronze`, `duralumin`, `steel` | `bronze.md`... | `bronze.md`... | Fiches des alliages, rattachées au menu « Objets » (`nav: items`) |
+Chaque entrée porte `since` (la première version où elle existe) et, si elle disparaît ou change, `until` (la dernière version où elle existe, incluse). `lib/donnees.ts` ne garde que les entrées qui existent dans la version affichée.
 
-L'**Historique** n'a pas de version : une seule page par langue, à la racine (`wiki/historique.md`, `wiki/en/history.md`).
-
-## Fichiers
-
-- `wiki/_data/versions.yml` : la liste des versions, celle qui est `latest` et celle qui est en préparation (`dev`).
-- `wiki/_data/news.yml` : les news de chaque version (FR et EN), lignes courtes écrites pour les joueurs, rangées en `added`, `changed`, `fixed`. Elles s'affichent sur l'accueil de la version et dans l'historique. Le détail reste dans `CHANGELOG.md`.
-- `wiki/_data/nav.yml` : le menu (une fois par langue). Les adresses y sont relatives à la version.
-- `wiki/_layouts/default.html` : la mise en page, le sélecteur de version, les bandeaux « ancienne version » et « en préparation ».
-- `wiki/_includes/news.html` : la liste de news d'une version.
-
-Chaque page porte dans son en-tête : `version` (ex. `v0.3.0`, absent pour l'historique), `key` (identifiant de la page, le même dans toutes les versions et les deux langues), `permalink`, `alt` (la même page dans l'autre langue), `lang`, et `nav` si la page doit surligner un autre élément du menu. Le sélecteur utilise `key` pour garder la même page en changeant de version ; si la page n'existe pas dans l'autre version, il mène à l'accueil de cette version.
+- Un nouvel objet, une nouvelle recette : une entrée avec `since` = la version en préparation.
+- Un changement de comportement (une recette qui change de forme, une durée qui change) : on **ferme** l'ancienne entrée avec `until` = la dernière version où elle valait, et on **ouvre** une nouvelle entrée avec `since` = la version en préparation. Un même `id` peut donc exister deux fois, à condition que les versions ne se chevauchent pas (`npm run identifiants` le vérifie).
+- Les valeurs qui varient dans une entrée (durées de fonderie par exemple) sont des listes de périodes (`Versionne`, `Periode` dans `lib/types.ts`).
 
 ## Cycle de vie d'une version
 
-**Une version publiée est figée.** Ses pages décrivent le jeu tel qu'il est sorti : on n'y change que les fautes (frappe, lien cassé), jamais le contenu du jeu. Le site se publie à chaque fusion dans `main`, donc toute modification d'une version publiée est en ligne tout de suite.
+**Une version publiée est figée.** Ses données décrivent le jeu tel qu'il est sorti : on n'y change que les fautes (frappe, texte), jamais le contenu du jeu. Le site se déploie à chaque fusion dans `main` : une entrée modifiée à tort serait tout de suite fausse pour les joueurs de cette version.
 
-Le travail courant se fait sur la **version en préparation** (`dev: true` dans `versions.yml`) :
+Le travail courant se fait sur la **version en préparation** : l'entrée de `changelog.json` marquée `"dev": true` (en haut du fichier). Elle porte le badge « dev » dans le sélecteur et n'est pas la version « dernière » (celle de `/`).
 
-- Elle n'est pas dans le sélecteur de version, n'est pas `latest`, et ses pages affichent un bandeau « en préparation ». Elles restent accessibles par leur adresse.
-- Chaque ticket qui change le jeu met à jour ses pages **dans sa propre PR** (recette, chaleur, succès, objets...).
-- Les données qui changent d'une version à l'autre sont par version : `wiki/_data/recipes/<version>.yml` (point remplacé par un tiret bas : `v0_5_0.yml`). Chaque page de recettes ou d'alliage commence par `{% assign vk = page.version | replace: ".", "_" %}{% assign recipes = site.data.recipes[vk] %}`. La clé `alloys` du fichier liste les alliages dont les lingots (et les pièces) alternent dans les grilles.
-- Les fichiers `icons.yml`, `alloys.yml`, `ores.yml`, `traits.yml` sont communs : on n'y fait qu'ajouter.
+Chaque ticket qui change le jeu met à jour les données **dans sa propre PR** : les entrées concernées (`since` = la version en préparation) et une ligne dans `added`, `changed` ou `fixed` de l'entrée de cette version dans `changelog.json` (lignes courtes écrites pour les joueurs ; le détail reste dans `CHANGELOG.md`).
 
-### Ouvrir une version en préparation (juste après une release, exemple : v0.6.0)
+### Ouvrir une version en préparation (juste après une release, exemple : 0.6.0)
 
-1. Copier `wiki/v0.5.0/` vers `wiki/v0.6.0/` et `wiki/en/v0.5.0/` vers `wiki/en/v0.6.0/`, et `wiki/_data/recipes/v0_5_0.yml` vers `v0_6_0.yml`.
-2. Dans les pages copiées, remplacer `v0.5.0` par `v0.6.0` (`version`, `permalink`, `alt` et les liens internes).
-3. Dans `wiki/_data/versions.yml`, ajouter `- { id: v0.6.0, dev: true }` en haut.
-4. Vérifier le build, comme pour toute PR (`Build wiki`).
+1. Ajouter en haut de `wiki-next/data/changelog.json` une entrée `{ "version": "0.6.0", "dev": true, "added": [], "changed": [], "fixed": [] }`.
+2. Lancer `npm run identifiants` puis `npm run build` dans `wiki-next/` : il ne doit rien casser.
 
 ### Publier la version en préparation (à la release)
 
-1. Dans `wiki/_data/news.yml`, ajouter la version **en haut** (date, textes FR et EN), d'après la section du `CHANGELOG.md`.
-2. Dans `wiki/_data/versions.yml`, retirer `dev: true` de la version et déplacer `latest: true` dessus.
-3. Relire les pages une dernière fois, puis vérifier le build (`Build wiki`).
+1. Dans l'entrée de la version, retirer `"dev": true`, ajouter `"date"` (AAAA-MM-JJ) et relire `summary`, `added`, `changed`, `fixed` d'après la section du `CHANGELOG.md`.
+2. Relire les entrées marquées `since` de cette version, puis lancer `npm run identifiants` et `npm run build` (la CI fait `Build wiki-next`).
 
-## Les recettes en images
+## Ajouter ou changer du contenu
 
-La page Recettes montre les interfaces du jeu (grille de l'établi, écran de la fonderie) avec les icônes aux bonnes cases.
+1. Écrire l'entrée dans le bon fichier de `wiki-next/data/` (`id` identique à celui du mod, `since`, texte en français) ; si elle a une image, la mettre dans `wiki-next/public/images/`.
+2. Une recette générée par le mod (`./gradlew runData`) doit exister dans `recipes.json` avec le même `id` (`alloying/x` devient `x_alloying`).
+3. Si un nom de jeu change ou apparaît, relancer `npm run glossaire` (clé DeepL dans `wiki-next/.env`, jamais dans Git) et ne mettre dans le commit que le résultat voulu.
+4. Lancer `npm run identifiants`, puis `npm run build` et `npm run fuite`.
 
-- `wiki/_data/recipes/<version>.yml` : les recettes de la version, communes au français et à l'anglais (grille, ingrédients, quantités, chaleur). `A` dans une grille veut dire « un lingot d'alliage » : bronze, duralumin et acier alternent.
-- `wiki/_data/icons.yml` : pour chaque icône, le fichier de `wiki/assets/items/` et son nom en français et en anglais.
-- `wiki/_includes/` : `craft.html` (établi), `foundry.html` (fonderie), `smelt.html` (fonte), `slot.html` (une case).
-- Les blocs (briques de pierre, pierre lisse, bloc de charbon, fonderie, minerais) sont affichés en cube comme dans l'inventaire : `java wiki/_tools/BlockIcons.java <client-extra.jar> src/main/resources/assets/ageofalloys/textures wiki/assets/items` les redessine à partir des textures de leurs faces (à relancer si une texture change).
-- `wiki/assets/gui/` : les images d'interface (écran de la fonderie du mod, établi de Minecraft), découpées et agrandies en CSS.
-- Origine des images : les textures du mod viennent de `src/main/resources/assets/ageofalloys/textures/` ; celles de Minecraft (bâton, lingots de cuivre et de fer, charbon, seau, briques de pierre, établi, etc.) sont extraites du jeu (`client-extra.jar`) et appartiennent à Mojang/Microsoft. Le pied de page précise que le site n'est pas officiel.
+## L'ancien wiki Jekyll
+
+L'ancien wiki (`wiki/`, publié par `.github/workflows/pages.yml` sur GitHub Pages) est **gelé** : plus aucune modification, pas même des fautes. Il reste en ligne tant que `wiki-next` n'est pas déployé (ticket de déploiement Vercel) et que l'ancienne adresse n'a pas été remplacée dans les README. Il sera ensuite supprimé dans un ticket à part (`wiki/`, `pages.yml`, les cas `wiki/*` de `.github/scripts/detect-changes.sh`). Le skill `open-pr` vérifie que rien dans `wiki/` ne change.
 
 ## Vérifier les identifiants et les secrets (wiki-next)
 
-Deux commandes, à lancer dans `wiki-next/`, protègent les données du nouveau wiki. Le ticket #253 réécrira le reste de cette page pour `wiki-next` ; cette section est volontairement autonome.
+Deux commandes, à lancer dans `wiki-next/`, protègent les données du wiki.
 
 **`npm run identifiants`** compare les `id` des JSON de `wiki-next/data/` avec ceux du mod et signale, par sujet, ce qui manque dans le wiki, ce qui est en trop, et les identifiants en double. Elle sort avec le code 1 s'il y a un écart.
 

@@ -21,7 +21,7 @@ function Marqueur({ visible }: { visible: boolean }) {
   );
 }
 
-export default function Navigation({ courant, version, versions }: { courant: Onglet, version: string, versions: VersionRef[] }) {
+export default function Navigation({ courant, versions }: { courant: Onglet, versions: VersionRef[] }) {
   // A single variable for the whole header: opening a menu closes the others.
   const [menuOuvert, setMenuOuvert] = useState<MenuOuvert>(null);
   const racineRef = useRef<HTMLElement>(null);
@@ -81,7 +81,6 @@ export default function Navigation({ courant, version, versions }: { courant: On
         <div className="flex-1" />
 
         <SelecteurVersion
-          version={version}
           versions={versions}
           ouvert={menuOuvert === "version"}
           surChangement={(ouvert) => setMenuOuvert(ouvert ? "version" : null)}

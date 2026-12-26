@@ -4,15 +4,23 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
 import { useDeroulement } from "@/lib/useDeroulement";
-import { lienVersion, sansVersion } from "@/lib/versions";
+import { memoriserVersion } from "@/lib/versionChoisie";
+import { estSansVersion, lienVersion, sansVersion } from "@/lib/versions";
+import { useVersionPage } from "./LienVersion";
 import type { VersionRef } from "@/lib/types";
 import BadgeDeVersion from "./BadgeDeVersion";
 
 // Open or closed is decided by the header (only one menu can be open at a time).
-export default function SelecteurVersion({ version, versions, ouvert, surChangement }: { version: string, versions: VersionRef[], ouvert: boolean, surChangement: (ouvert: boolean) => void }) {
+export default function SelecteurVersion({ versions, ouvert, surChangement }: { versions: VersionRef[], ouvert: boolean, surChangement: (ouvert: boolean) => void }) {
   const listeRef = useRef<HTMLUListElement>(null);
   // The page we are on, without its version: the selector goes to the same page in the chosen version.
-  const page = sansVersion(usePathname());
+  // On a page without a version in its address the selector keeps the page: it only changes the version
+  // that the other pages will use.
+  const chemin = sansVersion(usePathname());
+  const libre = estSansVersion(chemin);
+  const page = chemin;
+  // The version shown follows the choice, also on a page without a version in its address.
+  const { version } = useVersionPage();
 
   // Opening animation: the list unrolls downward showing only the versions, then to the left
   // to reveal the badges (its right edge stays under the button).
@@ -53,27 +61,46 @@ export default function SelecteurVersion({ version, versions, ouvert, surChangem
             const courante = v.version === version;
             return (
               <li key={v.version} role="option" aria-selected={courante}>
-                <Link
-                  href={lienVersion(page, v.version, v.badges.includes("latest"))}
-                  onClick={() => surChangement(false)}
-                  className="flex items-center gap-2.5 whitespace-nowrap px-3.5 py-1.5 hover:bg-fond"
-                >
-                  <span className={`h-1.25 w-2.5 shrink-0 ${courante ? "bg-chaleur-3" : ""}`} aria-hidden="true" />
-                  <span data-version className={`shrink-0 text-[17px] leading-[27px] ${courante ? "font-semibold" : ""}`}>
-                    v{v.version}
-                  </span>
-                  {/* Only the most important badge keeps its text; the others are icons with a tooltip. */}
-                  <span className="ml-2 flex shrink-0 items-center gap-1.5">
-                    {v.badges.map((badge, index) => (
-                      <BadgeDeVersion key={badge} type={badge} compact={index > 0} />
-                    ))}
-                  </span>
-                </Link>
+                {libre ? (
+                  <button
+                    type="button"
+                    onClick={() => { memoriserVersion(v.version); surChangement(false); }}
+                    className="flex w-full cursor-pointer items-center gap-2.5 whitespace-nowrap px-3.5 py-1.5 text-left hover:bg-fond"
+                  >
+                    <LigneVersion v={v} courante={courante} />
+                  </button>
+                ) : (
+                  <Link
+                    href={lienVersion(page, v.version, v.badges.includes("latest"))}
+                    onClick={() => surChangement(false)}
+                    className="flex items-center gap-2.5 whitespace-nowrap px-3.5 py-1.5 hover:bg-fond"
+                  >
+                    <LigneVersion v={v} courante={courante} />
+                  </Link>
+                )}
               </li>
             );
           })}
         </ul>
       )}
     </div>
+  );
+}
+
+// What a row of the list shows: the mark of the current version, its number and its badges.
+function LigneVersion({ v, courante }: { v: VersionRef, courante: boolean }) {
+  return (
+    <>
+      <span className={`h-1.25 w-2.5 shrink-0 ${courante ? "bg-chaleur-3" : ""}`} aria-hidden="true" />
+      <span data-version className={`shrink-0 text-[17px] leading-[27px] ${courante ? "font-semibold" : ""}`}>
+        v{v.version}
+      </span>
+      {/* Only the most important badge keeps its text; the others are icons with a tooltip. */}
+      <span className="ml-2 flex shrink-0 items-center gap-1.5">
+        {v.badges.map((badge, index) => (
+          <BadgeDeVersion key={badge} type={badge} compact={index > 0} />
+        ))}
+      </span>
+    </>
   );
 }

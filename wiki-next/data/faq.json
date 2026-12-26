@@ -1,0 +1,80 @@
+{
+  "intro": "Les questions qui reviennent le plus souvent, et où trouver de l'aide quand la réponse n'y est pas.",
+  "sections": [
+    {
+      "titre": "Installer",
+      "questions": [
+        {
+          "question": "Comment installer le mod ?",
+          "reponse": "Le guide d'installation détaille chaque étape, que tu passes par Forge ou par CurseForge.",
+          "lien": {
+            "texte": "Voir l'installation",
+            "href": "/demarrer/installation"
+          }
+        },
+        {
+          "question": "Où télécharger le mod ?",
+          "reponse": "Sur CurseForge, ou sur la page des releases du dépôt GitHub.",
+          "lien": {
+            "texte": "Voir CurseForge",
+            "href": "https://www.curseforge.com/minecraft/mc-mods/age-of-alloys"
+          }
+        },
+        {
+          "question": "Quelles versions du jeu sont prises en charge ?",
+          "reponse": "Minecraft 1.20.1 avec Forge. Les autres versions et Fabric ne sont pas pris en charge."
+        }
+      ]
+    },
+    {
+      "titre": "Jouer",
+      "questions": [
+        {
+          "question": "Par où commencer ?",
+          "reponse": "Descends sous terre et cherche un métal rare : le guide Comment jouer te donne les premiers pas.",
+          "lien": {
+            "texte": "Voir Comment jouer",
+            "href": "/demarrer/comment-jouer"
+          }
+        },
+        {
+          "question": "Mon monde existant contient-il les nouveaux minerais ?",
+          "reponse": "Non, seulement dans les chunks créés avec le mod. Pars sur un nouveau monde ou explore une zone encore vierge."
+        },
+        {
+          "question": "Le mod est-il compatible avec d'autres mods ?",
+          "reponse": "Pas de compatibilité officielle pour l'instant : elle est prévue après la v1.0.0, selon les retours des joueurs."
+        }
+      ]
+    },
+    {
+      "titre": "Assistance",
+      "questions": [
+        {
+          "question": "Comment signaler un bug ?",
+          "reponse": "Ouvre un ticket sur le dépôt GitHub avec la version du mod et, si possible, le fichier latest.log.",
+          "lien": {
+            "texte": "Ouvrir un ticket",
+            "href": "https://github.com/KerdanetYvan/age-of-alloys/issues"
+          }
+        },
+        {
+          "question": "Puis-je intégrer le mod dans un modpack ?",
+          "reponse": "Oui, avec les versions publiées officiellement, à condition de citer l'auteur et de lier la page de téléchargement d'origine.",
+          "lien": {
+            "texte": "Crédits et licence",
+            "href": "/ressources/credits"
+          }
+        },
+        {
+          "question": "J'ai une idée, où la proposer ?",
+          "reponse": "Ouvre un ticket sur le dépôt GitHub : toutes les idées y sont suivies.",
+          "lien": {
+            "texte": "Proposer une idée",
+            "href": "https://github.com/KerdanetYvan/age-of-alloys/issues"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "intro": "Qui a fait Age of Alloys, ce que tu peux en faire, et ce qui appartient à d'autres.",
+  "mod": [
+    {
+      "texte": "Age of Alloys est conçu et développé par "
+    },
+    {
+      "texte": "Yvan Kerdanet",
+      "href": "https://kerdanetyvan.dev"
+    },
+    {
+      "texte": ". Le code est public sur "
+    },
+    {
+      "texte": "GitHub",
+      "href": "https://github.com/KerdanetYvan/age-of-alloys"
+    },
+    {
+      "texte": " et le mod est publié sur "
+    },
+    {
+      "texte": "CurseForge",
+      "href": "https://www.curseforge.com/minecraft/mc-mods/age-of-alloys"
+    },
+    {
+      "texte": "."
+    }
+  ],
+  "licence": "Age of Alloys est publié sous licence « tous droits réservés » : © 2026 Yvan Kerdanet. Le mod, ses textures, ses modèles, ses traductions et sa documentation restent la propriété de l'auteur.",
+  "permis": [
+    "Télécharger et jouer avec les versions publiées officiellement, à titre personnel.",
+    "Inclure les versions publiées officiellement dans un modpack, à condition de citer l'auteur et de lier la page de téléchargement d'origine.",
+    "Consulter le code source à titre pédagogique."
+  ],
+  "interdit": [
+    "Copier, modifier, redistribuer, vendre ou sous-licencier le mod ou l'un de ses éléments.",
+    "Créer une œuvre dérivée sans l'autorisation écrite de l'auteur."
+  ],
+  "lienLicence": {
+    "texte": "Le texte complet de la licence est dans le dépôt GitHub",
+    "href": "https://github.com/KerdanetYvan/age-of-alloys/blob/main/LICENSE"
+  },
+  "mojang": "Certaines textures dérivent de celles de Minecraft, propriété de Mojang et Microsoft, et les recettes du wiki montrent des textures du jeu. Age of Alloys est un produit non officiel : il n'est ni approuvé par Mojang ou Microsoft, ni associé à eux."
+}

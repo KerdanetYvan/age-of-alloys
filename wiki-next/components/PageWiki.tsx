@@ -13,9 +13,9 @@ export default function PageWiki({ courant, version, espace = "normal", children
   children: ReactNode,
 }) {
   return (
-    <FournisseurVersion version={version} derniere={version === getLatestPublished().version}>
+    <FournisseurVersion version={version} derniereVersion={getLatestPublished().version} connues={getVersionList().map((v) => v.version)}>
     <div className="bg-fond">
-      <EnTete compact courant={courant} version={version} versions={getVersionList()} />
+      <EnTete compact courant={courant} versions={getVersionList()} />
       <main
         className={`mx-auto flex w-full max-w-7xl flex-col px-5 pb-20 pt-10 sm:px-10 lg:px-20 lg:pb-24 lg:pt-16 ${
           espace === "large" ? "gap-16 lg:gap-22" : "gap-14"

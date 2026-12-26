@@ -86,7 +86,7 @@ function calculer(defilement: number): Record<string, string> {
 }
 
 // `compact`: the header of the inner pages, without the big banner (the menu and the small brand only).
-export default function EnTete({ courant, version, versions, compact = false }: { courant: Onglet, version: string, versions: VersionRef[], compact?: boolean }) {
+export default function EnTete({ courant, versions, compact = false }: { courant: Onglet, versions: VersionRef[], compact?: boolean }) {
   const racineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -125,7 +125,7 @@ export default function EnTete({ courant, version, versions, compact = false }: 
           </div>
         </div>
 
-        <Navigation courant={courant} version={version} versions={versions} />
+        <Navigation courant={courant} versions={versions} />
 
         <div className="pointer-events-none absolute inset-0">
           <div className="relative mx-auto h-full max-w-7xl">

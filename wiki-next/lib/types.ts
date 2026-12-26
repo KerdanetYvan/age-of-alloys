@@ -69,6 +69,45 @@ export type Ore = Skeleton & {
     size: number;
 }
 
+// A slot of a recipe window: the picture of the item and, when it matters, how many.
+export type CaseRecette = { image: string; nombre?: number };
+
+// What the window of the recipe shows (in the modal), by kind of recipe.
+export type FenetreRecette =
+    | { genre: "foundry"; ingredients: CaseRecette[]; combustible: CaseRecette; resultat: CaseRecette; chaleur: string }
+    | { genre: "crafting"; grille: string[]; resultat: CaseRecette }
+    | { genre: "cuisson"; entree: CaseRecette; resultat: CaseRecette }
+    | { genre: "smithing"; entrees: CaseRecette[]; resultat: CaseRecette };
+
+// A recipe ready to be shown: the card of the grid and the content of its modal. Built on the server.
+export type CarteRecette = {
+    id: string;
+    resultat: string; // the id of the item the recipe gives
+    kind: Recipe["kind"];
+    nomType: string;
+    nom: string;
+    image: string;
+    ingredients: { nom: string; image: string }[];
+    resume: string; // the last line of the card
+    legende: string; // "3 lingots de cuivre + ... donnent ..."
+    pied: string; // the line under the window ("Chaleur 1 · 10 s")
+    fenetre: FenetreRecette;
+    details: { nom: string; valeur: string }[];
+    note?: string;
+    lien?: { texte: string; href: string };
+};
+
+// All the ways to get one item, as one card of the grid. Its modal shows every way, one after the other.
+export type GroupeRecette = {
+    id: string;
+    nom: string;
+    image: string;
+    types: { kind: Recipe["kind"]; nomType: string }[]; // the distinct kinds of its recipes
+    ingredients: { nom: string; image: string }[]; // the distinct ingredients of all its recipes
+    resume: string; // the last line of the card
+    variantes: CarteRecette[];
+};
+
 // One trait of an alloy: the item that illustrates it, a title and a text.
 export type Trait = { icon: string; title: string; text: string };
 

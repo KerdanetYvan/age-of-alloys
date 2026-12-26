@@ -1,6 +1,8 @@
 import Image from "next/image";
 
-export type CaseRecette = { image: string; nombre?: number };
+import type { CaseRecette } from "@/lib/types";
+
+export type { CaseRecette };
 
 // The window of the foundry with its items: up to four ingredients, the fuel and the result.
 export default function RecetteFonderie({ titre, ingredients, combustible, resultat, legende, chaleur }: {

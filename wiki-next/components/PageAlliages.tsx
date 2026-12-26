@@ -7,6 +7,7 @@ import SuiteContenu from "./SuiteContenu";
 import TableauComparaison from "./TableauComparaison";
 import TitreDeSection from "./TitreDeSection";
 import { getAlloys, getBlocks, getItems, getObjet, getRecipes } from "@/lib/donnees";
+import { groupe } from "@/lib/texte";
 
 const nombres = ["zéro", "un", "deux", "trois", "quatre"];
 
@@ -14,12 +15,6 @@ const nombres = ["zéro", "un", "deux", "trois", "quatre"];
 const avecArticle = (nom: string) => (/^[aeiouyéè]/i.test(nom) ? `L'${nom.toLowerCase()}` : `Le ${nom.toLowerCase()}`);
 // "le bronze", "l'acier".
 const avecArticleMinuscule = (nom: string) => avecArticle(nom).replace(/^L/, "l").replace(/^Le/, "le");
-
-// "Lingot de cuivre" -> "3 lingots de cuivre": only the first word takes the plural.
-function groupe(nom: string, nombre: number): string {
-  const [premier, ...reste] = nom.toLowerCase().split(" ");
-  return `${nombre} ${[nombre > 1 ? `${premier}s` : premier, ...reste].join(" ")}`;
-}
 
 // "1 000": a space between the thousands.
 const milliers = (n: number) => n.toLocaleString("fr-FR");

@@ -2,13 +2,13 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import type { CarteRecette } from "@/lib/types";
+import type { CarteRecette, GroupeRecette } from "@/lib/types";
 import BadgeType from "./BadgeType";
 import FenetreRecette from "./FenetreRecette";
 import LienVersion from "./LienVersion";
 
 // The detail of a recipe in a native <dialog>: Escape, the cross and a click on the veil close it.
-export default function ModaleRecette({ carte, onFermer }: { carte: CarteRecette, onFermer: () => void }) {
+export default function ModaleRecette({ carte, onFermer }: { carte: GroupeRecette, onFermer: () => void }) {
   const dialogue = useRef<HTMLDialogElement>(null);
 
   // Set when the code closes the dialog itself (page hidden by the cache): that close is not the reader's.
@@ -44,7 +44,9 @@ export default function ModaleRecette({ carte, onFermer }: { carte: CarteRecette
         <Image src={carte.image} alt="" width={56} height={56} unoptimized className="size-14 shrink-0 [image-rendering:pixelated]" />
         <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
           <h2 id="titre-modale" className="font-titre text-[28px] font-semibold leading-8">{carte.nom}</h2>
-          <BadgeType kind={carte.kind} nom={carte.nomType} />
+          <div className="flex flex-wrap gap-1.5">
+            {carte.types.map((type) => <BadgeType key={type.kind} kind={type.kind} nom={type.nomType} />)}
+          </div>
         </div>
         <button
           type="button"
@@ -56,23 +58,35 @@ export default function ModaleRecette({ carte, onFermer }: { carte: CarteRecette
         </button>
       </div>
       <div className="h-0.5 bg-trait" />
-      <div className="flex flex-col gap-8 p-5 sm:p-7 md:flex-row md:items-start">
-        <FenetreRecette carte={carte} />
-        <div className="flex min-w-0 flex-1 flex-col gap-3.5">
-          {carte.details.map((detail) => (
-            <div key={detail.nom} className="flex items-center gap-4 border-b border-trait pb-2.5">
-              <p className="w-32.5 shrink-0 text-[14px] leading-[22px] text-texte-attenue">{detail.nom}</p>
-              <p className="min-w-0 flex-1 text-[17px] font-semibold leading-[27px]">{detail.valeur}</p>
-            </div>
-          ))}
-          {carte.note && <p className="text-[14px] leading-[22px] text-texte-attenue">{carte.note}</p>}
-          {carte.lien && (
-            <LienVersion href={carte.lien.href} className="w-full text-right text-[17px] font-semibold leading-[27px] text-cuivre hover:underline">
-              {carte.lien.texte} →
-            </LienVersion>
-          )}
+      {carte.variantes.map((variante, index) => (
+        <div key={variante.id} className={index > 0 ? "border-t-2 border-trait" : ""}>
+          <Variante variante={variante} avecType={carte.variantes.length > 1} />
         </div>
-      </div>
+      ))}
     </dialog>
+  );
+}
+
+// One way to get the item: its window on the left, its details on the right.
+function Variante({ variante, avecType }: { variante: CarteRecette, avecType: boolean }) {
+  return (
+    <div className="flex flex-col gap-8 p-5 sm:p-7 md:flex-row md:items-start">
+      <FenetreRecette carte={variante} />
+      <div className="flex min-w-0 flex-1 flex-col gap-3.5">
+        {avecType && <div className="flex"><BadgeType kind={variante.kind} nom={variante.nomType} /></div>}
+        {variante.details.map((detail) => (
+          <div key={detail.nom} className="flex items-center gap-4 border-b border-trait pb-2.5">
+            <p className="w-32.5 shrink-0 text-[14px] leading-[22px] text-texte-attenue">{detail.nom}</p>
+            <p className="min-w-0 flex-1 text-[17px] font-semibold leading-[27px]">{detail.valeur}</p>
+          </div>
+        ))}
+        {variante.note && <p className="text-[14px] leading-[22px] text-texte-attenue">{variante.note}</p>}
+        {variante.lien && (
+          <LienVersion href={variante.lien.href} className="w-full text-right text-[17px] font-semibold leading-[27px] text-cuivre hover:underline">
+            {variante.lien.texte} →
+          </LienVersion>
+        )}
+      </div>
+    </div>
   );
 }

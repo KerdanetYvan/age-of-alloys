@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { typesRecettes } from "@/lib/typesRecettes";
-import type { CarteRecette as Carte } from "@/lib/types";
+import type { GroupeRecette as Carte } from "@/lib/types";
 import CarteRecette from "./CarteRecette";
 import FiltreTypes from "./FiltreTypes";
 import ModaleRecette from "./ModaleRecette";
@@ -23,13 +23,13 @@ export default function ListeRecettes({ cartes }: { cartes: Carte[] }) {
   const [ouverte, setOuverte] = useState<Carte | null>(null);
 
   // Only the kinds that exist in this version are offered in the filter.
-  const options = typesRecettes.filter((t) => cartes.some((c) => c.kind === t.id));
+  const options = typesRecettes.filter((t) => cartes.some((c) => c.types.some((x) => x.kind === t.id)));
 
   const motCle = simplifier(recherche.trim());
   const trouvees = cartes
-    .filter((c) => types.length === 0 || types.includes(c.kind))
+    .filter((c) => types.length === 0 || c.types.some((t) => types.includes(t.kind)))
     .filter((c) => motCle === "" || simplifier([c.nom, ...c.ingredients.map((i) => i.nom)].join(" ")).includes(motCle))
-    .sort((a, b) => (tri === "type" ? a.nomType.localeCompare(b.nomType, "fr") : 0) || a.nom.localeCompare(b.nom, "fr"));
+    .sort((a, b) => (tri === "type" ? a.types[0].nomType.localeCompare(b.types[0].nomType, "fr") : 0) || a.nom.localeCompare(b.nom, "fr"));
 
   const total = Math.max(1, Math.ceil(trouvees.length / PAR_PAGE));
   const courante = Math.min(page, total);

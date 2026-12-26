@@ -1,10 +1,10 @@
 import ListeRecettes from "./ListeRecettes";
 import PageWiki from "./PageWiki";
 import TitrePage from "./TitrePage";
-import { getCartesRecettes } from "@/lib/recettes";
+import { getGroupesRecettes } from "@/lib/recettes";
 
 export default function PageRecettes({ version }: { version: string }) {
-  const cartes = getCartesRecettes(version);
+  const cartes = getGroupesRecettes(version);
 
   return (
     <PageWiki courant="recettes" version={version} espace="large">

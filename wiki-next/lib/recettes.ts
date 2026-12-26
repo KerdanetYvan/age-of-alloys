@@ -2,7 +2,7 @@ import { getObjet, getRecipes } from "./donnees";
 import { groupe, secondes } from "./texte";
 import { typesRecettes } from "./typesRecettes";
 import { compareVersions } from "./versions";
-import type { CarteRecette, CaseRecette, FenetreRecette, Recipe } from "./types";
+import type { CarteRecette, CaseRecette, FenetreRecette, GroupeRecette, Recipe } from "./types";
 
 const nom = (id: string) => getObjet(id)?.name ?? id;
 const image = (id: string) => getObjet(id)?.image ?? "";
@@ -46,15 +46,19 @@ function lien(r: Recipe): CarteRecette["lien"] {
   return { texte: "Objets et armures", href: "/contenu/objets" };
 }
 
+// Items the wiki does not show on its own (a secret of the mod): their recipes are left out.
+const secrets = ["purified_coal"];
+
 // Every recipe of the version as a card, with what its modal shows.
-export function getCartesRecettes(version: string): CarteRecette[] {
-  return getRecipes(version).map((r) => {
+function getCartesRecettes(version: string): CarteRecette[] {
+  return getRecipes(version).filter((r) => !secrets.includes(r.result)).map((r) => {
     const nomType = typesRecettes.find((t) => t.id === r.kind)?.nom ?? r.kind;
     const resume = r.kind === "foundry" ? `Chaleur ${r.heat} · ${secondes(r.time ?? 0)}`
       : r.kind === "smelting" || r.kind === "blasting" ? `Cuisson · ${secondes(r.time ?? 0)}`
       : lister(r);
     return {
       id: r.id,
+      resultat: r.result,
       kind: r.kind,
       nomType,
       nom: nom(r.result),
@@ -73,6 +77,25 @@ export function getCartesRecettes(version: string): CarteRecette[] {
       // The recipe book of the foundry, which unlocks a recipe with one of its items, is there from v0.4.0.
       note: r.kind === "foundry" && compareVersions(version, "0.4.0") >= 0 ? "Se débloque dès qu'on possède l'un de ses ingrédients." : undefined,
       lien: lien(r),
+    };
+  });
+}
+
+// The recipes of the version grouped by the item they give: one card per item, whatever the number of ways to get it.
+export function getGroupesRecettes(version: string): GroupeRecette[] {
+  const groupes = new Map<string, CarteRecette[]>();
+  for (const carte of getCartesRecettes(version)) groupes.set(carte.resultat, [...(groupes.get(carte.resultat) ?? []), carte]);
+
+  return [...groupes.entries()].map(([id, variantes]) => {
+    const distincts = <T,>(liste: T[], cle: (element: T) => string) => [...new Map(liste.map((e) => [cle(e), e])).values()];
+    return {
+      id,
+      nom: variantes[0].nom,
+      image: variantes[0].image,
+      types: distincts(variantes.map((v) => ({ kind: v.kind, nomType: v.nomType })), (t) => t.kind),
+      ingredients: distincts(variantes.flatMap((v) => v.ingredients), (i) => i.image),
+      resume: variantes.length > 1 ? `${variantes.length} recettes` : variantes[0].resume,
+      variantes,
     };
   });
 }

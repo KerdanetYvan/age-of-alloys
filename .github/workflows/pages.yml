@@ -1,5 +1,7 @@
 name: Wiki
 
+# The old Jekyll wiki is gone: wiki/ only holds a page that sends visitors to the new wiki
+# (index.html, and 404.html for the old addresses). It is published as it is.
 on:
   pull_request:
     paths:
@@ -28,16 +30,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build the site with Jekyll
-        uses: actions/jekyll-build-pages@v1
-        with:
-          source: ./wiki
-          destination: ./_site
+      - name: Check the redirect pages
+        run: test -f wiki/index.html && test -f wiki/404.html
 
-      # A pull request only checks that the site builds: nothing is published.
+      # A pull request only checks the pages: nothing is published.
       - name: Upload the site
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
+        with:
+          path: wiki
 
   deploy:
     name: Publish wiki

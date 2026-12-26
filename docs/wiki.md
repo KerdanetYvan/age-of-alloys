@@ -50,7 +50,12 @@ Chaque ticket qui change le jeu met à jour les données **dans sa propre PR** :
 
 ## L'ancien wiki Jekyll
 
-L'ancien wiki (`wiki/`, publié par `.github/workflows/pages.yml` sur GitHub Pages) est **gelé** : plus aucune modification, pas même des fautes. Il reste en ligne tant que `wiki-next` n'est pas déployé (ticket de déploiement Vercel) et que l'ancienne adresse n'a pas été remplacée dans les README. Il sera ensuite supprimé dans un ticket à part (`wiki/`, `pages.yml`, les cas `wiki/*` de `.github/scripts/detect-changes.sh`). Le skill `open-pr` vérifie que rien dans `wiki/` ne change.
+L'ancien wiki (Jekyll, GitHub Pages) est supprimé ; ses pages restent dans l'historique Git. Le dossier `wiki/` ne contient plus que deux pages HTML écrites à la main, publiées telles quelles par `.github/workflows/pages.yml` :
+
+- `index.html` : redirige l'ancienne adresse (`kerdanetyvan.github.io/age-of-alloys/`) vers le nouveau wiki, avec une phrase d'explication ;
+- `404.html` : le même contenu, que GitHub Pages affiche pour toute adresse inconnue, donc pour les anciennes pages (`/v0.4.0/recettes/`, `/en/...`). Tout renvoie à l'accueil du nouveau wiki : les adresses ont changé, un renvoi page par page serait fragile.
+
+Si l'adresse du nouveau wiki change, on la change dans ces deux fichiers (balise `refresh`, `canonical` et liens).
 
 ## Vérifier les identifiants et les secrets (wiki-next)
 

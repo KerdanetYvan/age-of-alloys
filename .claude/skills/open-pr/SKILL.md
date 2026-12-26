@@ -13,12 +13,8 @@ description: Push the current branch and open a pull request for this repo, link
 2. Everything is committed (use `commit`). Unrelated local edits must not be swept in.
 3. **Always run `./gradlew build` locally first**, even for docs-only changes. It must succeed. If it fails, fix it or report it; do not open the PR.
 4. If the change is visible to players, `CHANGELOG.md` has an entry under `[Non publié]`.
-5. **The old Jekyll wiki stays frozen.** This must print nothing (`wiki/` and its workflow are only removed by the ticket that retires them):
-   ```bash
-   git diff --name-only origin/main...HEAD | grep -E '^(wiki/|\.github/workflows/pages\.yml$)'
-   ```
-6. **The wiki data of published versions is not rewritten.** A change in the game goes in `wiki-next/data/` with `since` set to the version in preparation (the `dev: true` entry of `changelog.json`). Look at `git diff origin/main...HEAD -- wiki-next/data` and check that no existing entry of a published version changed in content (typos aside): a changed behavior closes the old entry with `until` and adds a new one with `since`.
-7. **If the PR adds or renames content** (an item, block, recipe, ore or alloy in the mod or in `wiki-next/data/`), run in `wiki-next/` (after `./gradlew runData` if recipes changed): `npm run identifiants`, then `npm run build && npm run fuite`. Both must pass.
+5. **The wiki data of published versions is not rewritten.** A change in the game goes in `wiki-next/data/` with `since` set to the version in preparation (the `dev: true` entry of `changelog.json`). Look at `git diff origin/main...HEAD -- wiki-next/data` and check that no existing entry of a published version changed in content (typos aside): a changed behavior closes the old entry with `until` and adds a new one with `since`.
+6. **If the PR adds or renames content** (an item, block, recipe, ore or alloy in the mod or in `wiki-next/data/`), run in `wiki-next/` (after `./gradlew runData` if recipes changed): `npm run identifiants`, then `npm run build && npm run fuite`. Both must pass.
 
 ## 2. Consistency check (can crash the game if it drifts)
 

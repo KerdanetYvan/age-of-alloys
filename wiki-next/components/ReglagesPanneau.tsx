@@ -1,14 +1,15 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { LANGUES_CHOISIES, memoriserLangue, useEtatTraduction, useLangueChoisie, type LangueChoisie } from "@/lib/langueChoisie";
 import { useDeroulement } from "@/lib/useDeroulement";
 
-const langues = ["FR", "EN", "ES", "DE"];
 const themes = ["Clair", "Sombre", "Auto"];
 
-function Options({ options, choisie, surChoix }: { options: string[], choisie: string, surChoix: (option: string) => void }) {
+// The names of the languages are never translated.
+function Options({ options, choisie, surChoix, traduire = true }: { options: string[], choisie: string, surChoix: (option: string) => void, traduire?: boolean }) {
   return (
-    <div className="flex gap-2">
+    <div className="flex gap-2" translate={traduire ? undefined : "no"}>
       {options.map((option) => (
         <button
           key={option}
@@ -26,10 +27,11 @@ function Options({ options, choisie, surChoix }: { options: string[], choisie: s
   );
 }
 
-// For now the choices only change the selection: the dark theme (#266) and the
-// automatic translation will use them later.
+// The language is kept in the browser and translates the pages (see TraducteurPage). The theme only changes the
+// selection for now: the dark theme is #266.
 export default function ReglagesPanneau() {
-  const [langue, setLangue] = useState("FR");
+  const langue = useLangueChoisie();
+  const etat = useEtatTraduction();
   const [theme, setTheme] = useState("Clair");
   const panneauRef = useRef<HTMLDivElement>(null);
   // Same opening as the version selector; the panel hangs from the right (the right edge stays under the gear).
@@ -43,10 +45,20 @@ export default function ReglagesPanneau() {
 
         <div className="flex flex-col gap-2">
           <p className="font-rustre text-[14px] font-bold leading-4 tracking-[0.06em] text-texte-attenue">LANGUE</p>
-          <Options options={langues} choisie={langue} surChoix={setLangue} />
+          <Options
+            traduire={false}
+            options={LANGUES_CHOISIES.map((l) => l.toUpperCase())}
+            choisie={langue.toUpperCase()}
+            surChoix={(option) => memoriserLangue(option.toLowerCase() as LangueChoisie)}
+          />
           <p className="text-[12px] font-medium leading-4 text-texte-attenue">
             Les langues autres que le français sont traduites automatiquement.
           </p>
+          {etat !== "repos" && (
+            <p role="status" className="text-[12px] font-medium leading-4 text-cuivre">
+              {etat === "en-cours" ? "Traduction en cours…" : "Traduction indisponible, texte en français."}
+            </p>
+          )}
         </div>
 
         <div className="flex flex-col gap-2">

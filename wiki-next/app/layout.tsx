@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, IBM_Plex_Sans, Rokkitt } from "next/font/google";
+import TraducteurPage from "@/components/TraducteurPage";
 import "./globals.css";
 
 const barlowCondensed = Barlow_Condensed({
@@ -31,7 +32,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="fr"
       className={`${barlowCondensed.variable} ${ibmPlexSans.variable} ${rokkitt.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <TraducteurPage />
+      </body>
     </html>
   );
 }

@@ -30,7 +30,7 @@ La description ne parle pas des versions : c'est le **changelog du fichier** qui
 | Catégories proposées | Équipement / outils et armes, génération du monde (minerais), aventure : à choisir parmi celles que propose chaque plateforme |
 | Code source | https://github.com/KerdanetYvan/age-of-alloys |
 | Suivi des problèmes | https://github.com/KerdanetYvan/age-of-alloys/issues |
-| Wiki | https://kerdanetyvan.github.io/age-of-alloys/ (français), `/en/` (anglais) |
+| Wiki | https://age-of-alloys.soblitow.com/ (la langue se choisit dans le site) |
 | Statut des fichiers | Bêta |
 
 ## Images
@@ -53,7 +53,7 @@ Je ne peux pas lancer le jeu : ce sont **vos** captures. Une galerie de quelques
 4. Un filon de minerai dans une grotte.
 5. Les outils des trois alliages.
 
-Des captures de recettes (par exemple celle de la fonderie) sont aussi sur le [wiki](https://kerdanetyvan.github.io/age-of-alloys/v0.3.0/recettes/).
+Des captures de recettes (par exemple celle de la fonderie) sont aussi sur le [wiki](https://age-of-alloys.soblitow.com/v0.3.0/recettes).
 
 ## Règles à respecter
 

@@ -33,7 +33,7 @@ Every alloy gives you its own pickaxe, axe, shovel, hoe and sword, and a full se
 
 ## Learn more
 
-- [Wiki](https://kerdanetyvan.github.io/age-of-alloys/en/): recipes, ores, alloys and every item
+- [Wiki](https://age-of-alloys.soblitow.com/): recipes, ores, alloys and every item
 - The changelog of each version tells you what is new
 - [Source code and issue tracker](https://github.com/KerdanetYvan/age-of-alloys)
 
@@ -69,7 +69,7 @@ Chaque alliage vous donne sa propre pioche, hache, pelle, houe et épée, et une
 
 ## En savoir plus
 
-- [Wiki](https://kerdanetyvan.github.io/age-of-alloys/) : recettes, minerais, alliages et tous les objets
+- [Wiki](https://age-of-alloys.soblitow.com/) : recettes, minerais, alliages et tous les objets
 - Le changelog de chaque version dit ce qui est nouveau
 - [Code source et suivi des problèmes](https://github.com/KerdanetYvan/age-of-alloys)
 

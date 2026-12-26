@@ -21,8 +21,6 @@
     ],
     "fuel": "N'importe quel combustible",
     "fuelItem": "stick",
-    "foundry": "Fonderie",
-    "foundryNote": "Chaleur maximale 2",
     "real": "Le bronze est un mélange de cuivre et d'étain, assez dur pour avoir donné son nom à toute une époque : l'âge du bronze. On en a fait des outils, des armes, des boucliers et des cuirasses, mais aussi des cloches et des statues, parce qu'il supporte très bien l'usure et la corrosion.",
     "mod": "C'est le premier alliage à forger, et il en garde l'esprit : la puissance du fer, mais plus de deux fois plus de durabilité. Son armure se répare toute seule, lentement, comme un bronze qui se patine au lieu de rouiller.",
     "traits": [
@@ -93,8 +91,6 @@
     ],
     "fuel": "Au moins un charbon",
     "fuelItem": "coal",
-    "foundry": "Fonderie",
-    "foundryNote": "Chaleur maximale 2",
     "real": "Le duralumin est de l'aluminium allié à un peu de cuivre, de magnésium et de manganèse. Inventé en Allemagne au début du XXe siècle, il résiste comme un acier doux pour environ trois fois moins de poids : c'est le métal des premiers dirigeables, puis des avions, et on le retrouve encore en aéronautique.",
     "mod": "Léger dans la vie, léger en jeu : son armure te rend plus rapide et amortit les chutes, et ses outils minent la roche et les minerais deux fois plus vite. C'est l'alliage des mineurs pressés.",
     "traits": [
@@ -179,10 +175,9 @@
     ],
     "fuel": "Bloc de charbon ou seau de lave",
     "fuelItem": "coal_block",
-    "foundry": "Haute fonderie",
-    "foundryNote": "La seule à atteindre la chaleur 3",
     "real": "L'acier est du fer auquel on ajoute un peu de carbone, moins de 2 %. Ce détail change tout : le métal devient beaucoup plus dur et plus résistant. C'est la base des ponts, des rails, des machines et des immeubles, et depuis longtemps celle des épées et des outils.",
     "mod": "Ici, le carbone est le charbon purifié, et il faut une haute fonderie pour le marier au fer. En échange, c'est le meilleur alliage du mod, un cran sous le diamant sur chaque critère, avec une armure qui encaisse le feu et le recul.",
+    "modOld": "Ici, le carbone vient du charbon, et il faut la plus haute chaleur de la fonderie pour le marier au fer. En échange, c'est le meilleur alliage du mod, un cran sous le diamant sur chaque critère.",
     "traits": [
       {
         "icon": "steel_boots",

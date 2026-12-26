@@ -101,10 +101,9 @@ export type Alloy = Skeleton & {
     gear: string[];
     fuel: string; // the fuel the heat asks for, as a sentence
     fuelItem: string; // id of the item shown as the fuel in the recipe picture
-    foundry: string; // "Fonderie" or "Haute fonderie"
-    foundryNote: string;
     real: string; // "In real life" text
     mod: string; // "In the mod" text
+    modOld?: string; // the same text for the versions before the high foundry (v0.5.0), when it differs
     traits: Trait[];
     tools: StatsOutils;
     armor: StatsArmure;

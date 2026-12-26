@@ -1272,6 +1272,26 @@
   },
   {
     "id": "steel_ingot_alloying",
+    "since": "0.2.0",
+    "until": "0.3.0",
+    "kind": "foundry",
+    "result": "steel_ingot",
+    "count": 4,
+    "ingredients": [
+      {
+        "item": "iron_ingot",
+        "count": 4
+      },
+      {
+        "item": "coal",
+        "count": 1
+      }
+    ],
+    "heat": 3,
+    "time": 200
+  },
+  {
+    "id": "steel_ingot_alloying",
     "since": "0.4.0",
     "kind": "foundry",
     "result": "steel_ingot",

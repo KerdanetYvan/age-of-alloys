@@ -6,7 +6,7 @@ import SectionAlliage from "./SectionAlliage";
 import SuiteContenu from "./SuiteContenu";
 import TableauComparaison from "./TableauComparaison";
 import TitreDeSection from "./TitreDeSection";
-import { getAlloys, getObjet, getRecipes } from "@/lib/donnees";
+import { getAlloys, getBlocks, getItems, getObjet, getRecipes } from "@/lib/donnees";
 
 const nombres = ["zéro", "un", "deux", "trois", "quatre"];
 
@@ -27,6 +27,9 @@ const milliers = (n: number) => n.toLocaleString("fr-FR");
 export default function PageAlliages({ version }: { version: string }) {
   const alliages = getAlloys(version);
   const recettes = getRecipes(version).filter((r) => r.kind === "foundry");
+  // The high foundry arrived in v0.5.0. Before it, the only foundry reached heat 3; after it, it stops at 2.
+  const hauteFonderie = getBlocks(version).some((b) => b.id === "high_alloy_foundry");
+  const charbonPurifie = getItems(version).some((i) => i.id === "purified_coal");
   const objet = (id: string) => getObjet(id);
   const image = (id: string) => objet(id)?.image ?? "";
   const nom = (id: string) => objet(id)?.name ?? id;
@@ -41,6 +44,8 @@ export default function PageAlliages({ version }: { version: string }) {
             : `Le mod ajoute ${nombres[alliages.length]} alliages : ${alliages.map((a) => avecArticleMinuscule(a.name)).join(", ").replace(/, ([^,]*)$/, " et $1")}. Chacun a son rôle, sa recette dans la fonderie et son caractère : un bonus pour l'armure, un autre pour les outils et les armes.`
         }
         image="/images/contenu/entete-alliages.png"
+        basse
+        recadrage={{ width: "177.78%", height: "210.53%", left: "-55.56%", top: "-105.26%" }}
       />
 
       {alliages.length === 0 ? (
@@ -61,7 +66,7 @@ export default function PageAlliages({ version }: { version: string }) {
             />
             <p className="text-texte-attenue">
               On creuse les minerais et on les fond au four en lingots. Ces lingots
-              {alliages.some((a) => a.id === "steel") ? " (et, pour l'acier, du charbon purifié)" : ""} sont les ingrédients
+              {alliages.some((a) => a.id === "steel") ? ` (et, pour l'acier, du ${charbonPurifie ? "charbon purifié" : "charbon"})` : ""} sont les ingrédients
               de la fonderie : elle les mélange avec un combustible assez chaud pour donner l&apos;alliage.
             </p>
           </section>
@@ -82,10 +87,12 @@ export default function PageAlliages({ version }: { version: string }) {
                 reperes={[
                   { nom: "CHALEUR", valeur: String(alliage.heat), detail: alliage.fuel },
                   { nom: "PAR FONTE", valeur: String(alliage.batch), detail: alliage.batch > 1 ? "lingots" : "lingot" },
-                  { nom: "FONDU DANS", valeur: alliage.foundry, detail: alliage.foundryNote },
+                  hauteFonderie && alliage.heat === 3
+                    ? { nom: "FONDU DANS", valeur: "Haute fonderie", detail: "La seule à atteindre la chaleur 3" }
+                    : { nom: "FONDU DANS", valeur: "Fonderie", detail: `Chaleur maximale ${hauteFonderie ? 2 : 3}` },
                 ]}
                 real={alliage.real}
-                mod={alliage.mod}
+                mod={hauteFonderie ? alliage.mod : alliage.modOld ?? alliage.mod}
                 recetteAGauche={index % 2 === 1}
                 recette={recette && (
                   <RecetteFonderie

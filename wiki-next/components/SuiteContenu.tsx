@@ -11,7 +11,7 @@ export default function SuiteContenu({ tuiles }: { tuiles: TuileContenu[] }) {
         Ce qui pourrait aussi vous intéresser
       </h2>
       <JaugeDeChaleur />
-      <div className="flex w-full flex-col gap-6 pt-5 md:flex-row">
+      <div className={`flex w-full flex-col gap-6 pt-5 md:flex-row ${tuiles.length === 1 ? "max-w-137 self-center" : ""}`}>
         {tuiles.map((tuile) => (
           <Tuile key={tuile.href} {...tuile} />
         ))}

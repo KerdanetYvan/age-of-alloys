@@ -38,6 +38,7 @@ export default function SectionAlliage({ titre, reperes, real, mod, recette, rec
         <div className="flex justify-center lg:justify-start">{recette}</div>
       </div>
 
+      {traits.length > 0 && (
       <div className="flex flex-col gap-4">
         <h3 className="font-rustre text-[22px] font-bold leading-7">Son caractère</h3>
         <div className="grid gap-6 md:grid-cols-2 md:gap-x-14">
@@ -46,6 +47,7 @@ export default function SectionAlliage({ titre, reperes, real, mod, recette, rec
           ))}
         </div>
       </div>
+      )}
     </section>
   );
 }

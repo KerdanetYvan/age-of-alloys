@@ -8,8 +8,11 @@ import recipesJson from "@/data/recipes.json";
 import vanillaJson from "@/data/vanilla.json";
 import fuelsJson from "@/data/fuels.json";
 import fonderieJson from "@/data/fonderie.json";
+import materiauxJson from "@/data/materiaux.json";
+import objetsJson from "@/data/objets.json";
+import referencesJson from "@/data/references.json";
 import { compareVersions } from "./versions";
-import type { Alloy, BadgeVersion, Block, ChangelogVersion, Demarrer, Fonderie, Fuel, FuelData, Item, Ore, Recipe, VanillaItem, VersionRef } from "./types";
+import type { Alloy, AlloyData, BadgeVersion, Block, ChangelogVersion, Demarrer, Fonderie, Fuel, FuelData, GroupeMateriaux, Item, Ore, PhrasesObjets, Recipe, Reference, VanillaItem, Versionne, VersionRef } from "./types";
 
 // Annotating the constant makes TypeScript check every JSON entry against the type.
 const changelog: ChangelogVersion[] = changelogJson;
@@ -61,7 +64,10 @@ const items: Item[] = itemsJson;
 const blocks: Block[] = blocksJson;
 const vanilla: VanillaItem[] = vanillaJson;
 const ores: Ore[] = oresJson;
-const alloys: Alloy[] = alloysJson;
+const alloys: AlloyData[] = alloysJson;
+const references: Reference[] = referencesJson;
+const phrases: PhrasesObjets = objetsJson;
+const materiaux: GroupeMateriaux[] = materiauxJson;
 const fuels: FuelData[] = fuelsJson;
 const fonderie: Fonderie = fonderieJson;
 // A JSON file types its texts as `string`, never as the literals of `kind`: a cast is needed here,
@@ -90,8 +96,57 @@ export function getOres(version: string): Ore[] {
   return ores.filter((entry) => existsIn(entry, version));
 }
 
+// The value of a list of versioned values (a text, some stats) for the given version.
+function pick<T extends { since: string; until?: string }>(list: T[], version: string): T | undefined {
+  return list.find((entry) => existsIn(entry, version));
+}
+
+// The same object without its `since` and `until`: what the pages show does not need the range.
+function sansPeriode<T extends { since: string; until?: string }>(periode: T): Omit<T, "since" | "until"> {
+  const { since, until, ...reste } = periode;
+  void since;
+  void until;
+  return reste;
+}
+
+// An alloy as it is in the given version: its texts, stats and traits are the ones of that version.
+function resolveAlloy(data: AlloyData, version: string): Alloy {
+  const { role, mod, traits, tools, armor, ...rest } = data;
+  const periodeArmure = pick(armor, version);
+  return {
+    ...rest,
+    role: pick<Versionne<string>>(role, version)?.value ?? "",
+    mod: pick<Versionne<string>>(mod, version)?.value ?? "",
+    traits: traits.filter((trait) => existsIn(trait, version)).map(sansPeriode),
+    tools: sansPeriode(pick(tools, version) ?? tools[0]),
+    armor: periodeArmure && sansPeriode(periodeArmure),
+  };
+}
+
 export function getAlloys(version: string): Alloy[] {
-  return alloys.filter((entry) => existsIn(entry, version));
+  return alloys.filter((entry) => existsIn(entry, version)).map((entry) => resolveAlloy(entry, version));
+}
+
+// The alloys that have gear in the version, even before the foundry: the tools of v0.1.0 come from the creative tab.
+export function getGear(version: string): Alloy[] {
+  return alloys.filter((entry) => pick(entry.tools, version)).map((entry) => resolveAlloy(entry, version));
+}
+
+// The sentence of a row of the Objets page for the version ("" if the alloy has none then).
+export function getPhrase(alloy: string, famille: "tools" | "weapons" | "armor", version: string): string {
+  return pick(phrases[alloy]?.[famille] ?? [], version)?.value ?? "";
+}
+
+export function getReferences(): Reference[] {
+  return references;
+}
+
+// The groups of "Materials and blocks", with only the items that exist in the version; a group without any is dropped.
+export function getMateriaux(version: string): GroupeMateriaux[] {
+  const presents = new Set([...getItems(version), ...getBlocks(version)].map((entry) => entry.id));
+  return materiaux
+    .map((groupe) => ({ ...groupe, items: groupe.items.filter((id) => presents.has(id)) }))
+    .filter((groupe) => groupe.items.length > 0);
 }
 
 // The fuels of the burn time table, with the durations of the given version.

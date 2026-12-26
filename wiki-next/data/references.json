@@ -1,0 +1,77 @@
+[
+  {
+    "id": "iron",
+    "name": "fer",
+    "icons": {
+      "tools": "iron_pickaxe",
+      "weapons": "iron_sword",
+      "armor": "iron_chestplate"
+    },
+    "tools": {
+      "durability": 250,
+      "speed": "6",
+      "enchant": 14,
+      "damage": "6",
+      "attack": "1,6"
+    },
+    "armor": {
+      "pieces": {
+        "helmet": {
+          "protection": 2,
+          "durability": 165
+        },
+        "chestplate": {
+          "protection": 6,
+          "durability": 240
+        },
+        "leggings": {
+          "protection": 5,
+          "durability": 225
+        },
+        "boots": {
+          "protection": 2,
+          "durability": 195
+        }
+      },
+      "total": {
+        "protection": 15,
+        "durability": 825
+      },
+      "toughness": 0,
+      "enchant": 9
+    }
+  },
+  {
+    "id": "diamond",
+    "name": "diamant",
+    "icons": {
+      "armor": "iron_ingot"
+    },
+    "armor": {
+      "pieces": {
+        "helmet": {
+          "protection": 3,
+          "durability": 363
+        },
+        "chestplate": {
+          "protection": 8,
+          "durability": 528
+        },
+        "leggings": {
+          "protection": 6,
+          "durability": 495
+        },
+        "boots": {
+          "protection": 3,
+          "durability": 429
+        }
+      },
+      "total": {
+        "protection": 20,
+        "durability": 1815
+      },
+      "toughness": 2,
+      "enchant": 10
+    }
+  }
+]

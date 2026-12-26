@@ -20,9 +20,9 @@ export default function Accueil({ version }: { version: ChangelogVersion }) {
   ].filter((groupe) => groupe.puces.length > 0);
 
   return (
-    <FournisseurVersion version={version.version} derniere={version.version === getLatestPublished().version}>
+    <FournisseurVersion version={version.version} derniereVersion={getLatestPublished().version} connues={getVersionList().map((v) => v.version)}>
     <div className="bg-fond">
-      <EnTete courant="accueil" version={version.version} versions={getVersionList()} />
+      <EnTete courant="accueil" versions={getVersionList()} />
 
       <main>
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-20 px-20 pb-20 pt-14">

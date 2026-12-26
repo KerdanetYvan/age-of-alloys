@@ -38,9 +38,9 @@ export default function ModaleRecette({ carte, onFermer }: { carte: GroupeRecett
       onClose={() => { if (fermetureInterne.current) fermetureInterne.current = false; else onFermer(); }}
       onClick={(e) => { if (e.target === dialogue.current) dialogue.current?.close(); }}
       aria-labelledby="titre-modale"
-      className="m-auto max-h-[calc(100dvh-2rem)] w-200 max-w-[calc(100vw-2rem)] overflow-auto rounded-2xl border-3 border-contour bg-surface p-0 text-texte shadow-autocollant backdrop:bg-contour/50"
+      className="m-auto max-h-[calc(100dvh-2rem)] w-200 max-w-[calc(100vw-2rem)] overflow-hidden open:flex open:flex-col rounded-2xl border-3 border-contour bg-surface p-0 text-texte shadow-autocollant backdrop:bg-contour/50"
     >
-      <div className="flex items-center gap-4 py-5 pl-5 pr-4 sm:pl-7 sm:pr-6">
+      <div className="flex shrink-0 items-center gap-4 py-5 pl-5 pr-4 sm:pl-7 sm:pr-6">
         <Image src={carte.image} alt="" width={56} height={56} unoptimized className="size-14 shrink-0 [image-rendering:pixelated]" />
         <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
           <h2 id="titre-modale" className="font-titre text-[28px] font-semibold leading-8">{carte.nom}</h2>
@@ -57,12 +57,15 @@ export default function ModaleRecette({ carte, onFermer }: { carte: GroupeRecett
           ✕
         </button>
       </div>
-      <div className="h-0.5 bg-trait" />
+      <div className="h-0.5 shrink-0 bg-trait" />
+      {/* Only this part scrolls: the header stays in place and the scrollbar is clipped by the rounded corners. */}
+      <div className="min-h-0 flex-1 overflow-y-auto">
       {carte.variantes.map((variante, index) => (
         <div key={variante.id} className={index > 0 ? "border-t-2 border-trait" : ""}>
           <Variante variante={variante} avecType={carte.variantes.length > 1} />
         </div>
       ))}
+      </div>
     </dialog>
   );
 }

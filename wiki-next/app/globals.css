@@ -24,6 +24,7 @@
   --color-chaleur-5: #ffc15a;
   --color-chaleur-6: #fff0cc;
   --color-chaleur-bleu: #7db6ea;
+  --color-pied-texte: #a79e97; /* small gray text on the dark footer: 5.67:1 on encre (chaleur-1 gives 4.42:1) */
 
   --color-cuivre-clair: #c8803c;
   --color-etat-stable: #4f9963;

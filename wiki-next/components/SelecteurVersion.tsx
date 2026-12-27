@@ -39,7 +39,7 @@ export default function SelecteurVersion({ versions, ouvert, surChangement }: { 
         onClick={() => surChangement(!ouvert)}
         className="flex items-center gap-2.5 rounded-[10px] border-2 border-contour bg-surface py-2 pl-3.5 pr-3 shadow-autocollant-petit"
       >
-        <span className="font-rustre text-[14px] font-bold leading-4 tracking-[0.06em] text-texte-attenue max-sm:hidden">
+        <span className="font-rustre text-[14px] font-bold leading-4 tracking-[0.06em] text-texte-attenue max-[379px]:hidden">
           VERSION
         </span>
         <span className="text-[17px] font-semibold leading-[27px] text-texte">

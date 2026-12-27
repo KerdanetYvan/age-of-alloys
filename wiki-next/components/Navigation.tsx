@@ -34,8 +34,8 @@ export default function Navigation({ courant, versions }: { courant: Onglet, ver
   const basculer = (menu: Exclude<MenuOuvert, null>) => setMenuOuvert(menuOuvert === menu ? null : menu);
 
   return (
-    <nav ref={racineRef} className="relative h-19 border-b-3 border-contour bg-surface">
-      <div className="mx-auto flex h-full max-w-7xl items-center gap-0.5 pl-(--nav-gauche,80px) pr-(--nav-droite,80px) max-lg:pl-24 max-lg:pr-4">
+    <nav ref={racineRef} className="relative h-19 border-b-3 border-contour bg-surface max-md:h-16">
+      <div className="mx-auto flex h-full max-w-7xl items-center gap-0.5 pl-(--nav-gauche,80px) pr-(--nav-droite,80px) max-lg:pl-24 max-lg:pr-4 max-md:gap-3 max-md:pl-4">
         {sections.map((section) => {
           const liens = section.liens;
           const marqueur = courant === section.id;
@@ -112,11 +112,11 @@ export default function Navigation({ courant, versions }: { courant: Onglet, ver
           aria-label="Menu"
           aria-expanded={menuOuvert === "mobile"}
           onClick={() => basculer("mobile")}
-          className="ml-3 flex size-11 flex-col items-center justify-center gap-1.25 rounded-[10px] border-2 border-contour bg-surface shadow-autocollant-petit lg:hidden"
+          className="ml-3 flex size-11 flex-col items-center justify-center gap-1.25 rounded-[10px] border-2 border-contour bg-surface shadow-autocollant-petit max-md:order-first max-md:ml-0 lg:hidden"
         >
-          <span className="h-0.5 w-5 bg-texte" />
-          <span className="h-0.5 w-5 bg-texte" />
-          <span className="h-0.5 w-5 bg-texte" />
+          <span className="h-0.5 w-5 bg-texte max-md:h-0.75 max-md:w-5.5 max-md:rounded-xs" />
+          <span className="h-0.5 w-5 bg-texte max-md:h-0.75 max-md:w-5.5 max-md:rounded-xs" />
+          <span className="h-0.5 w-5 bg-texte max-md:h-0.75 max-md:w-5.5 max-md:rounded-xs" />
         </button>
       </div>
 

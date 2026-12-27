@@ -85,6 +85,32 @@ function calculer(defilement: number): Record<string, string> {
   };
 }
 
+// Banner of the home page under 768px: the lava background, the title and the logo, in the page flow.
+function HeroMobile() {
+  return (
+    <div className="relative flex h-114.5 flex-col items-center gap-7 overflow-hidden bg-surface px-5 pt-10 md:hidden">
+      <div className="absolute inset-x-0 bottom-0 top-0">
+        <FondMagma />
+      </div>
+      <div className="relative flex w-full flex-col gap-3.5 text-papier">
+        <h1 className="font-titre text-[56px] font-bold leading-14 tracking-[0.01em]">AGE OF ALLOYS</h1>
+        <p className="font-titre text-[22px] font-semibold leading-7">
+          The best of <span className="text-chaleur-5">every metal</span>
+        </p>
+        <p className="leading-6.5">
+          Quatre nouveaux métaux, une fonderie et des alliages qui changent ta
+          façon de miner, de te battre et de t&apos;équiper.
+        </p>
+      </div>
+      <div className="relative size-40 shrink-0">
+        <div className="origin-top-left scale-50">
+          <Logo taille="grand" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // `compact`: the header of the inner pages, without the big banner (the menu and the small brand only).
 export default function EnTete({ courant, versions, compact = false }: { courant: Onglet, versions: VersionRef[], compact?: boolean }) {
   const racineRef = useRef<HTMLDivElement>(null);
@@ -107,15 +133,18 @@ export default function EnTete({ courant, versions, compact = false }: { courant
   return (
     // Keeps the room the banner + menu take at the top of the page, so the content
     // below starts at the right place while the real header is fixed.
-    <div style={{ height: (compact ? 0 : HAUTEUR_BANNIERE) + HAUTEUR_MENU }}>
+    // Under 768px the header is not fixed: the hero scrolls away and the menu bar sticks to the top of the
+    // page, so this box disappears from the layout (display: contents) and its children join the page flow.
+    <div className="max-md:contents" style={{ height: (compact ? 0 : HAUTEUR_BANNIERE) + HAUTEUR_MENU }}>
+      {!compact && <HeroMobile />}
       <div
         ref={racineRef}
-        className="fixed inset-x-0 top-0 z-50"
+        className="fixed inset-x-0 top-0 z-50 max-md:sticky"
         // A compact header is the scrolled state of the home page: no banner, logo already in the menu.
         style={calculer(compact ? HAUTEUR_BANNIERE : 0) as CSSProperties}
       >
         <div
-          className="relative overflow-hidden bg-surface"
+          className="relative overflow-hidden bg-surface max-md:hidden"
           style={{ height: "var(--banniere)" }}
         >
           {/* Drawn at full height and anchored to the bottom: the banner only
@@ -127,7 +156,7 @@ export default function EnTete({ courant, versions, compact = false }: { courant
 
         <Navigation courant={courant} versions={versions} />
 
-        <div className="pointer-events-none absolute inset-0">
+        <div className="pointer-events-none absolute inset-0 max-md:hidden">
           <div className="relative mx-auto h-full max-w-7xl">
             {/* Banner texts: they stay in place and simply fade out. */}
             {!compact && (<>

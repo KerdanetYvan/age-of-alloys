@@ -20,7 +20,7 @@ export default function PageInstallation({ version }: { version: string }) {
 
       <section className="flex flex-col gap-11">
         <TitreDeSection titre={`Ce qu'il te faut pour la v${version}`} />
-        <div className="flex flex-col items-center justify-center gap-6 sm:flex-row sm:gap-11">
+        <div className="flex flex-col items-center justify-center gap-6 max-md:flex-row max-md:flex-wrap max-md:gap-x-8 max-md:gap-y-6 sm:flex-row sm:gap-11">
           {prerequis.map((spec, index) => (
             <div key={spec.nom} className="flex items-center gap-6 sm:gap-11">
               {index > 0 && <div className="hidden h-16 w-0.5 bg-trait sm:block" aria-hidden="true" />}

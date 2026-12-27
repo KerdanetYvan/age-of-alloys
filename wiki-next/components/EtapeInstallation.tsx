@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { EtapeInstallation as EtapeType } from "@/lib/types";
+import IconeMasque from "./IconeMasque";
 
 // One numbered step, with its button on the right when it has one.
 export default function EtapeInstallation({ numero, etape, version }: { numero: number, etape: EtapeType, version: string }) {
@@ -23,9 +24,10 @@ export default function EtapeInstallation({ numero, etape, version }: { numero: 
             bouton.principal ? "bg-braise text-blanc" : "bg-trait text-texte"
           }`}
         >
-          <Image src={bouton.icone} alt="" width={22} height={22} unoptimized />
+          {/* The secondary button has the text color of the theme: its icons follow it (the white ones of the primary button stay images). */}
+          {bouton.principal ? <Image src={bouton.icone} alt="" width={22} height={22} unoptimized /> : <IconeMasque src={bouton.icone} taille={22} />}
           <span className="whitespace-nowrap">{bouton.label}</span>
-          <Image src={bouton.iconeDroite} alt="" width={16} height={16} unoptimized />
+          {bouton.principal ? <Image src={bouton.iconeDroite} alt="" width={16} height={16} unoptimized /> : <IconeMasque src={bouton.iconeDroite} taille={16} />}
         </a>
       )}
     </div>

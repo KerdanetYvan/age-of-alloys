@@ -4,6 +4,9 @@
 src/generated/**/.cache/cache text eol=lf
 src/generated/**/*.json text eol=lf
 
+# Wiki data files are stored with LF; some scripts rewrite them with LF on Windows
+wiki-next/data/*.json text eol=lf
+
 # Shell wrapper must keep LF endings to run on Linux CI
 gradlew text eol=lf
 *.sh text eol=lf

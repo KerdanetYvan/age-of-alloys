@@ -12,10 +12,12 @@ export default function NiveauChaleur({ niveau, condition, exemples, texte }: { 
           <p className="text-[14px] leading-[22px] text-texte-attenue">{condition}</p>
         </div>
       </div>
-      <div className="flex flex-wrap items-center gap-2.5">
+      <div className="flex flex-wrap items-center gap-2.5 max-md:flex-col max-md:text-center">
+        <div className="contents max-md:flex max-md:flex-wrap max-md:justify-center max-md:gap-2.5">
         {exemples.map((image) => (
           <Image key={image} src={image} alt="" width={36} height={36} unoptimized className="size-9 [image-rendering:pixelated]" />
         ))}
+        </div>
         <p className="text-[14px] leading-[22px] text-texte-attenue">{texte}</p>
       </div>
     </div>

@@ -1,7 +1,7 @@
 export default function TitreDeSection({ titre }: { titre: string }) {
   return (
     <div className="flex flex-col items-start gap-2">
-      <h2 className="font-titre text-[40px] font-bold leading-11">
+      <h2 className="font-titre text-[40px] font-bold leading-11 max-md:text-[32px] max-md:leading-9">
         {titre}
       </h2>
       {/* Ornement Fibonacci: widths 1,1,2,3,5,8 (x6px), copper getting more opaque */}

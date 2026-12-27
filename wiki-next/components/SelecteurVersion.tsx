@@ -39,7 +39,7 @@ export default function SelecteurVersion({ versions, ouvert, surChangement }: { 
         onClick={() => surChangement(!ouvert)}
         className="flex items-center gap-2.5 rounded-[10px] border-2 border-contour bg-surface py-2 pl-3.5 pr-3 shadow-autocollant-petit"
       >
-        <span className="font-rustre text-[14px] font-bold leading-4 tracking-[0.06em] text-texte-attenue max-sm:hidden">
+        <span className="font-rustre text-[14px] font-bold leading-4 tracking-[0.06em] text-texte-attenue max-[379px]:hidden">
           VERSION
         </span>
         <span className="text-[17px] font-semibold leading-[27px] text-texte">
@@ -55,7 +55,7 @@ export default function SelecteurVersion({ versions, ouvert, surChangement }: { 
           ref={listeRef}
           role="listbox"
           aria-label="Version du mod"
-          className="absolute right-0 top-full z-10 mt-2 flex w-max flex-col rounded-[10px] border-2 border-contour bg-surface py-1.5 shadow-autocollant-petit"
+          className="absolute right-0 top-full z-10 mt-2 flex w-max flex-col max-md:max-w-[calc(100vw-5rem)] max-md:overflow-x-hidden rounded-[10px] border-2 border-contour bg-surface py-1.5 shadow-autocollant-petit"
         >
           {versions.map((v) => {
             const courante = v.version === version;
@@ -65,7 +65,7 @@ export default function SelecteurVersion({ versions, ouvert, surChangement }: { 
                   <button
                     type="button"
                     onClick={() => { memoriserVersion(v.version); surChangement(false); }}
-                    className="flex w-full cursor-pointer items-center gap-2.5 whitespace-nowrap px-3.5 py-1.5 text-left hover:bg-fond"
+                    className="flex w-full cursor-pointer items-center gap-2.5 whitespace-nowrap px-3.5 py-1.5 text-left max-md:gap-2 max-md:px-2.5 hover:bg-fond"
                   >
                     <LigneVersion v={v} courante={courante} />
                   </button>
@@ -96,7 +96,7 @@ function LigneVersion({ v, courante }: { v: VersionRef, courante: boolean }) {
         v{v.version}
       </span>
       {/* Only the most important badge keeps its text; the others are icons with a tooltip. */}
-      <span className="ml-2 flex shrink-0 items-center gap-1.5">
+      <span className="ml-2 flex shrink-0 items-center gap-1.5 max-md:ml-0">
         {v.badges.map((badge, index) => (
           <BadgeDeVersion key={badge} type={badge} compact={index > 0} />
         ))}

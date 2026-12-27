@@ -50,7 +50,7 @@ export default function PageFonderie({ version }: { version: string }) {
             <p className="text-texte-attenue">
               {haute ? "Deux blocs, qui s'utilisent pareil mais n'atteignent pas la même chaleur." : "Un bloc, pour tous les alliages."}
             </p>
-            <div className="flex flex-col gap-10 md:flex-row md:gap-14">
+            <div className="flex flex-col gap-10 max-md:gap-7 md:flex-row md:gap-14">
               <CarteFonderie
                 nom="Fonderie d'alliages"
                 icone="/images/contenu/tuile-fonderie.png"
@@ -65,7 +65,7 @@ export default function PageFonderie({ version }: { version: string }) {
               />
               {haute && (
                 <>
-                  <div className="hidden w-0.5 self-stretch bg-trait md:block" aria-hidden="true" />
+                  <div className="hidden w-0.5 self-stretch bg-trait max-md:block max-md:h-px max-md:w-full max-md:self-auto md:block" aria-hidden="true" />
                   <CarteFonderie
                     nom="Haute fonderie d'alliages"
                     icone="/images/contenu/haute-fonderie.png"

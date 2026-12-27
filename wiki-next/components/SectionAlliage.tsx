@@ -19,10 +19,10 @@ export default function SectionAlliage({ titre, reperes, real, mod, recette, rec
     <section className="flex flex-col gap-8">
       <TitreDeSection titre={titre} />
 
-      <div className="flex flex-col items-center justify-center gap-6 sm:flex-row sm:gap-10">
+      <div className="flex flex-col items-center justify-center gap-6 sm:flex-row sm:gap-10 max-md:flex-row max-md:flex-wrap max-md:gap-y-5">
         {reperes.map((repere, index) => (
-          <div key={repere.nom} className="flex items-center gap-6 sm:gap-10">
-            {index > 0 && <div className="hidden h-16 w-0.5 bg-trait sm:block" aria-hidden="true" />}
+          <div key={repere.nom} className={`flex items-center gap-6 sm:gap-10 max-md:justify-center max-md:gap-0 ${index < 2 ? `max-md:min-w-0 max-md:flex-1 max-md:basis-0 max-md:px-2 ${index === 1 ? "max-md:border-l-2 max-md:border-trait" : "max-md:border-r-2 max-md:border-transparent"}` : "max-md:basis-full max-md:border-t max-md:border-trait max-md:pt-5"}`}>
+            {index > 0 && <div className={`hidden h-16 w-0.5 bg-trait sm:block max-md:hidden`} aria-hidden="true" />}
             <Specification {...repere} />
           </div>
         ))}

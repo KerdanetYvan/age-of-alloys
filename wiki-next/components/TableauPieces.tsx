@@ -13,10 +13,38 @@ function Colonne({ colonne, ligne }: { colonne: ColonnePieces, ligne: number | "
     : <td className="py-3 text-[15.2px] leading-[22px]">{colonne.valeurs[ligne]}</td>;
 }
 
+// Phone version: one row per material, one column per piece, hidden when the filter excludes the alloy.
+function RangeeMateriau({ colonne }: { colonne: ColonnePieces }) {
+  const visible = useAlliageVisible(colonne.id);
+  if (!visible) return null;
+  return (
+    <tr className="border-b border-trait">
+      <th scope="row" className="py-3 pr-1 text-left text-[14px] font-semibold leading-5">{colonne.nom}</th>
+      {colonne.valeurs.map((valeur, i) => (
+        <td key={i} className="py-3 text-center text-[13px] leading-5">{valeur}</td>
+      ))}
+    </tr>
+  );
+}
+
 // "Piece by piece (protection · durability)": one row per piece, one column per material.
 export default function TableauPieces({ pieces, colonnes }: { pieces: string[], colonnes: ColonnePieces[] }) {
   return (
-    <div className="overflow-x-auto">
+    <>
+    <table className="w-full table-fixed border-collapse md:hidden">
+      <thead>
+        <tr className="border-b border-trait">
+          <th className="w-21 py-3" />
+          {pieces.map((piece) => (
+            <th key={piece} className="py-3 text-center text-[12px] font-normal leading-4 text-texte-attenue">{piece}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {colonnes.map((colonne) => <RangeeMateriau key={colonne.nom} colonne={colonne} />)}
+      </tbody>
+    </table>
+    <div className="overflow-x-auto max-md:hidden">
       <table className="w-full min-w-136 border-collapse">
         <thead>
           <tr className="border-b border-trait">
@@ -34,5 +62,6 @@ export default function TableauPieces({ pieces, colonnes }: { pieces: string[], 
         </tbody>
       </table>
     </div>
+    </>
   );
 }

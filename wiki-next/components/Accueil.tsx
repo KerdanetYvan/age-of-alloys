@@ -25,8 +25,8 @@ export default function Accueil({ version }: { version: ChangelogVersion }) {
       <EnTete courant="accueil" versions={getVersionList()} />
 
       <main>
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-20 px-20 pb-20 pt-14">
-        <div className="flex gap-7">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-20 px-20 pb-20 pt-14 max-md:gap-10 max-md:px-5 max-md:pb-14 max-md:pt-8">
+        <div className="flex gap-7 max-md:flex-col max-md:gap-4">
           <CartePlateforme
             plateforme="curseforge"
             href="https://www.curseforge.com/minecraft/mc-mods/age-of-alloys"
@@ -37,7 +37,7 @@ export default function Accueil({ version }: { version: ChangelogVersion }) {
           />
         </div>
 
-        <div className="flex flex-col gap-22">
+        <div className="flex flex-col gap-22 max-md:gap-12">
           <BlocPresentation
             titre="Le fer ne suffit plus."
             texte="Age of Alloys ajoute quatre métaux à découvrir sous terre, une fonderie pour les marier, et des alliages qui changent la façon dont tu explores, te bats et t'équipes. Chaque métal a son caractère. À toi de composer le tien."
@@ -92,10 +92,10 @@ export default function Accueil({ version }: { version: ChangelogVersion }) {
           ))}
         </Nouveautes>
 
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-20 px-20 py-20">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-20 px-20 py-20 max-md:gap-10 max-md:px-5 max-md:py-12">
         <section className="flex flex-col gap-7">
           <TitreDeSection titre="Par où démarrer" />
-          <div className="flex gap-6">
+          <div className="flex gap-6 max-md:flex-col max-md:gap-4">
             <Tuile
               titre="Installation"
               description="Guide d'installation du mod"

@@ -5,6 +5,7 @@ import { useCallback, useRef, useState } from "react";
 import { sections } from "@/lib/navigation";
 import type { MenuOuvert, Onglet, VersionRef } from "@/lib/types";
 import { useFermerAuClicExterieur } from "@/lib/useFermerAuClicExterieur";
+import { useDeroulement } from "@/lib/useDeroulement";
 import MenuDeroulant from "./MenuDeroulant";
 import ReglagesPanneau from "./ReglagesPanneau";
 import SelecteurVersion from "./SelecteurVersion";
@@ -18,6 +19,36 @@ function Marqueur({ visible }: { visible: boolean }) {
     <span className="flex h-2.25 w-2.5 items-end" aria-hidden="true">
       {visible && <span className="h-1.25 w-2.5 bg-chaleur-3" />}
     </span>
+  );
+}
+
+// The burger menu of the phone: same box as the dropdowns of the header, all the links at once, no scroll.
+function MenuBurger({ fermer }: { fermer: () => void }) {
+  const listeRef = useRef<HTMLDivElement>(null);
+  useDeroulement(listeRef, true, (liste) => liste.offsetWidth * 0.55);
+
+  return (
+    <div ref={listeRef} className="w-[calc(100vw-2rem)] max-w-70 rounded-xl border-3 border-contour bg-surface shadow-autocollant">
+      <div className="flex w-[calc(100vw-2rem-6px)] max-w-68.5 flex-col gap-3 px-3 py-3.5">
+        {sections.map((section) => (
+          <div key={section.id} className="flex flex-col gap-0.5">
+            <LienVersion href={section.href} onClick={fermer} className={`block px-3 py-1 ${classeEtiquette}`}>
+              {section.label}
+            </LienVersion>
+            {section.liens?.map((lien) => (
+              <LienVersion
+                key={lien.href}
+                href={lien.href}
+                onClick={fermer}
+                className="block whitespace-nowrap rounded-lg px-3 py-1.5 text-[17px] font-semibold leading-[27px] text-texte hover:bg-chaleur-5 hover:text-encre focus-visible:bg-chaleur-5 focus-visible:text-encre"
+              >
+                {lien.label}
+              </LienVersion>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -86,7 +117,7 @@ export default function Navigation({ courant, versions }: { courant: Onglet, ver
           surChangement={(ouvert) => setMenuOuvert(ouvert ? "version" : null)}
         />
 
-        <div className="w-3" />
+        <div className="w-3 max-md:hidden" />
 
         <div className="relative">
           <button
@@ -121,7 +152,12 @@ export default function Navigation({ courant, versions }: { courant: Onglet, ver
       </div>
 
       {menuOuvert === "mobile" && (
-        <div className="absolute inset-x-0 top-full z-10 max-h-[70dvh] overflow-y-auto border-b-3 border-contour bg-surface px-4 py-3 lg:hidden">
+        <div className="absolute left-4 top-full z-10 mt-2 md:hidden">
+          <MenuBurger fermer={fermer} />
+        </div>
+      )}
+      {menuOuvert === "mobile" && (
+        <div className="absolute inset-x-0 top-full z-10 max-md:hidden max-h-[70dvh] overflow-y-auto border-b-3 border-contour bg-surface px-4 py-3 lg:hidden">
           {sections.map((section) => (
             <div key={section.id} className="py-1.5">
               <LienVersion href={section.href} onClick={fermer} className={`block px-3 py-1.5 ${classeEtiquette}`}>

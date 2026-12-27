@@ -31,7 +31,9 @@ export default function SelecteurVersion({ versions, ouvert, surChangement }: { 
   });
 
   return (
-    <div className="relative">
+    // On a phone the list is anchored to the left of the screen (not to the button, which is in the middle):
+    // the box is then the header, and the list unrolls toward the right.
+    <div className="relative max-md:static">
       <button
         type="button"
         aria-haspopup="listbox"
@@ -55,7 +57,7 @@ export default function SelecteurVersion({ versions, ouvert, surChangement }: { 
           ref={listeRef}
           role="listbox"
           aria-label="Version du mod"
-          className="absolute right-0 top-full z-10 mt-2 flex w-max flex-col rounded-[10px] border-2 border-contour bg-surface py-1.5 shadow-autocollant-petit"
+          className="absolute right-0 top-full z-10 mt-2 flex w-max flex-col max-md:left-4 max-md:right-auto max-md:max-w-[calc(100vw-2rem)] rounded-[10px] border-2 border-contour bg-surface py-1.5 shadow-autocollant-petit"
         >
           {versions.map((v) => {
             const courante = v.version === version;

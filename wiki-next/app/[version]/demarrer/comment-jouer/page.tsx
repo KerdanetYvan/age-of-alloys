@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import PageCommentJouer from "@/components/PageCommentJouer";
 import { getVersionParams, lireVersion } from "@/lib/donnees";
 import DonneesStructurees from "@/components/DonneesStructurees";
-import { filAriane, metadonneesVersion } from "@/lib/seo";
+import { donneesPage, metadonneesVersion } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[version]/demarrer/comment-jouer">): Promise<Metadata> {
   const { version } = await params;
@@ -25,7 +25,7 @@ export default async function Page({ params }: PageProps<"/[version]/demarrer/co
 
   return (
     <>
-      <DonneesStructurees donnees={filAriane("/demarrer/comment-jouer", version)} />
+      <DonneesStructurees donnees={donneesPage("/demarrer/comment-jouer", version)} />
       <PageCommentJouer version={version} />
     </>
   );

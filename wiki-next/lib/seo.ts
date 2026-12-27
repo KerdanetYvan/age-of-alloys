@@ -69,29 +69,65 @@ export function metadonneesVersion(route: string, segment: string): Metadata {
   return version ? metadonnees(route, version) : {};
 }
 
-// The breadcrumb of a page (JSON-LD): the home page of the version, then the page itself.
-export function filAriane(route: string, version?: string) {
+// Who publishes the site. No e-mail on purpose: it is already in the legal notice, and a structured block
+// is the easiest place for a robot to collect it. Add the CurseForge and Modrinth pages to `sameAs` when
+// they are public (ticket #206).
+const EDITEUR = {
+  "@type": "Person",
+  name: "Yvan Kerdanet",
+  url: "https://kerdanetyvan.dev",
+  sameAs: ["https://github.com/KerdanetYvan"],
+};
+
+const ID_SITE = `${URL_SITE}/#site`;
+
+// The date a page was last updated: the date of the version it shows, or of the latest published version for
+// the pages that do not depend on a version. Nothing for the version in preparation (it has no date yet).
+function dateDeModification(version?: string): string | undefined {
+  const entree = version ? getVersion(version) : getLatestPublished();
+  return entree && !entree.dev ? entree.date : undefined;
+}
+
+// The structured data of a page (JSON-LD): the breadcrumb (the home page of the version, then the page itself)
+// and the page with its language, its site and its update date.
+export function donneesPage(route: string, version?: string) {
   const elements = [{ nom: "Accueil", url: adresse("/", version) }];
   if (route !== "/") elements.push({ nom: entrees[route].titre, url: adresse(route, version) });
+  const dateModified = dateDeModification(version);
   return {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: elements.map((element, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: element.nom,
-      item: `${URL_SITE}${element.url}`,
-    })),
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: elements.map((element, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: element.nom,
+          item: `${URL_SITE}${element.url}`,
+        })),
+      },
+      {
+        "@type": "WebPage",
+        name: entrees[route].titre,
+        url: `${URL_SITE}${adresse(route, version)}`,
+        inLanguage: "fr",
+        isPartOf: { "@type": "WebSite", "@id": ID_SITE, url: URL_SITE },
+        ...(dateModified ? { dateModified } : {}),
+      },
+    ],
   };
 }
 
 export const donneesSite = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": ID_SITE,
   name: NOM_SITE,
   url: URL_SITE,
   inLanguage: "fr",
   description: "Wiki du mod Minecraft Age of Alloys",
+  publisher: EDITEUR,
+  author: EDITEUR,
 };
 
 // The sitemap lists every published version (not the one in preparation), each page once: the latest version

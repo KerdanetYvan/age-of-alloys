@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PageFaq from "@/components/PageFaq";
 import { getLatestPublished } from "@/lib/donnees";
 import DonneesStructurees from "@/components/DonneesStructurees";
-import { filAriane, metadonnees } from "@/lib/seo";
+import { donneesPage, metadonnees } from "@/lib/seo";
 
 export const metadata: Metadata = metadonnees("/ressources/faq");
 
@@ -10,7 +10,7 @@ export const metadata: Metadata = metadonnees("/ressources/faq");
 export default function Page() {
   return (
     <>
-      <DonneesStructurees donnees={filAriane("/ressources/faq")} />
+      <DonneesStructurees donnees={donneesPage("/ressources/faq")} />
       <PageFaq version={getLatestPublished().version} />
     </>
   );

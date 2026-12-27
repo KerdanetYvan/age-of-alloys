@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PageLegale from "@/components/PageLegale";
 import { getLatestPublished, getConfidentialite } from "@/lib/donnees";
 import DonneesStructurees from "@/components/DonneesStructurees";
-import { filAriane, metadonnees } from "@/lib/seo";
+import { donneesPage, metadonnees } from "@/lib/seo";
 
 export const metadata: Metadata = metadonnees("/legal/confidentialite");
 
@@ -10,7 +10,7 @@ export const metadata: Metadata = metadonnees("/legal/confidentialite");
 export default function Page() {
   return (
     <>
-      <DonneesStructurees donnees={filAriane("/legal/confidentialite")} />
+      <DonneesStructurees donnees={donneesPage("/legal/confidentialite")} />
       <PageLegale page={getConfidentialite()} version={getLatestPublished().version} />
     </>
   );

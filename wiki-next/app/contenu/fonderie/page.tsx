@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PageFonderie from "@/components/PageFonderie";
 import { getLatestPublished } from "@/lib/donnees";
 import DonneesStructurees from "@/components/DonneesStructurees";
-import { filAriane, metadonnees } from "@/lib/seo";
+import { donneesPage, metadonnees } from "@/lib/seo";
 
 export function generateMetadata(): Metadata {
   return metadonnees("/contenu/fonderie", getLatestPublished().version);
@@ -12,7 +12,7 @@ export function generateMetadata(): Metadata {
 export default function Page() {
   return (
     <>
-      <DonneesStructurees donnees={filAriane("/contenu/fonderie", getLatestPublished().version)} />
+      <DonneesStructurees donnees={donneesPage("/contenu/fonderie", getLatestPublished().version)} />
       <PageFonderie version={getLatestPublished().version} />
     </>
   );

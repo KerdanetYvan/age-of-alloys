@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import PageFonderie from "@/components/PageFonderie";
 import { getVersionParams, lireVersion } from "@/lib/donnees";
 import DonneesStructurees from "@/components/DonneesStructurees";
-import { filAriane, metadonneesVersion } from "@/lib/seo";
+import { donneesPage, metadonneesVersion } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[version]/contenu/fonderie">): Promise<Metadata> {
   const { version } = await params;
@@ -25,7 +25,7 @@ export default async function Page({ params }: PageProps<"/[version]/contenu/fon
 
   return (
     <>
-      <DonneesStructurees donnees={filAriane("/contenu/fonderie", version)} />
+      <DonneesStructurees donnees={donneesPage("/contenu/fonderie", version)} />
       <PageFonderie version={version} />
     </>
   );

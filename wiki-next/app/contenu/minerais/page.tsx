@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PageMinerais from "@/components/PageMinerais";
 import { getLatestPublished } from "@/lib/donnees";
 import DonneesStructurees from "@/components/DonneesStructurees";
-import { filAriane, metadonnees } from "@/lib/seo";
+import { donneesPage, metadonnees } from "@/lib/seo";
 
 export function generateMetadata(): Metadata {
   return metadonnees("/contenu/minerais", getLatestPublished().version);
@@ -12,7 +12,7 @@ export function generateMetadata(): Metadata {
 export default function Page() {
   return (
     <>
-      <DonneesStructurees donnees={filAriane("/contenu/minerais", getLatestPublished().version)} />
+      <DonneesStructurees donnees={donneesPage("/contenu/minerais", getLatestPublished().version)} />
       <PageMinerais version={getLatestPublished().version} />
     </>
   );

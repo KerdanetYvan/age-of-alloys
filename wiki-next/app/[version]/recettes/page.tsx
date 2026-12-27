@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import PageRecettes from "@/components/PageRecettes";
 import { getVersionParams, lireVersion } from "@/lib/donnees";
 import DonneesStructurees from "@/components/DonneesStructurees";
-import { filAriane, metadonneesVersion } from "@/lib/seo";
+import { donneesPage, metadonneesVersion } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[version]/recettes">): Promise<Metadata> {
   const { version } = await params;
@@ -25,7 +25,7 @@ export default async function Page({ params }: PageProps<"/[version]/recettes">)
 
   return (
     <>
-      <DonneesStructurees donnees={filAriane("/recettes", version)} />
+      <DonneesStructurees donnees={donneesPage("/recettes", version)} />
       <PageRecettes version={version} />
     </>
   );

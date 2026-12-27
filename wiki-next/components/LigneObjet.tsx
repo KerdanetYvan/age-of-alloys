@@ -30,9 +30,9 @@ export default function LigneObjet({ alliage, badge, icone, nom, texte, stats }:
         </div>
       </div>
       <p className="min-w-0 flex-1 text-[14px] leading-[22px] text-texte-attenue">{texte}</p>
-      <dl className="flex flex-wrap lg:shrink-0 lg:flex-nowrap">
+      <dl className="flex flex-wrap max-md:flex-nowrap max-md:gap-2 lg:shrink-0 lg:flex-nowrap">
         {stats.map((stat) => (
-          <div key={stat.nom} className="flex w-1/2 flex-col gap-0.5 sm:w-27.5">
+          <div key={stat.nom} className="flex w-1/2 flex-col gap-0.5 max-md:w-auto max-md:min-w-0 max-md:flex-1 max-md:items-center max-md:text-center sm:w-27.5">
             <dt className="text-[12px] font-medium leading-4 text-texte-attenue">{stat.nom}</dt>
             <dd className="text-[17px] font-semibold leading-[27px]">{stat.valeur}</dd>
           </div>

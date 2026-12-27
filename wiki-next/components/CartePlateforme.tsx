@@ -37,10 +37,10 @@ export default function CartePlateforme({ plateforme, href }: { plateforme: "git
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`relative flex flex-1 items-center gap-3.5 overflow-hidden rounded-2xl border-3 border-contour p-5.5 text-blanc shadow-autocollant`}
+      className={`relative flex flex-1 items-center gap-3.5 overflow-hidden rounded-2xl border-3 border-contour p-5.5 text-blanc shadow-autocollant ${plateforme === "ticket" ? "max-md:flex-col max-md:items-stretch max-md:gap-4" : ""}`}
       style={{ background: p.fond }}
     >
-      <Image src={p.logo} alt="" width={52} height={52} className="shrink-0" />
+      <Image src={p.logo} alt="" width={52} height={52} className={`shrink-0 ${plateforme === "ticket" ? "max-md:self-start" : ""}`} />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="font-rustre text-[14px] font-bold leading-4 tracking-[0.06em]">
           {p.surtitre}
@@ -55,8 +55,14 @@ export default function CartePlateforme({ plateforme, href }: { plateforme: "git
         alt=""
         width={26}
         height={26}
-        className="shrink-0"
+        className={`shrink-0 ${plateforme === "ticket" ? "max-md:hidden" : ""}`}
       />
+      {/* Phone, ticket card only: a full-width button instead of the small "new tab" icon. */}
+      {plateforme === "ticket" && (
+        <span className="relative hidden items-center justify-center rounded-xs bg-encre px-5.5 py-3 text-[17px] font-semibold leading-[27px] text-papier max-md:flex">
+          Ouvrir un ticket
+        </span>
+      )}
       {/* Big logo, cropped by the card edge */}
       <Image
         src={p.logoFond}

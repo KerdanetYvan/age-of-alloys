@@ -20,7 +20,7 @@ export default function VersionHistorique({ entree, badges }: { entree: Changelo
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-6 pb-14">
         <div className="flex min-h-15 flex-wrap items-center gap-x-3 gap-y-2">
-          <h2 className="font-titre text-[40px] font-bold leading-11">v{entree.version}</h2>
+          <h2 className="font-titre text-[40px] font-bold leading-11 max-md:text-[30px] max-md:leading-9">v{entree.version}</h2>
           {badges.map((badge) => <BadgeDeVersion key={badge} type={badge} historique />)}
           <span className="hidden min-w-px flex-1 sm:block" />
           {entree.date && <p className="text-texte-attenue">{formaterDate(entree.date)}</p>}
@@ -29,7 +29,7 @@ export default function VersionHistorique({ entree, badges }: { entree: Changelo
               href={LIEN_TELECHARGER}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center justify-center gap-2.5 rounded-[10px] bg-braise px-4 py-2.75 font-rustre text-[14px] font-bold leading-4 tracking-[0.06em] text-blanc"
+              className="flex items-center justify-center gap-2.5 rounded-[10px] bg-braise px-4 py-2.75 max-md:w-full font-rustre text-[14px] font-bold leading-4 tracking-[0.06em] text-blanc"
             >
               <Image src="/images/icones/curseforge-blanc.svg" alt="" width={26} height={22} unoptimized />
               Télécharger

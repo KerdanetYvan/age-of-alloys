@@ -41,7 +41,7 @@ export default function ListeRecettes({ cartes }: { cartes: Carte[] }) {
   return (
     <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-4">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
+        <div className="flex flex-col gap-4 max-md:gap-3 lg:flex-row lg:items-center">
           <label className="flex h-11.5 min-w-0 flex-1 items-center gap-2.5 rounded-[10px] border-[1.5px] border-contour bg-surface py-2.5 pl-4 pr-3.5">
             <IconeMasque src="/images/icones/loupe.svg" taille={18} couleur="bg-texte-attenue" />
             <input
@@ -53,6 +53,8 @@ export default function ListeRecettes({ cartes }: { cartes: Carte[] }) {
               className="min-w-0 flex-1 bg-transparent text-[14px] leading-[22px] outline-none placeholder:text-texte-attenue"
             />
           </label>
+          {/* `contents` keeps the desktop layout; under 768px the filter and the sort sit side by side. */}
+          <div className="contents max-md:grid max-md:grid-cols-2 max-md:items-start max-md:gap-2.5">
           <FiltreTypes options={options} valeur={types} onChange={changer(setTypes)} />
           <label className="flex h-11.5 w-full items-center gap-2 rounded-[10px] border-[1.5px] border-contour bg-surface py-2.5 pl-4 pr-3.5 lg:w-72 lg:shrink-0">
             <span className="text-[14px] leading-[22px] text-texte-attenue">Trier par :</span>
@@ -66,6 +68,7 @@ export default function ListeRecettes({ cartes }: { cartes: Carte[] }) {
             </select>
             <span className="pointer-events-none text-[17px] font-semibold leading-[27px]" aria-hidden="true">▾</span>
           </label>
+          </div>
         </div>
         <p className="text-[14px] leading-[22px] text-texte-attenue" aria-live="polite">
           {trouvees.length} recette{trouvees.length > 1 ? "s" : ""}

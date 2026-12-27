@@ -104,3 +104,10 @@ Limites :
 - **Les fichiers** : `app/robots.ts` (tout autorisé sauf `/api/`), `app/sitemap.ts` (toutes les versions publiées), `app/llms.txt/route.ts`. Les adresses sont celles de `URL_SITE` dans `lib/seo.ts` : à changer ici si le domaine change.
 - **L'image de partage** est `public/images/accueil/bloc-1-metaux.png` (`IMAGE_PARTAGE` dans `lib/seo.ts`).
 - **Mesurer** : `geo audit --url <site>` (paquet pip `geo-optimizer-skill`) et Lighthouse (`npx lighthouse <url>`) sur le site en ligne. Les descriptions des pages ne doivent rien révéler de ce que le wiki cache (voir `npm run fuite`).
+
+## Les en-têtes de sécurité (wiki-next)
+
+- **Où** : la fonction `headers()` de `wiki-next/next.config.ts` envoie, sur toutes les réponses, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` et une `Content-Security-Policy` partielle (`frame-ancestors`, `base-uri`, `form-action`, `object-src`). Un outil de mesure ou un service externe qui a besoin d'une autorisation de plus (un cadre, une API appelée par le navigateur) se règle là.
+- **Pas de `script-src` pour l'instant** : une CSP qui bloque les scripts inline demande un « nonce » unique par requête, donc un rendu dynamique de toutes les pages. Cela supprimerait le pré-rendu statique (`cacheComponents`) et la performance qui va avec. Autoriser `'unsafe-inline'` ne protégerait presque pas. La CSP complète est donc reportée.
+- **`Strict-Transport-Security` est laissé à Vercel** : on n'ajoute ni `includeSubDomains` ni `preload`, car le site est un sous-domaine d'un domaine personnel et ces options s'appliqueraient à tous ses sous-domaines (le `preload` est quasi irréversible).
+- **Vérifier** : `curl -I <adresse>` doit montrer les en-têtes ci-dessus, et Lighthouse « bonnes pratiques » doit rester à 100.

@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageMinerais from "@/components/PageMinerais";
 import { getVersionParams, lireVersion } from "@/lib/donnees";
+import DonneesStructurees from "@/components/DonneesStructurees";
+import { filAriane, metadonneesVersion } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Minerais · Age of Alloys" };
+export async function generateMetadata({ params }: PageProps<"/[version]/contenu/minerais">): Promise<Metadata> {
+  const { version } = await params;
+  return metadonneesVersion("/contenu/minerais", version);
+}
 
 // One static page per version, at /v0.3.0/contenu/minerais for example.
 export function generateStaticParams() {
@@ -18,5 +23,10 @@ export default async function Page({ params }: PageProps<"/[version]/contenu/min
   const version = lireVersion(segment);
   if (!version) notFound();
 
-  return <PageMinerais version={version} />;
+  return (
+    <>
+      <DonneesStructurees donnees={filAriane("/contenu/minerais", version)} />
+      <PageMinerais version={version} />
+    </>
+  );
 }

@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageRecettes from "@/components/PageRecettes";
 import { getVersionParams, lireVersion } from "@/lib/donnees";
+import DonneesStructurees from "@/components/DonneesStructurees";
+import { filAriane, metadonneesVersion } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Recettes · Age of Alloys" };
+export async function generateMetadata({ params }: PageProps<"/[version]/recettes">): Promise<Metadata> {
+  const { version } = await params;
+  return metadonneesVersion("/recettes", version);
+}
 
 // One static page per version, at /v0.3.0/recettes for example.
 export function generateStaticParams() {
@@ -18,5 +23,10 @@ export default async function Page({ params }: PageProps<"/[version]/recettes">)
   const version = lireVersion(segment);
   if (!version) notFound();
 
-  return <PageRecettes version={version} />;
+  return (
+    <>
+      <DonneesStructurees donnees={filAriane("/recettes", version)} />
+      <PageRecettes version={version} />
+    </>
+  );
 }

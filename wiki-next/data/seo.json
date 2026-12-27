@@ -1,0 +1,67 @@
+{
+  "/": {
+    "titre": "Accueil",
+    "description": "Le wiki d'Age of Alloys, mod Minecraft (Forge 1.20.1) : alliages, fonderie, outils, armures et recettes, version par version.",
+    "version": true
+  },
+  "/demarrer/installation": {
+    "titre": "Installation",
+    "description": "Installer le mod Age of Alloys : prérequis, Forge et installation pas à pas.",
+    "version": true
+  },
+  "/demarrer/comment-jouer": {
+    "titre": "Comment jouer",
+    "description": "Premiers pas en survie avec Age of Alloys : trouver les minerais, construire une fonderie et forger ses premiers alliages.",
+    "version": true
+  },
+  "/contenu/minerais": {
+    "titre": "Minerais",
+    "description": "Les minerais d'Age of Alloys : où les trouver et où creuser.",
+    "version": true
+  },
+  "/contenu/alliages": {
+    "titre": "Alliages",
+    "description": "Les alliages d'Age of Alloys (bronze, duralumin, acier) : leurs ingrédients et leurs propriétés.",
+    "version": true
+  },
+  "/contenu/fonderie": {
+    "titre": "Fonderie",
+    "description": "La fonderie d'Age of Alloys : fonctionnement, niveaux de chaleur et durées de fonte.",
+    "version": true
+  },
+  "/contenu/objets": {
+    "titre": "Objets et armures",
+    "description": "Les objets et armures d'Age of Alloys : outils, armes et armures par matériau, avec leurs caractéristiques.",
+    "version": true
+  },
+  "/recettes": {
+    "titre": "Recettes",
+    "description": "Toutes les recettes d'Age of Alloys : établi, fonte, fonderie et forge, avec les ingrédients de chaque alliage.",
+    "version": true
+  },
+  "/ressources/historique": {
+    "titre": "Historique des versions",
+    "description": "L'historique des versions d'Age of Alloys : ce qui a été ajouté, modifié et corrigé à chaque version.",
+    "version": false
+  },
+  "/ressources/faq": {
+    "titre": "FAQ et assistance",
+    "description": "Questions fréquentes sur Age of Alloys et moyens d'obtenir de l'aide.",
+    "version": false
+  },
+  "/ressources/credits": {
+    "titre": "Crédits et licence",
+    "description": "Crédits et licence d'Age of Alloys : auteurs, ressources utilisées et conditions d'utilisation.",
+    "version": false
+  },
+  "/legal/mentions": {
+    "titre": "Mentions légales",
+    "description": "Mentions légales du wiki Age of Alloys.",
+    "version": false
+  },
+  "/legal/confidentialite": {
+    "titre": "Politique de confidentialité",
+    "description": "Politique de confidentialité du wiki Age of Alloys : données utilisées, mesure d'audience et tes droits.",
+    "version": false
+  }
+}

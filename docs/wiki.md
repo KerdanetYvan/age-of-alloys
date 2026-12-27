@@ -96,3 +96,11 @@ Limites :
 
 - `app/layout.tsx` charge `<Analytics />` (`@vercel/analytics`) et `<SpeedInsights />` (`@vercel/speed-insights`). Les deux s'activent dans le tableau de bord du projet Vercel (onglets Analytics et Speed Insights) ; sans cette activation, les scripts ne se chargent pas. En local, la console du navigateur le signale : c'est normal.
 - **La politique de confidentialité doit rester vraie** : `data/confidentialite.json` décrit cette mesure (données relevées, absence de cookie, empreinte supprimée après 24 heures). Si on ajoute ou retire un outil de mesure, on ajoute une **nouvelle version datée** du texte (la page montre la plus récente) au lieu de modifier l'ancienne.
+
+## Le référencement (wiki-next)
+
+- **Les textes** (titre et description de chaque page) sont dans `wiki-next/data/seo.json`, une entrée par route. `lib/seo.ts` fabrique à partir de là les métadonnées (adresse canonique, Open Graph, Twitter, `robots`), le sitemap, le fil d'Ariane et le texte de `llms.txt`. Une nouvelle page ajoute son entrée dans `seo.json` et appelle `metadonnees` (ou `metadonneesVersion` sous `[version]`), et ajoute `DonneesStructurees` avec `filAriane`.
+- **Règle d'indexation des versions** : chaque ancienne version est indexable et canonique d'elle-même (`/v0.3.0/recettes`), pour qu'une recherche `age of alloys v0.3.0` puisse y mener. La dernière version a pour canonique l'adresse sans préfixe (`/recettes`) et `/v0.4.0/recettes` y renvoie. La version en préparation (`dev: true` dans `changelog.json`) est en `noindex` et absente du sitemap : elle devient indexable quand on retire `dev` à la release, sans autre changement.
+- **Les fichiers** : `app/robots.ts` (tout autorisé sauf `/api/`), `app/sitemap.ts` (toutes les versions publiées), `app/llms.txt/route.ts`. Les adresses sont celles de `URL_SITE` dans `lib/seo.ts` : à changer ici si le domaine change.
+- **L'image de partage** est `public/images/accueil/bloc-1-metaux.png` (`IMAGE_PARTAGE` dans `lib/seo.ts`).
+- **Mesurer** : `geo audit --url <site>` (paquet pip `geo-optimizer-skill`) et Lighthouse (`npx lighthouse <url>`) sur le site en ligne. Les descriptions des pages ne doivent rien révéler de ce que le wiki cache (voir `npm run fuite`).

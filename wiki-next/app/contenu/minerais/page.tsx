@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
 import PageMinerais from "@/components/PageMinerais";
 import { getLatestPublished } from "@/lib/donnees";
+import DonneesStructurees from "@/components/DonneesStructurees";
+import { filAriane, metadonnees } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Minerais · Age of Alloys" };
+export function generateMetadata(): Metadata {
+  return metadonnees("/contenu/minerais", getLatestPublished().version);
+}
 
 // The address without a prefix shows the latest published version.
 export default function Page() {
-  return <PageMinerais version={getLatestPublished().version} />;
+  return (
+    <>
+      <DonneesStructurees donnees={filAriane("/contenu/minerais", getLatestPublished().version)} />
+      <PageMinerais version={getLatestPublished().version} />
+    </>
+  );
 }

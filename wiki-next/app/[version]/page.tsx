@@ -1,6 +1,14 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Accueil from "@/components/Accueil";
 import { getVersion, getVersionParams } from "@/lib/donnees";
+import DonneesStructurees from "@/components/DonneesStructurees";
+import { filAriane, metadonneesVersion } from "@/lib/seo";
+
+export async function generateMetadata({ params }: PageProps<"/[version]">): Promise<Metadata> {
+  const { version } = await params;
+  return metadonneesVersion("/", version);
+}
 
 // One static page per version, at /v0.4.0 for example.
 export function generateStaticParams() {
@@ -17,5 +25,10 @@ export default async function Page({ params }: PageProps<"/[version]">) {
   const version = getVersion(segment.replace(/^v/, ""));
   if (!version) notFound();
 
-  return <Accueil version={version} />;
+  return (
+    <>
+      <DonneesStructurees donnees={filAriane("/", version.version)} />
+      <Accueil version={version} />
+    </>
+  );
 }

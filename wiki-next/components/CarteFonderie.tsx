@@ -12,8 +12,8 @@ export default function CarteFonderie({ nom, icone, reperes }: { nom: string, ic
       </div>
       <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 max-md:w-full max-md:flex-nowrap max-md:gap-x-0">
         {reperes.map((repere, index) => (
-          <div key={repere.nom} className="flex items-center gap-10 max-md:flex-1 max-md:justify-center max-md:gap-0">
-            {index > 0 && <div className="hidden h-16 w-0.5 bg-trait sm:block max-md:block" aria-hidden="true" />}
+          <div key={repere.nom} className={`flex items-center gap-10 max-md:min-w-0 max-md:flex-1 max-md:basis-0 max-md:justify-center max-md:gap-0 max-md:px-2 ${index === 1 ? "max-md:border-l-2 max-md:border-trait" : "max-md:border-r-2 max-md:border-transparent"}`}>
+            {index > 0 && <div className="hidden h-16 w-0.5 bg-trait sm:block max-md:hidden" aria-hidden="true" />}
             <Specification {...repere} />
           </div>
         ))}

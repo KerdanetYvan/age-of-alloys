@@ -40,7 +40,7 @@ function MenuBurger({ fermer }: { fermer: () => void }) {
                 key={lien.href}
                 href={lien.href}
                 onClick={fermer}
-                className="block whitespace-nowrap rounded-lg px-3 py-1.5 text-[17px] font-semibold leading-[27px] text-texte hover:bg-chaleur-5 hover:text-encre focus-visible:bg-chaleur-5 focus-visible:text-encre"
+                className="block whitespace-nowrap rounded-lg px-6 py-1.5 text-[17px] font-semibold leading-[27px] text-texte hover:bg-chaleur-5 hover:text-encre focus-visible:bg-chaleur-5 focus-visible:text-encre"
               >
                 {lien.label}
               </LienVersion>

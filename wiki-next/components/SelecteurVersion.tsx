@@ -31,9 +31,7 @@ export default function SelecteurVersion({ versions, ouvert, surChangement }: { 
   });
 
   return (
-    // On a phone the list is anchored to the left of the screen (not to the button, which is in the middle):
-    // the box is then the header, and the list unrolls toward the right.
-    <div className="relative max-md:static">
+    <div className="relative">
       <button
         type="button"
         aria-haspopup="listbox"
@@ -57,7 +55,7 @@ export default function SelecteurVersion({ versions, ouvert, surChangement }: { 
           ref={listeRef}
           role="listbox"
           aria-label="Version du mod"
-          className="absolute right-0 top-full z-10 mt-2 flex w-max flex-col max-md:left-4 max-md:right-auto max-md:max-w-[calc(100vw-2rem)] rounded-[10px] border-2 border-contour bg-surface py-1.5 shadow-autocollant-petit"
+          className="absolute right-0 top-full z-10 mt-2 flex w-max flex-col max-md:max-w-[calc(100vw-5rem)] max-md:overflow-x-hidden rounded-[10px] border-2 border-contour bg-surface py-1.5 shadow-autocollant-petit"
         >
           {versions.map((v) => {
             const courante = v.version === version;
@@ -67,7 +65,7 @@ export default function SelecteurVersion({ versions, ouvert, surChangement }: { 
                   <button
                     type="button"
                     onClick={() => { memoriserVersion(v.version); surChangement(false); }}
-                    className="flex w-full cursor-pointer items-center gap-2.5 whitespace-nowrap px-3.5 py-1.5 text-left hover:bg-fond"
+                    className="flex w-full cursor-pointer items-center gap-2.5 whitespace-nowrap px-3.5 py-1.5 text-left max-md:gap-2 max-md:px-2.5 hover:bg-fond"
                   >
                     <LigneVersion v={v} courante={courante} />
                   </button>
@@ -98,7 +96,7 @@ function LigneVersion({ v, courante }: { v: VersionRef, courante: boolean }) {
         v{v.version}
       </span>
       {/* Only the most important badge keeps its text; the others are icons with a tooltip. */}
-      <span className="ml-2 flex shrink-0 items-center gap-1.5">
+      <span className="ml-2 flex shrink-0 items-center gap-1.5 max-md:ml-0">
         {v.badges.map((badge, index) => (
           <BadgeDeVersion key={badge} type={badge} compact={index > 0} />
         ))}

@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageAlliages from "@/components/PageAlliages";
 import { getVersionParams, lireVersion } from "@/lib/donnees";
+import DonneesStructurees from "@/components/DonneesStructurees";
+import { filAriane, metadonneesVersion } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Alliages · Age of Alloys" };
+export async function generateMetadata({ params }: PageProps<"/[version]/contenu/alliages">): Promise<Metadata> {
+  const { version } = await params;
+  return metadonneesVersion("/contenu/alliages", version);
+}
 
 // One static page per version, at /v0.3.0/contenu/alliages for example.
 export function generateStaticParams() {
@@ -18,5 +23,10 @@ export default async function Page({ params }: PageProps<"/[version]/contenu/all
   const version = lireVersion(segment);
   if (!version) notFound();
 
-  return <PageAlliages version={version} />;
+  return (
+    <>
+      <DonneesStructurees donnees={filAriane("/contenu/alliages", version)} />
+      <PageAlliages version={version} />
+    </>
+  );
 }

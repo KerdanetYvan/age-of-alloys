@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
 import PageFonderie from "@/components/PageFonderie";
 import { getLatestPublished } from "@/lib/donnees";
+import DonneesStructurees from "@/components/DonneesStructurees";
+import { filAriane, metadonnees } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Fonderie · Age of Alloys" };
+export function generateMetadata(): Metadata {
+  return metadonnees("/contenu/fonderie", getLatestPublished().version);
+}
 
 // The address without a prefix shows the latest published version.
 export default function Page() {
-  return <PageFonderie version={getLatestPublished().version} />;
+  return (
+    <>
+      <DonneesStructurees donnees={filAriane("/contenu/fonderie", getLatestPublished().version)} />
+      <PageFonderie version={getLatestPublished().version} />
+    </>
+  );
 }

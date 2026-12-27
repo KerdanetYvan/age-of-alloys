@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, IBM_Plex_Sans, Rokkitt } from "next/font/google";
+import DonneesStructurees from "@/components/DonneesStructurees";
 import GestionnaireTheme from "@/components/GestionnaireTheme";
 import TraducteurPage from "@/components/TraducteurPage";
 import { SCRIPT_THEME } from "@/lib/scriptTheme";
+import { donneesSite, URL_SITE } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -26,6 +28,8 @@ const rokkitt = Rokkitt({
 });
 
 export const metadata: Metadata = {
+  // The base of the relative addresses of the metadata (canonical, share image).
+  metadataBase: new URL(URL_SITE),
   title: "Age of Alloys",
   description: "Wiki du mod Minecraft Age of Alloys",
 };
@@ -42,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_THEME }} />
       </head>
       <body className="min-h-full flex flex-col">
+        <DonneesStructurees donnees={donneesSite} />
         {children}
         <GestionnaireTheme />
         <TraducteurPage />

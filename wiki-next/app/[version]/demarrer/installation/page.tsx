@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PageInstallation from "@/components/PageInstallation";
 import { getVersionParams, lireVersion } from "@/lib/donnees";
+import DonneesStructurees from "@/components/DonneesStructurees";
+import { filAriane, metadonneesVersion } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Installation · Age of Alloys" };
+export async function generateMetadata({ params }: PageProps<"/[version]/demarrer/installation">): Promise<Metadata> {
+  const { version } = await params;
+  return metadonneesVersion("/demarrer/installation", version);
+}
 
 // One static page per version, at /v0.3.0/demarrer/installation for example.
 export function generateStaticParams() {
@@ -18,5 +23,10 @@ export default async function Page({ params }: PageProps<"/[version]/demarrer/in
   const version = lireVersion(segment);
   if (!version) notFound();
 
-  return <PageInstallation version={version} />;
+  return (
+    <>
+      <DonneesStructurees donnees={filAriane("/demarrer/installation", version)} />
+      <PageInstallation version={version} />
+    </>
+  );
 }

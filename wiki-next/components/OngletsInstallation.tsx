@@ -24,7 +24,7 @@ export default function OngletsInstallation({ methodes, version }: { methodes: M
               aria-selected={selectionne}
               aria-controls="panneau-installation"
               onClick={() => setActif(index)}
-              className={`relative flex min-w-0 flex-1 items-center gap-2 rounded-t-xl border-3 border-contour px-3 py-2.5 text-left font-rustre text-[16px] font-bold leading-5 sm:flex-none sm:gap-2.5 sm:py-3.25 sm:pl-5 sm:pr-5.5 sm:text-[22px] sm:leading-7 ${
+              className={`relative flex min-w-0 flex-1 items-center gap-2 rounded-t-xl border-3 border-contour px-3 py-2.5 text-left font-rustre text-[16px] font-bold leading-5 sm:flex-none sm:gap-2.5 sm:py-3.25 sm:pl-5 sm:pr-5.5 sm:text-[22px] sm:leading-7 max-md:text-[19px] max-md:leading-6 ${
                 selectionne ? "z-2 border-b-0 bg-surface pb-3.5 text-texte sm:pb-4" : "bg-fond text-texte-attenue"
               }`}
             >
@@ -39,7 +39,7 @@ export default function OngletsInstallation({ methodes, version }: { methodes: M
         role="tabpanel"
         id="panneau-installation"
         aria-labelledby={`onglet-${methode.id}`}
-        className="z-1 flex flex-col gap-6 rounded-b-[14px] rounded-tr-[14px] border-3 border-contour bg-surface px-5 pb-6 pt-8 shadow-autocollant sm:px-10 sm:pb-9"
+        className="z-1 flex flex-col gap-6 rounded-b-[14px] rounded-tr-[14px] max-md:rounded-tr-none border-3 border-contour bg-surface px-5 pb-6 pt-8 shadow-autocollant sm:px-10 sm:pb-9"
       >
         <p className="max-w-205 text-texte-attenue">{methode.intro}</p>
         <div className="flex flex-col divide-y-2 divide-trait">

@@ -67,7 +67,7 @@ export default function PiedDePage() {
                 AGE OF ALLOYS
               </span>
             </div>
-            <span className="text-[14px] leading-[22px] text-chaleur-1">
+            <span className="text-[14px] leading-[22px] text-pied-texte">
               The best of every metal
             </span>
           </div>
@@ -89,7 +89,7 @@ export default function PiedDePage() {
             ))}
           </div>
         </div>
-        <p className="text-[12px] font-medium leading-4 text-chaleur-1">
+        <p className="text-[12px] font-medium leading-4 text-pied-texte">
           © 2026 Kerdanet Yvan, All Rights Reserved. Certaines textures dérivent
           de celles de Minecraft (propriété de Mojang/Microsoft), et les recettes
           montrent des textures du jeu. Produit non officiel : ni approuvé par
